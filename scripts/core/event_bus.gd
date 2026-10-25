@@ -94,5 +94,5 @@ signal ui_overlay_state_changed(kind: String, open: bool)
 #   不再点对点直连目标面板的 visible ✗（谁开谁关由面板自己决定 ✓ 与 state_changed 的「广播事实」配对 ✓）
 signal ui_overlay_toggle_requested(panel: String)
 
-signal game_over()   # 【两个合法 emit 点 ✓ 2026-10-25 审计】① GameManager._check_game_over（玩家血归零 ✓）② hero_state_tracker 救援窗口超时（无基地→全员等待 ✓ S 系测试覆盖 ✓）—— 不是重复发射 ✗
+signal game_over()   # 【两个合法 emit 点 ✓ 2026-10-25 审计】① RoundDirector.check_game_over（玩家血归零 ✓ 2026-10-25 从 game_manager 拆出 ✓）② hero_state_tracker 救援窗口超时（无基地→全员等待 ✓ S 系测试覆盖 ✓）—— 不是重复发射 ✗
 signal game_victory()

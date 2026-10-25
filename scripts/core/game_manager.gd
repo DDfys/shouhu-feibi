@@ -21,6 +21,9 @@ var hero_states: HeroStateTracker
 # 波次系统（RefCounted，没有 _process —— 由本节点每帧 tick 驱动）
 var wave_manager: WaveManager
 
+# 回合结算域（【解耦 · 2026-10-25 蓝图B 第一刀】从本文件拆出 ✓ 判负/清场/墓地复原都在那 ✓）
+var round_director: RoundDirector
+
 # 建造系统（RefCounted，与 WaveManager 同构：没有 _process，也**不直接碰场景**——生成交给 BuildSite）
 var build_manager: BuildManager
 
@@ -38,6 +41,7 @@ func _ready() -> void:
 
 	# RefCounted 没有 name 属性，不要给它取名。
 	wave_manager = WaveManager.new()
+	round_director = RoundDirector.new()   # 同上：RefCounted，不要取名
 	build_manager = BuildManager.new()   # 同上：RefCounted，不要取名
 	# 怪物死亡：金币 + 经验都在这里结算。
 	#   金币：仍然**无条件**给本地玩家（第四刀的语义，等多人归属那一刀统一）。
@@ -52,13 +56,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if wave_manager != null:
 		wave_manager.tick(delta)
-	# 【批 1】**回合失败检查** ✓ 每 **1 秒**一次 ✓
-	#   ⚠️ 1 秒不是性能优化 ✗ —— 一次组扫描是微秒级 ✓ 选 1 秒是为了**容错** ✓
-	#   （死亡节点当帧还在树里 ✓ 未来有 60 秒重生英雄时也需要窗口 ✓ 用户拍板 ✓）
-	_round_check_acc += delta
-	if _round_check_acc >= ROUND_CHECK_INTERVAL:
-		_round_check_acc = 0.0
-		_check_round_failure()
+	# 回合结算也由这里推（判负检查在 RoundDirector.tick 内部按 1 秒节流 ✓）
+	if round_director != null:
+		round_director.tick(delta)
 
 # ---------- 【批 1】玩家生命值 / 回合失败 / 游戏结束 ----------
 #   用户 2026-10-24 定义 ✓：
@@ -66,67 +66,16 @@ func _process(delta: float) -> void:
 #     · 回合失败 = **我方战斗单位（兵+塔+英雄）全部消失** ✓ **不含无敌基地** ✗
 #     · 「能复活就不算失败」✓（单位实现 can_revive() ✓ 未来 60 秒重生英雄用它 ✓）
 #     · 扣血 ✓ 普通回合 = **只扣自己**（敌人存活×1 + 波数 ✓）；**Boss 回合 = 全体各扣波数** ✓
-const ROUND_CHECK_INTERVAL := 1.0
-var _round_check_acc: float = 0.0
-var _game_over_fired: bool = false
+#
+# 【解耦 · 2026-10-25 蓝图B 第一刀】实现已拆到 scripts/core/round_director.gd ✓
+#   下面保留**转发壳**：对外 API 不变 ✓（soldier/tower/自检的既有调用零改动 ✗）
 
-# 我方战斗单位统计 ✓ 返回 {living, revivable} ✓
-#   ⚠️ **无敌单位不计入** ✓（基地是无敌出兵点 ✓ 不吸引仇恨/不参与失败 ✓）
-#   ⚠️ **已进删除队列的不计** ✓（死亡当帧还在树里 ✗ 会误判 ✓）
 func roster_state() -> Dictionary:
-	var living := 0
-	var revivable := 0
-	for g in ["unit", "building", "heroes"]:
-		for n in get_tree().get_nodes_in_group(g):
-			if n == null or not is_instance_valid(n) or n.is_queued_for_deletion():
-				continue
-			# ⚠️ 不能 `bool(n.get(...))` ✗ —— 没该属性的节点返回 null ✓ `bool(null)` 报错 ✗
-			var inv_n = n.get("invincible")
-			if inv_n != null and bool(inv_n):
-				continue
-			# 【批 1】**英雄要按状态算** ✗ —— WAITING 是**已死** ✓ 不能算活着 ✗
-			#   （否则关了自动复活也永远判不出「我方全灭」✗ —— 这是用户实测反馈的坑 ✓）
-			var state_ok := true
-			if n.has_method("hero_progress") or n.get("hero_progress") != null:
-				var hp_prog = n.get("hero_progress")
-				if hp_prog != null:
-					state_ok = int(hp_prog.state) == int(HeroProgress.HeroState.ALIVE)
-			if not state_ok:
-				continue
-			living += 1
-			if n.has_method("can_revive") and bool(n.can_revive()):
-				revivable += 1
-	return {"living": living, "revivable": revivable}
+	return round_director.roster_state() if round_director != null else {"living": 0, "revivable": 0}
 
-func _check_round_failure() -> void:
-	if wave_manager == null or _game_over_fired:
-		return
-	if wave_manager.in_prep or wave_manager.finished or wave_manager.round_failed_this_round:
-		return
-	var st := roster_state()
-	if int(st["living"]) == 0 and int(st["revivable"]) == 0:
-		apply_round_failure("all_dead")
-
-# 回合失败 ✓（扣血 + 交给 WaveManager 进下一轮备战 ✓）
-#   ⚠️ 批 1 **不清场、不复原** ✗（那是批 4 ✓）
 func apply_round_failure(cause: String) -> void:
-	if wave_manager == null:
-		return
-	var wave: int = wave_manager.wave_index
-	var enemy_alive: int = wave_manager.alive_enemy_count()
-	var boss_round: bool = WaveManager.is_boss_wave(wave)
-	if boss_round:
-		# Boss 回合失败 → **所有玩家各扣「波数」** ✓（用户 ✓）
-		for pid in players.keys():
-			damage_player(int(pid), wave)
-	else:
-		# 普通回合失败 → **只扣自己** ✓（单机 = 本地玩家；多人归属细化留批 3 ✓）
-		damage_player(LOCAL_PEER_ID, enemy_alive + wave)
-	print("【回合失败】第 ", wave, " 波 cause=", cause, " 敌人存活=", enemy_alive, " boss回合=", boss_round)
-	on_round_end("round_failed")   # 【批 4】清场 + 复原 ✓
-	EventBus.round_failed.emit(wave, cause)
-	wave_manager.on_round_failed()
-	_check_game_over()
+	if round_director != null:
+		round_director.apply_round_failure(cause)
 
 # 【解耦 · 2026-10-25 蓝图B 前置】升公开 ✓ —— 玩家扣血的合法操作点（自检直用 ✓ 联机伤害入口 ✓）
 func damage_player(peer_id: int, amount: int) -> void:
@@ -139,87 +88,20 @@ func damage_player(peer_id: int, amount: int) -> void:
 
 # 【批 4 · 2026-10-24 用户】**回合结束** ✓（「回合结束时清空场地 ✓ 刷新我方单位 ✓」）
 #   触发 ✓：回合胜利（波次清空 ✓）或回合失败 ✓ —— 两者都走这里 ✓
-#   ⚠️ 兵/塔的**原地复活还没做** ✗ —— 它们在死亡时 `queue_free` ✗ 需要「死亡记录」才能重建 ✓（下一轮 ✓）
-# ---------- 【批 4.5】兵 / 塔的**死亡记录**与**回合结束原地复原** ----------
-#   用户：「死亡的单位 / 被摧毁的建筑**全部原地复活**」✓
-#   为什么必须记录 ✗：兵和塔死亡时**直接 queue_free** ✓ 节点没了 ✗ 不可能「就地站起来」✗
-#   → 死亡时记下「白板 + 位置 + 归属 + 父节点」✓ 回合结束时**按记录重建** ✓
-#   ⚠️ 联机 ✓：记录里带 `peer_id` ✓ 每玩家各自的单位 ✓ 不用同步 ✓
-const UNIT_SCENES := {
-	"soldier": "res://scenes/units/soldier.tscn",
-	"tower": "res://scenes/units/tower.tscn",
-}
-var round_graveyard: Array[Dictionary] = []   # 本回合死亡的我方单位 ✓
+#   实现（清场/英雄复原/墓地重建）在 RoundDirector ✓ 这里是转发壳 ✓
+
+var round_graveyard: Array[Dictionary]:
+	get:
+		return round_director.graveyard if round_director != null else [] as Array[Dictionary]
 
 # 死亡时调用 ✓（`Soldier.die()` / `Tower.die()` 在 queue_free 之前调 ✓）
 func record_dead_unit(kind: String, data: Resource, pos: Vector2, peer_id: int, parent: Node) -> void:
-	if data == null:
-		return
-	round_graveyard.append({
-		"kind": kind,
-		"data": data,
-		"pos": pos,
-		"peer": peer_id,
-		"parent": parent,
-	})
-
-# 回合结束 → 逐个**原地重建** ✓（父节点还在就挂回去 ✓ 不在就挂到场景根 ✓）
-func revive_graveyard() -> void:
-	var n := 0
-	for rec in round_graveyard:
-		var kind := String(rec.get("kind", ""))
-		if not UNIT_SCENES.has(kind):
-			continue
-		var scene := load(String(UNIT_SCENES[kind])) as PackedScene
-		if scene == null:
-			continue
-		var u = scene.instantiate()
-		# 白板 / 归属 / 位置 ✓ 必须在 add_child 之前设 ✓（_ready 里要用）
-		if kind == "soldier":
-			u.soldier_data = rec["data"]
-		elif kind == "tower":
-			u.tower_data = rec["data"]
-		u.owner_peer_id = int(rec["peer"])
-		var parent: Node = rec.get("parent")
-		if parent == null or not is_instance_valid(parent):
-			parent = get_tree().current_scene
-		if parent == null:
-			continue
-		parent.add_child(u)
-		u.global_position = rec["pos"]
-		n += 1
-	round_graveyard.clear()
-	if n > 0:
-		print("【回合复原】重建我方单位 ", n, " 个 ✓（兵/塔 原地 ✓）")
+	if round_director != null:
+		round_director.record_dead_unit(kind, data, pos, peer_id, parent)
 
 func on_round_end(reason: String) -> void:
-	# ① 清空场地 ✓（所有敌人 + Boss ✓）
-	var cleared := 0
-	for e in get_tree().get_nodes_in_group("enemies"):
-		if e != null and is_instance_valid(e):
-			e.queue_free()
-			cleared += 1
-	for b in get_tree().get_nodes_in_group("bosses"):
-		if b != null and is_instance_valid(b):
-			b.queue_free()
-			cleared += 1
-	# ② 我方英雄**原地复原** ✓
-	if hero_states != null:
-		hero_states.revive_all_in_place()
-	# ③ 兵 / 塔**原地重建** ✓（批 4.5 ✓）
-	revive_graveyard()
-	print("【回合结束】", reason, " 清场 ", cleared, " 只 ✓ 英雄已原地复原 ✓ 兵/塔已重建 ✓")
-
-func _check_game_over() -> void:
-	if _game_over_fired:
-		return
-	for pid in players.keys():
-		var pl: PlayerData = players.get(pid)
-		if pl != null and pl.is_defeated():
-			_game_over_fired = true
-			print("【游戏失败】玩家 ", pid, " 生命值归零 ✓")
-			EventBus.game_over.emit()
-			return
+	if round_director != null:
+		round_director.on_round_end(reason)
 
 # 怪物死亡的唯一结算点。**一个信号带全信息**（金币 / 经验 / 位置），怪自己不碰 GameManager。
 # 金币：无条件给本地玩家（第四刀语义，等多人归属统一）。
