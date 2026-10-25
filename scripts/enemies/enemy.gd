@@ -559,37 +559,8 @@ func _exit_tree() -> void:
 # 怪物这条的特点：**没有天赋格、没有等级、没有台账**，效果只来自三处 ——
 #   出厂被动（白板）+ 生成时抽到的词缀（无条件 CardEffect）+ 运行时容器 active_effects。
 
-# 白板：直接读 EnemyData。**不含力敏智** —— 怪物没有力敏智（与兵 / 塔一致）。
-func base_stats() -> Dictionary:
-	return {
-		StatBlock.StatType.MAX_HP: enemy_data.max_hp,
-		StatBlock.StatType.HP_REGEN: 0.0,
-		StatBlock.StatType.ATTACK: enemy_data.attack,
-		StatBlock.StatType.DEFENSE: enemy_data.defense,
-		StatBlock.StatType.MOVE_SPEED: enemy_data.move_speed,
-		StatBlock.StatType.ATTACK_SPEED: enemy_data.attack_speed,
-		StatBlock.StatType.ATTACK_RANGE: enemy_data.attack_range,
-		StatBlock.StatType.SKILL_DAMAGE: 0.0,
-		StatBlock.StatType.COOLDOWN_REDUCTION: 0.0,
-		# 批 13-A：四个新属性（**这三份 base 字典都要有** ✗ —— 少一份，StatBlock 就会报「没有键 14」✓）
-		StatBlock.StatType.CRIT_CHANCE: 0.0,
-		StatBlock.StatType.CRIT_DAMAGE: 0.0,
-		StatBlock.StatType.LIFESTEAL: 0.0,
-		StatBlock.StatType.DODGE: 0.0,
-		# 批 34：三个新属性（**三份 base 字典都要有** ✗ 少一份就崩 ✓）
-		StatBlock.StatType.EXP_GAIN: 0.0,
-		StatBlock.StatType.PHYSICAL_PEN: 0.0,
-		StatBlock.StatType.MAGIC_PEN: 0.0,
-		StatBlock.StatType.TRAINING_SPEED: 0.0,   # 批 34-I
-		StatBlock.StatType.TALENT_CAP: 0.0,       # 批 34-M
-		StatBlock.StatType.LUCK: 0.0,             # 批 34-M
-		StatBlock.StatType.FINAL_DAMAGE: 0.0,     # 批 34-O
-		StatBlock.StatType.DAMAGE_REDUCTION: 0.0, # 批 34-O
-		StatBlock.StatType.FIXED_PEN: 0.0,        # 批 34-O
-		StatBlock.StatType.ENEMY_COUNT: 0.0,      # 批 6.18
-		StatBlock.StatType.ENEMY_STRENGTH: 0.0,
-		StatBlock.StatType.KILL_GOLD: 0.0,        # 批 6.20（击杀金币 ✓）
-	}
+# 白板：**唯一构造点在 StatBlock.base_stats_from** ✓（【解耦 · 2026-10-25 蓝图A】原手写字典已删 ✓）
+# 怪物不含力敏智（与兵 / 塔一致 ✓）。
 
 # unit_context：**纯数据快照**。unit_type 用**真实类型**（小兵型怪 = SOLDIER，Boss 也是 SOLDIER）——
 # 阵营由 UnitData.faction 表达，UnitType 里永远没有 ENEMY（见 enemy_data.gd 文件头）。
@@ -635,7 +606,8 @@ func recalculate_stats() -> void:
 	if enemy_data == null:
 		return
 	stats.clear_modifiers()
-	var base := base_stats()
+	# 【解耦 · 2026-10-25 蓝图A】白板字典走唯一构造点 ✓（原来本文件手写一份 ✗）
+	var base := StatBlock.base_stats_from(enemy_data)
 	var ctx := make_context(base)
 	for src in _collect_effect_sources():
 		StatBlock.apply_all(stats, src["effects"], src["uid"], ctx)

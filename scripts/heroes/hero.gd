@@ -504,47 +504,20 @@ func _make_unit_context(base: Dictionary) -> Dictionary:
 # 白板属性 = HeroData 原始值 + 等级成长 + 台账追溯，**不做力敏智换算**
 # （换算搬进 StatBlock.recalculate 了，因为它要读「最终力敏智」）。
 # 注意这里读的是**当前形态白板** `_form_data`（默认 = 灵魂白板），不是 @export 的 hero_data。
+# 【解耦 · 2026-10-25 蓝图A】公共 7 键 + 全属性置零走 StatBlock.base_stats_from ✓（手写 28 键字典已删 ✓）
 func _compute_base_stats() -> Dictionary:
 	var d := _form_data
 	var lv := hero_progress.current_level
-	var out := {
-		StatBlock.StatType.MAX_HP: d.max_hp,
-		StatBlock.StatType.HP_REGEN: 0.0,
-		StatBlock.StatType.ATTACK: d.attack,
-		StatBlock.StatType.DEFENSE: d.defense,
-		StatBlock.StatType.MOVE_SPEED: d.move_speed,
-		StatBlock.StatType.ATTACK_SPEED: d.attack_speed,
-		StatBlock.StatType.ATTACK_RANGE: d.attack_range,
-		StatBlock.StatType.SKILL_DAMAGE: 0.0,
-		StatBlock.StatType.COOLDOWN_REDUCTION: 0.0,
-		# 批 13-A：四个新属性（**这三份 base 字典都要有** ✗ —— 少一份，StatBlock 就会报「没有键 14」✓）
-		StatBlock.StatType.CRIT_CHANCE: 0.0,
-		StatBlock.StatType.CRIT_DAMAGE: 0.0,
-		StatBlock.StatType.LIFESTEAL: 0.0,
-		StatBlock.StatType.DODGE: 0.0,
-		# 批 34：三个新属性（**三份 base 字典都要有** ✗ 少一份就崩 ✓）
-		StatBlock.StatType.EXP_GAIN: 0.0,
-		StatBlock.StatType.PHYSICAL_PEN: 0.0,
-		StatBlock.StatType.MAGIC_PEN: 0.0,
-		StatBlock.StatType.TRAINING_SPEED: 0.0,   # 批 34-I（修炼速度 ✓ 武学系统）
-		StatBlock.StatType.TALENT_CAP: 0.0,       # 批 34-M（天赋上限 ✓）
-		StatBlock.StatType.LUCK: 0.0,             # 批 34-M（幸运 ✓）
-		StatBlock.StatType.FINAL_DAMAGE: 0.0,     # 批 34-O（最终伤害 ✓）
-		StatBlock.StatType.DAMAGE_REDUCTION: 0.0, # 批 34-O（受伤减免 ✓）
-		StatBlock.StatType.FIXED_PEN: 0.0,        # 批 34-O（固定穿透 ✓）
-		StatBlock.StatType.ENEMY_COUNT: 0.0,      # 批 6.18
-		StatBlock.StatType.ENEMY_STRENGTH: 0.0,
-		StatBlock.StatType.KILL_GOLD: 0.0,        # 批 6.20（击杀金币 ✓）
-		# 【批 6.17 修】**这行被我误删过** ✗ —— 删重复的 LIFESTEAL 时块范围算错 ✗ → 力量键缺失 ✓ → 运行期崩 ✓
+	var base := StatBlock.base_stats_from(d, {
 		StatBlock.StatType.STR: d.strength + float(lv - 1) * d.str_growth,
 		StatBlock.StatType.AGI: d.agility + float(lv - 1) * d.agi_growth,
 		StatBlock.StatType.INT: d.intelligence + float(lv - 1) * d.int_growth,
-	}
+	})
 	# 固定值成长追溯：Σ (当前等级 - retroactive_level) × 成长值（覆盖所有真实属性）
 	for st in StatBlock.StatType.values():
 		if StatBlock.is_concrete(st):
-			out[st] = float(out[st]) + hero_progress.growth_bonus_for(st)
-	return out
+			base[st] = float(base[st]) + hero_progress.growth_bonus_for(st)
+	return base
 
 # 主属性：只有它给「每点 +1 攻击」。取值必须落在力/敏/智之内，否则换算整段会被跳过
 # （data/units/*.tres 曾经写成 0=MAX_HP，导致力量涨了攻击不动 —— 自检 P1 现在就守这条）。

@@ -31,7 +31,8 @@ func recalculate(active_effects: Dictionary = {}, alive_time: float = 0.0) -> vo
 	if unit_data == null:
 		return
 	stats.clear_modifiers()
-	var base := base_stats()
+	# 【解耦 · 2026-10-25 蓝图A】白板字典走唯一构造点 ✓（原来本文件手写一份 ✗ 加属性三处同步 ✗）
+	var base := StatBlock.base_stats_from(unit_data)
 	var ctx := make_context(base, alive_time)
 
 	# 唯一循环：把「这个单位身上有哪些来源」逐条进池（顺序 = 应用顺序）。
@@ -61,38 +62,8 @@ func collect_sources(active_effects: Dictionary = {}) -> Array:
 		out.append({"uid": String(uid), "effects": active_effects[uid]})
 	return out
 
-# 白板：直接读 UnitData。**不含力敏智** —— 兵 / 塔没有力敏智。
-# 塔不移动 → MOVE_SPEED 读出来恒为 0，但这一项保留（同一套规则，兵的下一刀直接用）。
-func base_stats() -> Dictionary:
-	return {
-		StatBlock.StatType.MAX_HP: unit_data.max_hp,
-		StatBlock.StatType.HP_REGEN: 0.0,
-		StatBlock.StatType.ATTACK: unit_data.attack,
-		StatBlock.StatType.DEFENSE: unit_data.defense,
-		StatBlock.StatType.MOVE_SPEED: unit_data.move_speed,
-		StatBlock.StatType.ATTACK_SPEED: unit_data.attack_speed,
-		StatBlock.StatType.ATTACK_RANGE: unit_data.attack_range,
-		StatBlock.StatType.SKILL_DAMAGE: 0.0,
-		StatBlock.StatType.COOLDOWN_REDUCTION: 0.0,
-		# 批 13-A：四个新属性（默认 0 → **行为零变化** ✓ 要用才加）
-		StatBlock.StatType.CRIT_CHANCE: 0.0,
-		StatBlock.StatType.CRIT_DAMAGE: 0.0,
-		StatBlock.StatType.LIFESTEAL: 0.0,
-		StatBlock.StatType.DODGE: 0.0,
-		# 批 34：三个新属性（**三份 base 字典都要有** ✗ 少一份就崩 ✓）
-		StatBlock.StatType.EXP_GAIN: 0.0,
-		StatBlock.StatType.PHYSICAL_PEN: 0.0,
-		StatBlock.StatType.MAGIC_PEN: 0.0,
-		StatBlock.StatType.TRAINING_SPEED: 0.0,   # 批 34-I
-		StatBlock.StatType.TALENT_CAP: 0.0,       # 批 34-M
-		StatBlock.StatType.LUCK: 0.0,             # 批 34-M
-		StatBlock.StatType.FINAL_DAMAGE: 0.0,     # 批 34-O
-		StatBlock.StatType.DAMAGE_REDUCTION: 0.0, # 批 34-O
-		StatBlock.StatType.FIXED_PEN: 0.0,        # 批 34-O
-		StatBlock.StatType.ENEMY_COUNT: 0.0,      # 批 6.18（进攻怪数量 ✓）
-		StatBlock.StatType.ENEMY_STRENGTH: 0.0,   # 批 6.18（进攻怪强度 ✓）
-		StatBlock.StatType.KILL_GOLD: 0.0,        # 批 6.20（击杀金币 ✓）
-	}
+# 白板：**唯一构造点在 StatBlock.base_stats_from** ✓（【解耦 · 2026-10-25 蓝图A】原手写字典已删 ✓）
+# 兵 / 塔不含力敏智 ✓ 塔不移动 → MOVE_SPEED 恒为 0（同一套规则 ✓）。
 
 # unit_context：**纯数据快照**（不是节点引用），统一走 StatBlock.make_context。
 # unit_type 决定 _matches 的 target_type 过滤（TOWER / SOLDIER / ALL_UNITS 才吃得掉）。

@@ -107,6 +107,27 @@ static func is_ratio_stat(stat: int) -> bool:
 		or stat == StatType.LIFESTEAL or stat == StatType.DODGE \
 		or stat == StatType.EXP_GAIN or stat == StatType.PHYSICAL_PEN or stat == StatType.MAGIC_PEN   # 批 34：三个新的也都是小数 ✓
 
+# 【解耦 · 2026-10-25 蓝图A】白板字典的**唯一构造点** ✓ —— 原来三份手写字典
+#   （unit_stats / hero / enemy 各一份）「加新属性要改四处、少一处运行期崩」✗ 收敛到这里：
+#   规则 = 全部**真实属性**键先置 0（伪属性 ALL_STATS / PRIMARY_ATTR 不进白板 ✓ 与原手写字典一致 ✓）
+#   → 拷白板 7 键 → merge extra（英雄的力敏智+成长 / 台账追溯等）。
+#   → 以后新增 StatType 只改枚举 + stat_display_name ✓ 这里零维护 ✓
+static func base_stats_from(data: UnitData, extra: Dictionary = {}) -> Dictionary:
+	var out: Dictionary = {}
+	for st in StatType.values():
+		if is_concrete(st):
+			out[st] = 0.0
+	if data != null:
+		out[StatType.MAX_HP] = data.max_hp
+		out[StatType.ATTACK] = data.attack
+		out[StatType.DEFENSE] = data.defense
+		out[StatType.MOVE_SPEED] = data.move_speed
+		out[StatType.ATTACK_SPEED] = data.attack_speed
+		out[StatType.ATTACK_RANGE] = data.attack_range
+	for k in extra:
+		out[k] = extra[k]
+	return out
+
 # ALL_STATS 展开成哪几个（严格三个，扩张新属性时不要动这里）
 const ALL_STATS_EXPAND := [StatType.STR, StatType.AGI, StatType.INT]
 
