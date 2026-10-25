@@ -3,16 +3,8 @@ extends Node
 
 const LOCAL_PEER_ID := 0
 
-# 击杀经验的分享半径：怪死时，**以死亡位置为圆心、这个半径内的所有英雄各自获得全额**（不平分）。
-# 半径内没有英雄 → 经验丢弃；基地不是英雄，不参与。
-# 【为什么就放这里】（第十六刀收尾批**复核过**的结论 ✓ 不是忘了拆 ✗）
-#   本条原标「【临时放这】」✓ 收尾批重新判了一次：现在**只有这一个**战斗规则常量 ✓ ——
-#   为一个常量新开 `battle_rules.gd` 是**提前抽象** ✗（项目自己的规矩：见 unit_stats.gd 顶部「不要现在提前抽象」✓）。
-#   判据（照抄原来那句的触发条件 ✓）：**当第二个这类常量出现时**（伤害减免 / 索敌 / 复活时长…）→
-#   参照 scripts/core/economy.gd 抽成独立文件 ✓；在那之前它就在这里，且**不许再多堆** ✗。
-const EXP_SHARE_RADIUS := 1200.0
-
 # 当前对局的玩家数据：peer_id -> PlayerData（单机时只有一个本地玩家）
+# （击杀经验分享半径 EXP_SHARE_RADIUS 已随英雄查询搬到 scripts/core/hero_query.gd ✓ 2026-10-25 蓝图B 第三刀 ✓）
 var players: Dictionary = {}
 
 # 英雄状态机与救援窗口（全队共用一份）
@@ -105,12 +97,13 @@ func on_round_end(reason: String) -> void:
 
 # 怪物死亡的唯一结算点。**一个信号带全信息**（金币 / 经验 / 位置），怪自己不碰 GameManager。
 # 金币：无条件给本地玩家（第四刀语义，等多人归属统一）。
-# 经验：按死亡位置半径分发，见 distribute_exp。
+# 经验：按死亡位置半径分发，见 HeroQuery.distribute_exp。
 func _on_enemy_died(gold_drop: int, exp_drop: int, position: Vector2) -> void:
 	# 【批 6.20】击杀金币 +N ✓（用户表：`大鱼吃小鱼：击杀金币+50` ✓）
-	var _kg: int = int(_local_stat(StatBlock.StatType.KILL_GOLD))
+	# 【解耦 · 2026-10-25】英雄聚合取数走 HeroQuery ✓（原 _local_stat/_local_luck/distribute_exp 已搬走 ✓）
+	var _kg: int = int(HeroQuery.player_stat(LOCAL_PEER_ID, StatBlock.StatType.KILL_GOLD))
 	add_gold(gold_drop + _kg)
-	distribute_exp(exp_drop, position)
+	HeroQuery.distribute_exp(exp_drop, position)
 	grow_training_counters(1)     # 【批 34-I】修炼值：每次击杀 +1 ✓
 	refresh_unlocks_all("kill")   # 【批 34-F】击杀事件 → 重评估（计数类解锁 ✓）
 
@@ -196,24 +189,7 @@ func grant_card_for(peer_id: int, card: CardData) -> bool:
 	refresh_unlocks_all("acquire")   # 拿到新卡 → 可能解锁后续卡 ✓
 	return true
 
-# 经验分发：以 center 为圆心、EXP_SHARE_RADIUS 为半径，**范围内每个英雄各得全额**（不平分）。
-# 半径内没有英雄 → 丢弃（不兜底给本地玩家）。基地不是英雄，不拿经验。
-# 走 Hero.add_exp() —— 它会重算属性并广播 hero_exp_changed / hero_leveled_up。
-func distribute_exp(amount: int, center: Vector2) -> void:
-	if amount <= 0:
-		return
-	for h in get_tree().get_nodes_in_group("heroes"):
-		if not (h is Node2D) or not is_instance_valid(h):
-			continue
-		if (h as Node2D).global_position.distance_to(center) > EXP_SHARE_RADIUS:
-			continue
-		if h.has_method("add_exp"):
-			# 【批 34】「经验获取」属性（天赋包）✓ 池内存小数（0.6 = +60%）✓ 没有 stats 时按 1.0 ✓
-			var exp_mult := 1.0
-			var st = h.get("stats")
-			if st != null and st is StatBlock:
-				exp_mult = 1.0 + float((st as StatBlock).get_final(StatBlock.StatType.EXP_GAIN))
-			h.add_exp(int(round(float(amount) * exp_mult)))
+# 经验分发：已搬到 HeroQuery.distribute_exp ✓（2026-10-25 蓝图B 第三刀 ✓ 半径常量同去 ✓）
 
 # 建一个玩家的对局数据。开局金币从 Economy.STARTING_GOLD 取（数值不在这里硬编码）。
 # 【解耦 · 2026-10-25 蓝图B 前置】升公开 ✓ —— 自检/多人扩位都要建玩家 ✓ 它本就是合法 API ✗ 不是实现细节 ✗
@@ -331,36 +307,13 @@ func try_draw(cost: int) -> Array[CardData]:
 	if p == null:
 		return []
 	var before: int = p.gold
-	var cards: Array[CardData] = p.try_draw(cost, _local_luck())
+	var cards: Array[CardData] = p.try_draw(cost, HeroQuery.player_luck(LOCAL_PEER_ID))
 	if p.gold != before:
 		EventBus.gold_changed.emit(p.gold)
 	return cards
 
-# 【批 34-M】本地英雄的幸运 ✓（影响 SP/EX 出现率 ✓）
-# 【批 6.20】**读本地玩家某个属性** ✓（与 `_local_luck` 同款 ✓ 取所有英雄里的最大值 ✓）
-#   ⚠️ 为什么取 max 不是 sum ✗：卡挂在**玩家**（`TalentSlot`）上 ✓ 每个英雄看到的都是同一份 ✓ → sum 会按英雄数翻倍 ✗
-func _local_stat(stat: int) -> float:
-	var best := 0.0
-	for h in get_tree().get_nodes_in_group("heroes"):
-		if h == null or not is_instance_valid(h):
-			continue
-		if h.get("hero_progress") == null:
-			continue
-		if int(h.hero_progress.owner_peer_id) != LOCAL_PEER_ID:
-			continue
-		var st = h.get("stats")
-		if st == null:
-			continue
-		best = maxf(best, float((st as StatBlock).get_final(stat)))
-	return best
-
-func _local_luck() -> float:
-	for h in get_tree().get_nodes_in_group("heroes"):
-		if h != null and is_instance_valid(h) and h.has_method("luck"):
-			var pid_h: int = 0 if h.get("hero_progress") == null else h.hero_progress.owner_peer_id
-			if pid_h == LOCAL_PEER_ID:
-				return float(h.luck())
-	return 0.0
+# 【已搬走 · 2026-10-25 蓝图B 第三刀】_local_stat / _local_luck / distribute_exp
+#   → scripts/core/hero_query.gd 的 player_stat / player_luck / distribute_exp（英雄聚合查询域 ✓）
 
 # 【批 34-S】**刷新**的本地玩家入口（免费次数优先 ✓）—— 规则在 PlayerData.try_refresh ✓
 func try_refresh(cost: int) -> Array[CardData]:
@@ -368,7 +321,7 @@ func try_refresh(cost: int) -> Array[CardData]:
 	if p == null:
 		return []
 	var before: int = p.gold
-	var cards: Array[CardData] = p.try_refresh(cost, _local_luck())
+	var cards: Array[CardData] = p.try_refresh(cost, HeroQuery.player_luck(LOCAL_PEER_ID))
 	if p.gold != before:
 		EventBus.gold_changed.emit(p.gold)
 	return cards
