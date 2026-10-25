@@ -15,7 +15,6 @@
 [sub_resource type="Resource" id="Resource_ghd5r"]
 script = ExtResource("2_pc75b")
 tag_filter = "武功秘籍"
-name_filter = "绝世"
 description = "绝世武功5元一本：选取后随机获得一本武功秘籍，有概率获得绝世武功。"
 
 [sub_resource type="Resource" id="Resource_v8j07"]

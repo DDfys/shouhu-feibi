@@ -974,9 +974,7 @@ static func _extract_card_ids(s: String, name_to_id: Dictionary) -> Array[String
 #     `从队友已拥有的天赋里复制一张` ✓ / `获得一本未获得的随机武学` ✓ / `获得时天赋上限+1` ✓
 #   ⚠️ 只认**获得/复制/拿到**语义 ✓ —— `获取后将问道长生加入卡池`（加入池 ✗ 不是发牌 ✗）不算 ✓
 static func parse_grant_token(tok: String) -> Dictionary:
-	var t := tok.strip_edges()
-	if t.find("：") >= 0 and t.find("：") <= 12:
-		t = t.substr(t.find("：") + 1).strip_edges()
+	var t := strip_label_prefix(tok)
 	var has_gain: bool = t.find("获得") >= 0 or t.find("复制") >= 0 or t.find("拿到") >= 0
 	if not has_gain:
 		return {"ok": false, "reason": "不是获得卡类"}
@@ -1008,9 +1006,14 @@ static func parse_grant_token(tok: String) -> Dictionary:
 	# 非入口
 	if t.find("非入口") >= 0:
 		eff.exclude_entry = true
-	# 必然绝世 → 名字过滤
-	if t.find("绝世") >= 0:
-		eff.name_filter = "绝世"
+	# 「有概率获得绝世」只是结果说明，不能把普通秘籍排除。
+	# 仅直接指定绝世、或「必然是绝世」等非概率分句设置名字过滤。
+	for clause in t.replace(",", "，").replace("。", "，").split("，"):
+		if clause.contains("概率") or clause.contains("几率") or clause.contains("机会"):
+			continue
+		if clause.contains("绝世"):
+			eff.name_filter = "绝世"
+			break
 	# 武学 / 武功 → 词条过滤（表中词条 = 武功秘籍 ✓）
 	if t.find("武功秘籍") >= 0 or t.find("武学秘籍") >= 0 or t.find("武功") >= 0 or t.find("武学") >= 0:
 		eff.tag_filter = "武功秘籍"
