@@ -28,6 +28,15 @@ const GROUP_ENEMIES := "enemies"   # 英雄自动索敌用，与 heroes 对称
 const GROUP_BUILDINGS := "building"  # 前两档都没有时的退而求其次目标（基地 / 塔）
 const GROUP_BOSSES := "bosses"       # Boss：HUD 血条订阅 boss_* 信号，不轮询这个组
 
+# 【批 6.37】**「进攻怪强度」的绿字加成** ✓（SpawnGate 每波按玩家属性设置 ✓）
+#   ⚠️ 旧版 `SpawnGate` 是 `data.duplicate()` + 直接改 `max_hp/attack/defense` ✗ —— **改了白板** ✗
+#   用户 2026-10-25 指出：应该走**绿字** ✓ 否则：(a) 违反「白板是静态值」的约定 ✗
+#   (b) **破坏同区相加** ✗（白板烘成 450 后，再来个 -50% 减益 → 225，而正确是 300×(1+0.5-0.5)=300 ✗）
+#   (c) `stats.get_final()` 看不到那 50% ✗ 不可调试 ✗
+#   范围（用户拍板 A ✓）：**只缩放 生命 / 攻击 / 防御** ✓ 不动移速/攻速/射程 ✗
+const SPAWN_BONUS_STATS := [StatBlock.StatType.MAX_HP, StatBlock.StatType.ATTACK, StatBlock.StatType.DEFENSE]
+var spawn_bonus_pct: float = 0.0   # 0 = 无加成 ✓
+
 # ---------- 战斗机制（第十二刀）：通用容器，**没有 Boss 专属机制** ----------
 # 条件效果的检查节拍（秒）：TIME_AFTER 类条件**每秒检查一次**（累加形式，与 _attack_cd 同性质，
 # 不用 Timer 节点 —— 见 ARCHITECTURE §十七：新效果来源是「新的写入方」，不是新的计时机制）。
@@ -611,6 +620,10 @@ func recalculate_stats() -> void:
 	var ctx := make_context(base)
 	for src in _collect_effect_sources():
 		StatBlock.apply_all(stats, src["effects"], src["uid"], ctx)
+	# 【批 6.37】进攻怪强度 → **绿字** ✓（同一 source_uid ✓ 反复重算幂等 ✓）
+	if spawn_bonus_pct != 0.0:
+		for _st in SPAWN_BONUS_STATS:
+			stats.add_percent(_st, spawn_bonus_pct, "spawn:strength")
 	stats.recalculate(base, StatBlock.NO_PRIMARY_ATTR)
 	_refresh_combat_copies()
 

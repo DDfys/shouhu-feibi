@@ -52,16 +52,16 @@ func spawn_wave(count: int, wave_index: int, boss: bool = false) -> Array:
 	var out: Array = []
 	var data: EnemyData = enemy_data
 	# 【批 6.19】进攻怪修正 ✓（数量 +N ✓ 强度 ×(1+Σ%) ✓）
+	# 【批 6.37】**强度改成绿字** ✗（用户 2026-10-25 指出：不该改白板 ✓）
+	#   旧版 `data.duplicate()` + `data.max_hp *= mul` 有**两个**问题 ✗：
+	#     ① 改白板 ✓ 违反「白板=静态值」约定 ✓ 破坏同区相加 ✓ `get_final()` 看不到 ✓
+	#     ② **偶数波会把它冲掉** ✗ —— 下面 `alternate_enemy_data` 会整个覆盖 `data` ✗
+	#   现在：把 pct 传给每只怪 ✓ `Enemy.recalculate_stats()` 里进 `_percent` 桶 ✓
 	var mods := _wave_mods()
 	count += int(mods["count"])
 	var _pct: float = float(mods["pct"])
-	if _pct > 0.0 and data != null:
-		data = data.duplicate() as EnemyData   # 副本 ✓ 不污染共享白板 ✓
-		var mul: float = 1.0 + _pct
-		data.max_hp *= mul
-		data.attack *= mul
-		data.defense *= mul
-		print("[SpawnGate] 进攻怪强度 +%.0f%% → hp=%.0f atk=%.0f def=%.0f" % [_pct * 100.0, data.max_hp, data.attack, data.defense])
+	if _pct > 0.0:
+		print("[SpawnGate] 进攻怪强度 +%.0f%%（绿字 ✓ 只缩放 生命/攻击/防御 ✓）" % (_pct * 100.0))
 	# 交替白板：偶数波换一份，让难度有变化。**不是元规则** —— 只是换一份 .tres。
 	if alternate_enemy_data != null and wave_index % 2 == 0:
 		data = alternate_enemy_data
@@ -78,6 +78,8 @@ func spawn_wave(count: int, wave_index: int, boss: bool = false) -> Array:
 	for i in range(count):
 		var e = scene.instantiate()
 		e.enemy_data = data
+		if _pct > 0.0:
+			e.spawn_bonus_pct = _pct   # 【批 6.37】绿字加成 ✓ 必须在 add_child 之前（_ready 里会 recalculate_stats ✓）
 		# 在 add_child 之前绑定：Enemy._ready 里只在 destination 为空时才自动认领
 		if dest != null:
 			e.bind_destination(dest)

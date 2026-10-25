@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>天赋表编辑器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft YaHei", system-ui, sans-serif; background:#1b1e24; color:#e6e6e6; }
+  header { position:sticky; top:0; z-index:10; background:#232830; border-bottom:2px solid #3a4250; padding:10px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 16px 0 0; color:#ffd479; }
+  button { background:#2e3642; color:#e6e6e6; border:1px solid #4a5568; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  button:hover { background:#3b4555; border-color:#6b7a90; }
+  button.primary { background:#3d6b4a; border-color:#4e8a5f; }
+  button.danger { background:#6b3d3d; border-color:#8a4e4e; }
+  button.small { padding:2px 8px; font-size:12px; }
+  .wrap { padding:12px 16px 60px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid #3a4250; padding:4px 6px; vertical-align:top; font-size:13px; }
+  th { background:#2a303a; position:sticky; top:56px; z-index:5; font-weight:600; color:#9fb3c8; }
+  td.idx { width:40px; text-align:center; color:#6b7a90; }
+  td.n { width:150px; }
+  td.r { width:90px; }
+  td.tag { width:150px; }
+  td.cell { min-width:520px; }
+  td.desc { width:220px; }
+  td.unlock { width:170px; }
+  td.occ { width:70px; text-align:center; }
+  td.icon { width:150px; }
+  input[type=text], input[type=number], select, textarea {
+    background:#1b1e24; color:#e6e6e6; border:1px solid #4a5568; border-radius:4px; padding:3px 6px; font-size:13px; font-family:inherit;
+  }
+  input[type=text] { width:100%; }
+  textarea { width:100%; min-height:52px; resize:vertical; }
+  select { max-width:220px; }
+  .eff-list { display:flex; flex-direction:column; gap:6px; }
+  .eff { background:#232830; border:1px solid #3a4250; border-radius:6px; padding:6px 8px; }
+  .eff-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:2px 0; }
+  .eff-label { color:#9fb3c8; min-width:64px; font-size:12px; }
+  .cond-wrap { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .hint { color:#6b7a90; font-size:12px; }
+  .tag-ok { color:#7ec97e; } .tag-no { color:#c97e7e; }
+  .row-actions { position:sticky; left:0; }
+  dialog { background:#232830; color:#e6e6e6; border:1px solid #4a5568; border-radius:10px; max-width:760px; padding:20px; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  dialog h2 { margin:0 0 12px; color:#ffd479; font-size:16px; }
+  dialog .grp { margin:8px 0; }
+  dialog .grp b { color:#9fb3c8; font-weight:600; }
+  .chip { display:inline-block; background:#2e3642; border:1px solid #4a5568; border-radius:12px; padding:1px 8px; margin:2px; font-size:12px; cursor:pointer; }
+  .chip:hover { background:#3b4555; }
+  .stat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; max-height:280px; overflow:auto; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>天赋表编辑器</h1>
+  <button class="primary" onclick="addRow()">＋ 新增一行</button>
+  <button onclick="importCsv()">📥 导入 CSV</button>
+  <button onclick="exportCsv()">📤 导出 CSV</button>
+  <button onclick="openTerm()">📖 术语速查</button>
+  <button class="danger" onclick="clearAll()">清空全部</button>
+  <span class="hint" id="status">已保存到本机浏览器（localStorage）</span>
+</header>
+
+<div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>名称</th><th>稀有度</th><th>卡片词条</th><th>效果（可多条）</th>
+        <th>描述</th><th>解锁条件</th><th>占格</th><th>图标</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<dialog id="termDlg">
+  <h2>术语速查（与解析器完全一致）</h2>
+  <div id="termBody"></div>
+  <div style="text-align:right;margin-top:14px"><button onclick="document.getElementById('termDlg').close()">关闭</button></div>
+</dialog>
+
+<script>
+// ==================== 术语表（全部来自代码，中文映射） ====================
+// 属性：StatType 0..29（stat_block.gd stat_display_name）
+const STATS = [
+  [0,"生命上限"],[1,"生命恢复"],[2,"攻击"],[3,"防御"],[4,"移速"],[5,"攻速"],
+  [6,"射程"],[7,"技能伤害"],[8,"冷却缩减"],[9,"力量"],[10,"敏捷"],[11,"智力"],
+  [12,"全属性"],[13,"主属性"],[14,"暴击率"],[15,"暴击伤害"],[16,"吸血"],[17,"闪避"],
+  [18,"经验获取"],[19,"物理穿透"],[20,"法术穿透"],[21,"修炼速度"],[22,"天赋上限"],
+  [23,"幸运"],[24,"最终伤害"],[25,"受伤减免"],[26,"固定穿透"],
+  [27,"进攻怪数量"],[28,"进攻怪强度"],[29,"击杀金币"]
+];
+// 比例型属性（存小数，显示 ×100）
+const RATIO_STATS = [7,8,14,15,16,17,18,19,20];
+
+// 触发条件：EffectCondition.TriggerType
+const TRIGGERS = [
+  { v:"KILL",           cn:"每击杀 N 只怪",                need:"N", unit:"只" },
+  { v:"WAVE_STARTED",   cn:"每波开始（第 N 波起）",          need:"N", unit:"波" },
+  { v:"WAVE_CLEARED",   cn:"每波结束 / 波次结算",            need:null },
+  { v:"SKILL_CAST",     cn:"每次技能命中 / 施放技能",         need:"N", unit:"次" },
+  { v:"DAMAGE_DEALT",   cn:"每次攻击 / 造成 N 次伤害",        need:"N", unit:"次" },
+  { v:"DAMAGE_TAKEN",   cn:"每次受到伤害",                   need:"N", unit:"次" },
+  { v:"HERO_LEVEL_UP",  cn:"每升 N 级",                     need:"N", unit:"级" },
+  { v:"TIME_AFTER",     cn:"存活满 N 秒后",                  need:"N", unit:"秒" },
+  { v:"HP_BELOW",       cn:"血量低于 N% 时",                 need:"N", unit:"%" },
+  { v:"NEAR_DEATH",     cn:"濒死时（一击致死）",             need:null }
+];
+
+// 条件模式：ConditionalEffect.Mode
+const MODES = [
+  { v:"ONCE",   cn:"一次性（只触发一次，永久生效）" },
+  { v:"TOGGLE", cn:"条件满足时生效、不满足就消失（如血线加攻）" },
+  { v:"REPEAT", cn:"每跨过阈值叠一层（如每击杀100只 +10%）" },
+  { v:"CHARGE", cn:"叠 N 层后触发（第 N 次攻击暴击）" }
+];
+
+// 效果类型（解析器 _build_clause_effect / parse_effect_token 能产出的）
+const EFFECT_KINDS = [
+  { v:"stat",            cn:"加属性（白字固定值 / 绿字百分比）" },
+  { v:"gold",            cn:"加金币" },
+  { v:"growth",          cn:"成长（每级 +N）" },
+  { v:"grant_card",      cn:"获得天赋卡（随机/指定）" },
+  { v:"add_to_pool",     cn:"加入天赋池（解锁待抽）" },
+  { v:"reset_cooldown",  cn:"刷新技能冷却" },
+  { v:"damage_modifier", cn:"伤害修正（对Boss/残血/暴击…）" },
+  { v:"damage",          cn:"造成伤害" },
+  { v:"summon",          cn:"召唤单位" }
+];
+
+const RARITIES = [["R","R"],["SR","SR"],["SSR","SSR"],["UR","UR"],["SP","SP"],["EX","EX"]];
+
+// CSV 列（与 tools/talent_importer.gd 的 IMPORT_COLUMNS 对齐）
+const CSV_COLS = ["id","名称","稀有度","效果描述","系列","占格","解锁","进化目标","图标","效果","备注"];
+
+// ==================== 状态 ====================
+let rows = [];
+const KEY = "talent_editor_rows_v1";
+
+function uid() { return "card" + Math.random().toString(36).slice(2, 8); }
+
+function blankRow() {
+  return { id: uid(), name:"", rarity:"R", tags:"", desc:"", unlock:"开局解锁", occupy:true, icon:"", effects:[] };
+}
+function blankEffect() {
+  return { cond:false, trigger:"KILL", triggerN:1, mode:"ONCE", kind:"stat", stat:2, valueType:1, value:10, extra:"" };
+}
+
+function load() {
+  try { const s = localStorage.getItem(KEY); if (s) rows = JSON.parse(s); } catch(e) {}
+  if (!Array.isArray(rows) || rows.length === 0) rows = [blankRow()];
+}
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(rows));
+  const s = document.getElementById("status");
+  s.textContent = "✓ 已保存（" + rows.length + " 张卡）";
+}
+
+// ==================== 渲染 ====================
+function render() {
+  const tb = document.getElementById("tbody");
+  tb.innerHTML = "";
+  rows.forEach((r, i) => tb.appendChild(renderRow(r, i)));
+  save();
+}
+
+function renderRow(r, i) {
+  const tr = document.createElement("tr");
+
+  const tdIdx = document.createElement("td"); tdIdx.className="idx"; tdIdx.textContent = i+1; tr.appendChild(tdIdx);
+
+  const tdN = document.createElement("td"); tdN.className="n";
+  tdN.innerHTML = '<input type="text" placeholder="卡名" value="' + esc(r.name) + '" oninput="setField(' + i + ',\'name\',this.value)">';
+  tr.appendChild(tdN);
+
+  const tdR = document.createElement("td"); tdR.className="r";
+  const sel = document.createElement("select");
+  RARITIES.forEach(([v,cn]) => { const o = document.createElement("option"); o.value=v; o.textContent=cn; if(v===r.rarity) o.selected=true; sel.appendChild(o); });
+  sel.onchange = () => setField(i, "rarity", sel.value);
+  tdR.appendChild(sel); tr.appendChild(tdR);
+
+  const tdTag = document.createElement("td"); tdTag.className="tag";
+  tdTag.innerHTML = '<input type="text" placeholder="如：江湖系列，武功秘籍" value="' + esc(r.tags) + '" oninput="setField(' + i + ',\'tags\',this.value)">';
+  tr.appendChild(tdTag);
+
+  const tdCell = document.createElement("td"); tdCell.className="cell";
+  tdCell.appendChild(renderEffects(r, i));
+  tr.appendChild(tdCell);
+
+  const tdDesc = document.createElement("td"); tdDesc.className="desc";
+  tdDesc.innerHTML = '<textarea placeholder="风味描述（显示给玩家）" oninput="setField(' + i + ',\'desc\',this.value)">' + esc(r.desc) + '</textarea>';
+  tr.appendChild(tdDesc);
+
+  const tdUnlock = document.createElement("td"); tdUnlock.className="unlock";
+  tdUnlock.innerHTML = '<input type="text" placeholder="如：开局解锁 / 获得X后加入天赋池" value="' + esc(r.unlock) + '" oninput="setField(' + i + ',\'unlock\',this.value)">';
+  tr.appendChild(tdUnlock);
+
+  const tdOcc = document.createElement("td"); tdOcc.className="occ";
+  const cb = document.createElement("input"); cb.type="checkbox"; cb.checked = r.occupy;
+  cb.onchange = () => setField(i, "occupy", cb.checked);
+  tdOcc.appendChild(cb); tr.appendChild(tdOcc);
+
+  const tdIcon = document.createElement("td"); tdIcon.className="icon";
+  tdIcon.innerHTML = '<input type="text" placeholder="assets/sprites/a123.png" value="' + esc(r.icon) + '" oninput="setField(' + i + ',\'icon\',this.value)">';
+  tr.appendChild(tdIcon);
+
+  const tdAct = document.createElement("td");
+  const del = document.createElement("button"); del.className="danger small"; del.textContent="删";
+  del.onclick = () => { if (confirm("删掉第 " + (i+1) + " 行？")) { rows.splice(i,1); render(); } };
+  tdAct.appendChild(del); tr.appendChild(tdAct);
+
+  return tr;
+}
+
+function renderEffects(r, i) {
+  const wrap = document.createElement("div"); wrap.className = "eff-list";
+  r.effects.forEach((e, j) => wrap.appendChild(renderEffect(r, i, e, j)));
+  const add = document.createElement("button"); add.className="small"; add.textContent = "＋ 加一条效果";
+  add.onclick = () => { r.effects.push(blankEffect()); render(); };
+  wrap.appendChild(add);
+  return wrap;
+}
+
+function renderEffect(r, i, e, j) {
+  const box = document.createElement("div"); box.className = "eff";
+
+  // 第 1 行：需要条件吗 + 条件
+  const row1 = document.createElement("div"); row1.className = "eff-row";
+  row1.innerHTML =
+    '<label class="eff-label"><input type="checkbox" ' + (e.cond ? "checked" : "") + ' onchange="setEffect(' + i + ',' + j + ',\'cond\',this.checked)"> 需要条件</label>';
+  if (e.cond) {
+    const trigSel = document.createElement("select");
+    TRIGGERS.forEach(t => { const o = document.createElement("option"); o.value=t.v; o.textContent=t.cn; if(t.v===e.trigger) o.selected=true; trigSel.appendChild(o); });
+    trigSel.onchange = () => { setEffect(i,j,"trigger",trigSel.value); render(); };
+    row1.appendChild(trigSel);
+
+    const trig = TRIGGERS.find(t => t.v === e.trigger);
+    if (trig && trig.need) {
+      const ninp = document.createElement("input"); ninp.type="number"; ninp.min=0; ninp.step=0.1; ninp.value=e.triggerN; ninp.style.width="70px";
+      ninp.onchange = () => setEffect(i,j,"triggerN",parseFloat(ninp.value)||0);
+      row1.appendChild(ninp);
+      const u = document.createElement("span"); u.className="hint"; u.textContent = trig.unit; row1.appendChild(u);
+    }
+
+    const modeSel = document.createElement("select");
+    MODES.forEach(m => { const o = document.createElement("option"); o.value=m.v; o.textContent=m.cn; if(m.v===e.mode) o.selected=true; modeSel.appendChild(o); });
+    modeSel.onchange = () => setEffect(i,j,"mode",modeSel.value);
+    row1.appendChild(modeSel);
+  }
+  box.appendChild(row1);
+
+  // 第 2 行：效果类型 + 参数
+  const row2 = document.createElement("div"); row2.className = "eff-row";
+  row2.innerHTML = '<span class="eff-label">效果</span>';
+  const kindSel = document.createElement("select");
+  EFFECT_KINDS.forEach(k => { const o = document.createElement("option"); o.value=k.v; o.textContent=k.cn; if(k.v===e.kind) o.selected=true; kindSel.appendChild(o); });
+  kindSel.onchange = () => { setEffect(i,j,"kind",kindSel.value); render(); };
+  row2.appendChild(kindSel);
+
+  if (e.kind === "stat") {
+    const stSel = document.createElement("select");
+    STATS.forEach(([v,cn]) => { const o = document.createElement("option"); o.value=v; o.textContent=cn+(RATIO_STATS.includes(v)?"（比例）":""); if(v===e.stat) o.selected=true; stSel.appendChild(o); });
+    stSel.onchange = () => setEffect(i,j,"stat",parseInt(stSel.value));
+    row2.appendChild(stSel);
+
+    const vtSel = document.createElement("select");
+    [["0","固定值（白字 +N）"],["1","百分比（绿字 +N%）"]].forEach(([v,cn]) => { const o=document.createElement("option"); o.value=v; o.textContent=cn; if(String(e.valueType)===v) o.selected=true; vtSel.appendChild(o); });
+    vtSel.onchange = () => setEffect(i,j,"valueType",parseInt(vtSel.value));
+    row2.appendChild(vtSel);
+
+    const vinp = document.createElement("input"); vinp.type="number"; vinp.step=0.1; vinp.value=e.value; vinp.style.width="90px";
+    vinp.onchange = () => setEffect(i,j,"value",parseFloat(vinp.value)||0);
+    row2.appendChild(vinp);
+    const u = document.createElement("span"); u.className="hint"; u.textContent = e.valueType===1 ? "%" : ""; row2.appendChild(u);
+  } else if (e.kind === "gold") {
+    row2.innerHTML += '<span class="hint">金币数量</span>';
+    const vinp = document.createElement("input"); vinp.type="number"; vinp.value=e.value; vinp.style.width="100px";
+    vinp.onchange = () => setEffect(i,j,"value",parseFloat(vinp.value)||0);
+    row2.appendChild(vinp);
+  } else if (e.kind === "growth") {
+    const stSel = document.createElement("select");
+    STATS.forEach(([v,cn]) => { const o=document.createElement("option"); o.value=v; o.textContent=cn; if(v===e.stat) o.selected=true; stSel.appendChild(o); });
+    stSel.onchange = () => setEffect(i,j,"stat",parseInt(stSel.value));
+    row2.appendChild(stSel);
+    const vinp = document.createElement("input"); vinp.type="number"; vinp.step=0.1; vinp.value=e.value; vinp.style.width="90px";
+    vinp.onchange = () => setEffect(i,j,"value",parseFloat(vinp.value)||0);
+    row2.appendChild(vinp);
+    row2.innerHTML += '<span class="hint">每级 +N</span>';
+  } else {
+    // 其它效果：自由文本补充
+    const tinp = document.createElement("input"); tinp.type="text"; tinp.placeholder="补充说明（如：卡id / 筛关键字 / 层数）"; tinp.value=e.extra||""; tinp.style.width="260px";
+    tinp.oninput = () => setEffect(i,j,"extra",tinp.value);
+    row2.appendChild(tinp);
+  }
+  box.appendChild(row2);
+
+  // 第 3 行：条件效果的固定概率 / 冷却
+  if (e.cond) {
+    const row3 = document.createElement("div"); row3.className = "eff-row";
+    row3.innerHTML =
+      '<span class="eff-label">概率</span>' +
+      '<input type="number" min="0" max="100" step="1" value="' + (e.chance||0) + '" style="width:70px" onchange="setEffect(' + i + ',' + j + ',\'chance\',parseFloat(this.value)||0)">' +
+      '<span class="hint">%（0 = 必触发）</span>' +
+      '<span class="eff-label" style="margin-left:12px">冷却</span>' +
+      '<input type="number" min="0" step="0.5" value="' + (e.cooldown||0) + '" style="width:70px" onchange="setEffect(' + i + ',' + j + ',\'cooldown\',parseFloat(this.value)||0)">' +
+      '<span class="hint">秒（0 = 无冷却）</span>';
+    box.appendChild(row3);
+  }
+
+  const rm = document.createElement("button"); rm.className="danger small"; rm.textContent = "删这条效果";
+  rm.onclick = () => { r.effects.splice(j,1); render(); };
+  box.appendChild(rm);
+  return box;
+}
+
+// ==================== 编辑 ====================
+function setField(i, k, v) { rows[i][k] = v; save(); }
+function setEffect(i, j, k, v) { rows[i].effects[j][k] = v; save(); }
+function addRow() { rows.push(blankRow()); render(); }
+function clearAll() { if (confirm("清空全部？不可恢复")) { rows = [blankRow()]; render(); } }
+
+// ==================== 生成效果文本（表格「效果」列的自然语言） ====================
+function statName(v) { const s = STATS.find(x => x[0] === v); return s ? s[1] : ("属性" + v); }
+function ratioStat(v) { return RATIO_STATS.includes(v); }
+
+function effectToText(e) {
+  let body = "";
+  switch (e.kind) {
+    case "stat":
+      body = statName(e.stat) + "+" + e.value + (e.valueType === 1 ? "%" : "");
+      break;
+    case "gold":
+      body = "金币+" + e.value;
+      break;
+    case "growth":
+      body = statName(e.stat) + "成长+" + e.value;
+      break;
+    case "grant_card":
+      body = "获得天赋卡" + (e.extra ? "（" + e.extra + "）" : "");
+      break;
+    case "add_to_pool":
+      body = "加入天赋池" + (e.extra ? "（" + e.extra + "）" : "");
+      break;
+    case "reset_cooldown":
+      body = "立即刷新技能CD";
+      break;
+    case "damage_modifier":
+      body = "伤害修正" + (e.extra ? "（" + e.extra + "）" : "");
+      break;
+    case "damage":
+      body = "造成伤害" + (e.extra ? "（" + e.extra + "）" : "");
+      break;
+    case "summon":
+      body = "召唤" + (e.extra || "单位");
+      break;
+  }
+  if (!e.cond) return body;
+
+  const trig = TRIGGERS.find(t => t.v === e.trigger);
+  let head = "";
+  if (e.trigger === "WAVE_CLEARED") head = "结算" + body;
+  else if (e.trigger === "KILL") head = "每击杀" + e.triggerN + "只，" + body;
+  else if (e.trigger === "WAVE_STARTED") head = "每波开始，" + body;
+  else if (e.trigger === "SKILL_CAST") head = "技能命中后，" + body;
+  else if (e.trigger === "DAMAGE_DEALT") head = "每次攻击，" + body;
+  else if (e.trigger === "DAMAGE_TAKEN") head = "受到伤害时，" + body;
+  else if (e.trigger === "HERO_LEVEL_UP") head = "每升" + e.triggerN + "级，" + body;
+  else if (e.trigger === "TIME_AFTER") head = "存活" + e.triggerN + "秒后，" + body;
+  else if (e.trigger === "HP_BELOW") head = "血量低于" + e.triggerN + "%时，" + body;
+  else if (e.trigger === "NEAR_DEATH") head = "濒死时，" + body;
+  else head = body;
+
+  if (e.chance && e.chance > 0) head = head.replace(body, "有" + e.chance + "%概率" + body);
+  if (e.cooldown && e.cooldown > 0) head += "（内置CD " + e.cooldown + "s）";
+  return head;
+}
+
+// ==================== CSV 导出 / 导入 ====================
+function csvCell(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+
+function exportCsv() {
+  const lines = [CSV_COLS.join(",")];
+  rows.forEach(r => {
+    const effText = r.effects.map(effectToText).join("；");
+    lines.push([
+      r.id, r.name, r.rarity.toUpperCase(), r.tags, r.desc, r.tags,
+      r.occupy ? "TRUE" : "FALSE", r.unlock, "", r.icon, effText, ""
+    ].map(csvCell).join(","));
+  });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "天赋表_" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click();
+  document.getElementById("status").textContent = "✓ 已导出 " + rows.length + " 张卡（可直接喂给导入器）";
+}
+
+function importCsv() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".csv,.txt";
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const lines = parseCsv(String(fr.result));
+        const header = lines[0];
+        const idx = {}; header.forEach((h,k) => idx[h.trim()] = k);
+        rows = lines.slice(1).filter(l => l.length > 1 && l[0].trim()).map(l => ({
+          id: (l[idx["id"]]||uid()).trim(),
+          name: (l[idx["名称"]]||"").trim(),
+          rarity: (l[idx["稀有度"]]||"R").trim().toUpperCase() || "R",
+          tags: (l[idx["卡片词条"]]||l[idx["系列"]]||"").trim(),
+          desc: (l[idx["描述"]]||l[idx["效果描述"]]||"").trim(),
+          unlock: (l[idx["解锁条件"]]||l[idx["解锁"]]||"").trim(),
+          occupy: String(l[idx["占格"]]||"TRUE").trim().toUpperCase() !== "FALSE",
+          icon: (l[idx["图标"]]||"").trim(),
+          effects: []
+        }));
+        if (rows.length === 0) rows = [blankRow()];
+        render();
+        document.getElementById("status").textContent = "✓ 已导入 " + rows.length + " 张卡（效果列是文本 ✗ 需手选结构化效果）";
+      } catch(e) { alert("导入失败：" + e.message); }
+    };
+    fr.readAsText(f, "utf-8");
+  };
+  inp.click();
+}
+
+function parseCsv(text) {
+  const out = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n") { row.push(cur); out.push(row); row = []; cur = ""; }
+      else if (c !== "\r") cur += c;
+    }
+  }
+  if (cur !== "" || row.length) { row.push(cur); out.push(row); }
+  return out;
+}
+
+// ==================== 术语速查 ====================
+function openTerm() {
+  const b = document.getElementById("termBody");
+  b.innerHTML =
+    "<div class='grp'><b>条件（触发时机）</b><br>" + TRIGGERS.map(t => "<span class='chip'>" + t.cn + "</span>").join("") + "</div>" +
+    "<div class='grp'><b>条件模式</b><br>" + MODES.map(m => "<span class='chip'>" + m.cn + "</span>").join("") + "</div>" +
+    "<div class='grp'><b>可加属性（30 个）</b><div class='stat-grid'>" + STATS.map(([v,cn]) => "<span class='chip'>" + cn + (RATIO_STATS.includes(v) ? "·比例" : "") + "</span>").join("") + "</div></div>" +
+    "<div class='grp'><b>效果类型</b><br>" + EFFECT_KINDS.map(k => "<span class='chip'>" + k.cn + "</span>").join("") + "</div>" +
+    "<div class='grp'><b>导出 CSV 列</b><br><span class='hint'>" + CSV_COLS.join(" | ") + "</span></div>";
+  document.getElementById("termDlg").showModal();
+}
+
+// ==================== 启动 ====================
+load(); render();
+</script>
+</body>
+</html>
