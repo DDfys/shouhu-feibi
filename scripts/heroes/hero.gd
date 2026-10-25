@@ -756,7 +756,12 @@ func _remove_slot(combined: Array, used: Dictionary, slot: int) -> void:
 func _fired_card_actions() -> Dictionary:
 	if hero_progress == null:
 		return {}
-	var p = GameManager.players.get(int(hero_progress.owner_peer_id))
+	var pid: int = int(hero_progress.owner_peer_id)
+	if pid < 0:
+		pid = GameManager.LOCAL_PEER_ID      # 【批 6.35】**兜底** ✗ —— `owner_peer_id` 未设时是 -1 ✓ → `players.get(-1)` 查不到 ✗ → 返回临时 {} → **记账丢失** ✗ → 每帧重新触发 ✗
+	var p = GameManager.players.get(pid)
+	if p == null or p.talent_slot == null:
+		p = GameManager.get_local_player()   # 第二道兜底 ✓
 	if p == null or p.talent_slot == null:
 		return {}
 	return p.talent_slot.fired_card_actions
@@ -779,10 +784,16 @@ func _check_card_actions(active_cards: Array) -> void:
 			"power": 1.0,
 			"targets": [self],
 		}
+		# 【批 6.36】**必须先记账再执行** ✗ —— 否则会递归 ✗✗
+		#   用户实测：老乞丐（card2）一次给 10 张 ✗ 根因就是这个 ✓
+		#   调用链：`_check_card_actions` → `GrantCardEffect` → `talent_slot.add_card`
+		#           → `recalculate_stats` → **嵌套 `_check_card_actions`** ✗
+		#   旧版记账放在 `run_all` **之后** ✗ → 嵌套进来时台账还是空的 ✗ → 每次都通过守卫 ✗ → **递归 10 层** ✗
+		_fired[c.id] = true
 		var results: Array = ActionRunner.run_all(c.actions, ctx)
 		if results.is_empty():
-			continue                       # 被护栏挡住 / 没有可执行项 → 不算触发，下次还会试 ✓
-		_fired[c.id] = true   # 【批 6.34】记在**玩家**账上 ✓ 两个英雄只触发一次 ✓
+			_fired.erase(c.id)            # 没执行（护栏挡住 / 无可执行项）→ **撤回记账** ✓ 下次还会试 ✓
+			continue
 		print("[Hero] %s 触发卡的一次性动作：%s（%d 条）" % [name, c.id, results.size()])
 
 # 天赋授予的**被动技能**（PASSIVE 档）：进技能栏被动区、不占槽、不能按出来；

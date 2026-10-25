@@ -14,7 +14,7 @@ class AimRecorder:
 #   var s = load("res://tests/selfcheck.gd").new(); get_tree().root.add_child(s); await s.run()
 # 注意：--script 模式下 autoload 编译不完整，会漏跑检查项，不要用那种方式跑。
 
-const TOTAL_EXPECTED := 375  # 期望的检查条数（批 5：无敌基地不计入 +P501–P502 → 375）
+const TOTAL_EXPECTED := 376  # 【批 6.36】+Z168（双英雄台账回归）→ 376
 
 var pass_count := 0
 var fails: Array = []
@@ -5359,6 +5359,44 @@ func run() -> Dictionary:
 	print("      Z65 兵数 ", z65_soldiers0, "→（触发后）", z65_soldiers1, "→（变身后）", z65_soldiers2,
 		" 台账在=", z65_prog.fired_card_actions.has("z65_action_card"))
 
+	# ---------- Z158【批 6.35】**回归测试：同一玩家的两个英雄 + 同一张动作卡 → 只执行一次** ✗ ----------
+	#   【为什么必须补这条】用户实测（2026-10-25）：老乞丐（card2）被 HeroA **反复触发** ✗ 一次给多张绝世 ✗
+	#   根因：台账 `fired_card_actions` 在 `HeroProgress`（**每英雄一份** ✗）→ HeroA / HeroB **各执行一次** ✗
+	#   旧 Z62~Z65 **全是单英雄** ✗ → 永远测不出这个 bug ✗ → 靠用户玩才发现 ✗ → 修了半天 ✗
+	#   → 本条用「**一个玩家、两个英雄、同一张卡**」复现用户场景 ✓ 台账必须在**玩家层**（TalentSlot）✓
+	var z168_card := CardData.new()
+	z168_card.id = "z168_action_card"
+	z168_card.card_name = "测试·双英雄动作卡"
+	var z168_dmg := DamageEffect.new()
+	z168_dmg.amount = 40.0
+	var z168_acts: Array[ActionEffect] = [z168_dmg]
+	z168_card.actions = z168_acts
+	_pid += 1
+	GameManager.players[_pid] = GameManager.create_player(_pid)
+	GameManager.players[_pid].base_alive = true
+	var z168_pid: int = _pid
+	var z168_heroes: Array = []
+	for z168_nm in ["z168_heroA", "z168_heroB"]:
+		var z168_prog := HeroProgress.new()
+		z168_prog.hero_data = _mk_hd(z168_nm, 0.0)
+		z168_prog.owner_peer_id = z168_pid
+		var z168_h = load("res://scenes/units/hero.tscn").instantiate()
+		z168_h.hero_progress = z168_prog
+		get_tree().root.add_child(z168_h)
+		z168_h.global_position = FRESH_PARK + Vector2(0, z168_heroes.size() * 400)
+		z168_heroes.append(z168_h)
+	await get_tree().physics_frame
+	var z168_a0: float = z168_heroes[0].current_hp
+	var z168_b0: float = z168_heroes[1].current_hp
+	GameManager.players[z168_pid].talent_slot.add_card(z168_card)
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	var z168_dropA: float = absf(z168_a0 - z168_heroes[0].current_hp)
+	var z168_dropB: float = absf(z168_b0 - z168_heroes[1].current_hp)
+	var z168_once: float = _dmg(40.0, z168_heroes[0])
+	_chk("Z168 同一玩家的两个英雄 + 同一张动作卡 → **只执行一次** ✗（台账在玩家层 ✓ 旧版在英雄层 → 各执行一次 ✗）",
+		is_equal_approx(z168_dropA + z168_dropB, z168_once))
+	print("      Z168 两英雄掉血 A=", z168_dropA, " B=", z168_dropB, " 合计=", z168_dropA + z168_dropB, " 期望单次=", z168_once)
 	# Z66 PASSIVE 档：进被动区（不可点）、不占技能槽、**effects 作为常驻被动生效**
 	var z66_sk := SkillData.new()
 	z66_sk.skill_name = "z66_passive_skill"
@@ -8019,7 +8057,7 @@ func run() -> Dictionary:
 				and is_equal_approx(z158_g.sp_weight, 0.85) and is_equal_approx(z158_g.ex_weight, 0.15) \
 				and z158_g.exclude_entry and z158_g.talent_cap_bonus == 1
 	_chk("Z158 破碎虚空：2 属性 + 每回合结算·动态概率·获得卡(SP85/EX15) + 复制队友 + 加入卡池", z158_ok)
-	print("      Z158 卡=", (z158_card.card_name if z158_card != null else "NULL"), " 属性=", (z158_card.effects.size() if z158_card != null else -1))
+	print("      Z168 卡=", (z158_card.card_name if z158_card != null else "NULL"), " 属性=", (z158_card.effects.size() if z158_card != null else -1))
 	# ============ 【批 34-I】修炼值 → 层数（每 100 一层 ✓ 每卡独立 ✓）============
 	var z159_slot := TalentSlot.new()
 	z159_slot.max_slots = 99

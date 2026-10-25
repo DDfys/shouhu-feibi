@@ -178,11 +178,10 @@ func grant_card_for(peer_id: int, card: CardData) -> bool:
 		return false
 	if peer_id == LOCAL_PEER_ID:
 		EventBus.card_drawn.emit(card)
-	# 【批 34-H】**卡身动作**在「获得时」执行 ✓（例：破碎虚空「获取后将问道长生加入卡池」✓）
-	if card.actions != null and not card.actions.is_empty():
-		for a in card.actions:
-			if a != null:
-				a.execute({"caster": null, "card": card})
+	# 【批 6.35】**删掉这里的卡身动作执行** ✗ —— 它是**第二个执行者** ✓ 与 `Hero._check_card_actions` 重复 ✗
+	#   用户实测：老乞丐（card2）被 HeroA 反复触发 ✗ —— 两个执行者语义不同、台账不同 ✓
+	#   → 卡动作统一走 `Hero._check_card_actions`（唯一的台账入口 ✓）
+	#   ⚠️ 长期正解：把「拥有 A → 给 B」做成 `ConditionalEffect{trigger=CARD_OWNED}` ✗（见交接文档）
 	refresh_unlocks_all("acquire")   # 拿到新卡 → 可能解锁后续卡 ✓
 	return true
 
