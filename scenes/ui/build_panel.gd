@@ -210,13 +210,12 @@ func _add_tower_command_buttons() -> void:
 	_tower_buttons["__sell"] = sell
 
 func _on_upgrade_pressed() -> void:
-	if _selected_tower != null and is_instance_valid(_selected_tower):
-		_selected_tower.upgrade()
+	# 【解耦 · 2026-10-25】走核心命令入口 ✓（UI 不直调实体方法 ✗ 有效性判定收在 GameManager ✓）
+	if GameManager.upgrade_tower(_selected_tower):
 		_refresh()
 
 func _on_sell_pressed() -> void:
-	if _selected_tower != null and is_instance_valid(_selected_tower):
-		_selected_tower.sell()
+	GameManager.sell_tower(_selected_tower)
 
 func _add_place_button(d: UnitData) -> void:
 	var b := Button.new()

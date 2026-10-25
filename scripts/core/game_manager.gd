@@ -421,6 +421,23 @@ func can_afford_refresh() -> bool:
 	var p := get_local_player()
 	return p != null and (free_refresh_count() > 0 or p.gold >= Economy.REFRESH_COST)
 
+# 【解耦 · 2026-10-25】实体命令的统一入口 ✓ —— UI 只传意图 ✗ 不再直调单位方法 ✗
+#   （联机 / 录像回放将来在这里收口 ✓ 实现仍在单位侧 ✓ 钱仍走 spend_gold/add_gold ✓）
+func upgrade_tower(t) -> bool:
+	if t == null or not is_instance_valid(t) or not t.has_method("upgrade"):
+		return false
+	return bool(t.upgrade())
+
+func sell_tower(t) -> bool:
+	if t == null or not is_instance_valid(t) or not t.has_method("sell"):
+		return false
+	return bool(t.sell())
+
+func learn_skill_slot(hero, slot: int) -> Dictionary:
+	if hero == null or not is_instance_valid(hero) or not hero.has_method("learn_skill_slot"):
+		return {"ok": false, "reason": "no_hero"}
+	return hero.learn_skill_slot(slot)
+
 # 「扣钱 + 出 5 张候选」的唯一入口。
 #   钱不够 / 卡池为空 → 返回空数组，且**一分钱都不扣**。
 #   注意它**只管这一笔交易**，不管"现在能不能抽"——那是 draw_panel 的状态机（IDLE / CHOOSING）。

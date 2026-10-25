@@ -405,11 +405,8 @@ func _on_skill_cast(_hero_id: int, slot: int, skill_id: String) -> void:
 # 点击槽位 = 花技能点学习 / 升级（**键盘只管释放**，所以点击不会误放技能）
 # 点击槽位 = 学习 / 升级（**只有有技能点体系的单位能学** —— 英雄 ✓；塔 / 兵 / 基地的技能是**天生会**的 ✓）
 func _on_slot_pressed(i: int) -> void:
-	if _hero == null or not _hero.has_method("learn_skill_slot"):
-		return
-	if _hero == null:
-		return
-	var r: Dictionary = _hero.learn_skill_slot(i)
+	# 【解耦 · 2026-10-25】走核心命令入口 ✓（UI 不直调实体方法 ✗）
+	var r: Dictionary = GameManager.learn_skill_slot(_hero, i)
 	print("[SkillBar] 点槽 %d → ok=%s reason=%s 等级=%d"
 		% [i, str(r.get("ok", false)), String(r.get("reason", "")), int(r.get("level", 0))])
 	refresh()
