@@ -14,7 +14,7 @@ class AimRecorder:
 #   var s = load("res://tests/selfcheck.gd").new(); get_tree().root.add_child(s); await s.run()
 # 注意：--script 模式下 autoload 编译不完整，会漏跑检查项，不要用那种方式跑。
 
-const TOTAL_EXPECTED := 376  # 【批 6.36】+Z168（双英雄台账回归）→ 376
+const TOTAL_EXPECTED := 377  # 【批 6.36】+Z168（双英雄）+Z169（递归给卡回归）→ 377
 
 var pass_count := 0
 var fails: Array = []
@@ -5397,6 +5397,28 @@ func run() -> Dictionary:
 	_chk("Z168 同一玩家的两个英雄 + 同一张动作卡 → **只执行一次** ✗（台账在玩家层 ✓ 旧版在英雄层 → 各执行一次 ✗）",
 		is_equal_approx(z168_dropA + z168_dropB, z168_once))
 	print("      Z168 两英雄掉血 A=", z168_dropA, " B=", z168_dropB, " 合计=", z168_dropA + z168_dropB, " 期望单次=", z168_once)
+	# ---------- Z169【批 6.36】**递归回归**：动作里给卡 → 会 add_card → recalc → **再进 `_check_card_actions`** ✗ ----------
+	#   【为什么单独立一条】用户实测：老乞丐（actions = GrantCardEffect）一次给 **10 张**绝世 ✗
+	#   根因：旧版记账在 `run_all` **之后** ✗ → 嵌套时台账还是空 ✗ → 递归 10 层 ✗
+	#   Z168 用 `DamageEffect` ✗（不产生新卡 ✗ → 复现不了递归 ✗）→ 必须用 **`GrantCardEffect`** ✓
+	var z169_card := CardData.new()
+	z169_card.id = "z169_recursion_card"
+	z169_card.card_name = "测试·递归给卡"
+	var z169_grant := GrantCardEffect.new()
+	z169_grant.count = 1
+	var z169_acts: Array[ActionEffect] = [z169_grant]
+	z169_card.actions = z169_acts
+	var z169 = _fresh(_mk_hd("z169_hero", 0.0))
+	await get_tree().physics_frame
+	var z169_slot = (z169["p"] as PlayerData).talent_slot
+	var z169_before: int = z169_slot.cards.size()
+	z169_slot.add_card(z169_card)
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	var z169_gained: int = z169_slot.cards.size() - z169_before - 1   # 减掉 z169_card 本身 ✓
+	_chk("Z169 递归回归：动作里的 GrantCardEffect **只执行一次**（旧版递归 10 层 → 一次给 10 张 ✗）",
+		z169_gained == 1)
+	print("      Z169 新增卡数=", z169_gained, "（期望 1 ✓）槽位 ", z169_before, "→", z169_slot.cards.size())
 	# Z66 PASSIVE 档：进被动区（不可点）、不占技能槽、**effects 作为常驻被动生效**
 	var z66_sk := SkillData.new()
 	z66_sk.skill_name = "z66_passive_skill"
