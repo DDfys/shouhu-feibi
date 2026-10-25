@@ -57,6 +57,7 @@
   <button class="primary" onclick="addRow()">＋ 新增一行</button>
   <button onclick="importCsv()">📥 导入 CSV</button>
   <button onclick="exportCsv()">📤 导出 CSV</button>
+  <button class="primary" onclick="exportJson()">📤 导出 JSON（游戏直读）</button>
   <button onclick="openTerm()">📖 术语速查</button>
   <button class="danger" onclick="clearAll()">清空全部</button>
   <span class="hint" id="status">已保存到本机浏览器（localStorage）</span>
@@ -112,7 +113,10 @@ const TRIGGERS = [
   { v:"HERO_LEVEL_UP",  cn:"每升 N 级",                     need:"N", unit:"级" },
   { v:"TIME_AFTER",     cn:"存活满 N 秒后",                  need:"N", unit:"秒" },
   { v:"HP_BELOW",       cn:"血量低于 N% 时",                 need:"N", unit:"%" },
-  { v:"NEAR_DEATH",     cn:"濒死时（一击致死）",             need:null }
+  { v:"NEAR_DEATH",     cn:"濒死时（一击致死）",             need:null },
+  // 【v2】用户要的「获得 a 后 7% 获得 b」需要「拥有某张卡」这个条件
+  //   ⚠️ 游戏侧**还没有** TriggerType.CARD_OWNED ✗ —— 选它会生成 JSON，但当前游戏读不懂 ✗
+  { v:"CARD_OWNED",     cn:"【待游戏支持】拥有天赋卡",        need:"卡id", unit:"" }
 ];
 
 // 条件模式：ConditionalEffect.Mode
@@ -151,7 +155,12 @@ function blankRow() {
   return { id: uid(), name:"", rarity:"R", tags:"", desc:"", unlock:"开局解锁", occupy:true, icon:"", effects:[] };
 }
 function blankEffect() {
-  return { cond:false, trigger:"KILL", triggerN:1, mode:"ONCE", kind:"stat", stat:2, valueType:1, value:10, extra:"" };
+  return {
+    cond:false, trigger:"KILL", triggerN:1, mode:"ONCE",
+    kind:"stat", stat:2, valueType:1, value:10, target:"", count:1,
+    chance:0, cooldown:0,     // 【v2】概率/冷却**任何效果都能用**（不只条件）
+    desc:"", descTouched:false
+  };
 }
 
 function load() {
@@ -229,7 +238,7 @@ function renderRow(r, i) {
 
 function renderEffects(r, i) {
   const wrap = document.createElement("div"); wrap.className = "eff-list";
-  r.effects.forEach((e, j) => wrap.appendChild(renderEffect(r, i, e, j)));
+  r.effects.forEach((e, j) => wrap.appendChild(renderEffectV2(r, i, e, j)));   // 【v2】句子式+描述栏+概率通用
   const add = document.createElement("button"); add.className="small"; add.textContent = "＋ 加一条效果";
   add.onclick = () => { r.effects.push(blankEffect()); render(); };
   wrap.appendChild(add);
@@ -330,7 +339,19 @@ function renderEffect(r, i, e, j) {
 
 // ==================== 编辑 ====================
 function setField(i, k, v) { rows[i][k] = v; save(); }
-function setEffect(i, j, k, v) { rows[i].effects[j][k] = v; save(); }
+function setEffect(i, j, k, v) {
+  const e = rows[i].effects[j];
+  e[k] = v;
+  // 【v2 修 bug】勾「需要条件」/ 换效果类型 / 换条件 → 必须立刻重渲染 ✗ 否则新控件不出现
+  if (k === 'cond' || k === 'kind' || k === 'trigger') {
+    if (!e.descTouched) e.desc = autoDesc(e);
+    render();
+    return;
+  }
+  // 其他字段变化：只刷新自动描述（用户改过的描述不动 ✓）
+  if (!e.descTouched) e.desc = autoDesc(e);
+  save();
+}
 function addRow() { rows.push(blankRow()); render(); }
 function clearAll() { if (confirm("清空全部？不可恢复")) { rows = [blankRow()]; render(); } }
 
@@ -471,6 +492,180 @@ function openTerm() {
   document.getElementById("termDlg").showModal();
 }
 
+// ==================== 【v2】效果行重写：句子式 + 描述栏 + 概率通用 ====================
+function autoDesc(e) {
+  let body = "";
+  if (e.kind === "stat") body = "将" + statName(e.stat) + (e.valueType === 1 ? "提高" + e.value + "%" : "增加" + e.value);
+  else if (e.kind === "gold") body = "获得" + e.value + "金币";
+  else if (e.kind === "growth") body = "将" + statName(e.stat) + "每级成长+" + e.value;
+  else if (e.kind === "grant_card") body = "获得" + (e.target || "随机") + "天赋卡" + ((e.count || 1) > 1 ? (e.count + "张") : "一张");
+  else if (e.kind === "add_to_pool") body = "将" + (e.target || "指定卡") + "加入天赋池";
+  else if (e.kind === "reset_cooldown") body = "立即刷新技能冷却";
+  else body = "触发" + (e.target || "") + "效果";
+  let head = "";
+  if (e.cond) {
+    if (e.trigger === "CARD_OWNED") head = "拥有「" + (e.triggerCard || "某卡") + "」时";
+    else if (e.trigger === "KILL") head = "每击杀" + e.triggerN + "只怪时";
+    else if (e.trigger === "WAVE_CLEARED") head = "每波结束时";
+    else if (e.trigger === "WAVE_STARTED") head = "每波开始时";
+    else if (e.trigger === "SKILL_CAST") head = "技能命中时";
+    else if (e.trigger === "DAMAGE_DEALT") head = "每次攻击时";
+    else if (e.trigger === "DAMAGE_TAKEN") head = "受到伤害时";
+    else if (e.trigger === "HERO_LEVEL_UP") head = "每升" + e.triggerN + "级时";
+    else if (e.trigger === "TIME_AFTER") head = "存活" + e.triggerN + "秒后";
+    else if (e.trigger === "HP_BELOW") head = "血量低于" + e.triggerN + "%时";
+    else if (e.trigger === "NEAR_DEATH") head = "濒死时";
+  }
+  if (e.chance > 0) head += (head ? "，" : "") + "有" + e.chance + "%概率";
+  let s = head + (head ? "，" : "") + body;
+  if (e.cooldown > 0) s += "（内置冷却" + e.cooldown + "秒）";
+  return s;
+}
+
+function renderEffectV2(r, i, e, j) {
+  const box = document.createElement("div"); box.className = "eff";
+  // 需要条件
+  const row0 = document.createElement("div"); row0.className = "eff-row";
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!e.cond;
+  cb.onchange = () => setEffect(i, j, "cond", cb.checked);
+  const lb = document.createElement("label"); lb.className = "eff-label"; lb.style.minWidth = "auto";
+  lb.appendChild(cb); lb.appendChild(document.createTextNode(" 需要条件"));
+  row0.appendChild(lb); box.appendChild(row0);
+  // 条件
+  if (e.cond) {
+    const r1 = document.createElement("div"); r1.className = "eff-row";
+    const l1 = document.createElement("span"); l1.className = "eff-label"; l1.textContent = "条件"; r1.appendChild(l1);
+    const trg = document.createElement("select");
+    TRIGGERS.forEach(t => { const o = document.createElement("option"); o.value = t.v; o.textContent = t.cn; if (t.v === e.trigger) o.selected = true; trg.appendChild(o); });
+    trg.onchange = () => setEffect(i, j, "trigger", trg.value);
+    r1.appendChild(trg);
+    const trig = TRIGGERS.find(t => t.v === e.trigger);
+    if (trig && trig.need) {
+      const ctl = document.createElement("input");
+      if (e.trigger === "CARD_OWNED") {
+        ctl.type = "text"; ctl.style.width = "170px"; ctl.placeholder = "卡id，如 card2"; ctl.value = e.triggerCard || "";
+        ctl.onchange = () => setEffect(i, j, "triggerCard", ctl.value);
+      } else {
+        ctl.type = "number"; ctl.min = 0; ctl.step = 0.1; ctl.style.width = "80px"; ctl.value = e.triggerN;
+        ctl.onchange = () => setEffect(i, j, "triggerN", parseFloat(ctl.value) || 0);
+      }
+      r1.appendChild(ctl);
+      if (trig.unit) { const u = document.createElement("span"); u.className = "hint"; u.textContent = trig.unit; r1.appendChild(u); }
+    }
+    const md = document.createElement("select");
+    MODES.forEach(m => { const o = document.createElement("option"); o.value = m.v; o.textContent = m.cn; if (m.v === e.mode) o.selected = true; md.appendChild(o); });
+    md.onchange = () => setEffect(i, j, "mode", md.value);
+    r1.appendChild(md); box.appendChild(r1);
+  }
+  // 概率 / 冷却（任何效果都能用）
+  const rp = document.createElement("div"); rp.className = "eff-row";
+  const lp = document.createElement("span"); lp.className = "eff-label"; lp.textContent = "触发概率"; rp.appendChild(lp);
+  const pc = document.createElement("input"); pc.type = "number"; pc.min = 0; pc.max = 100; pc.step = 1; pc.style.width = "80px"; pc.value = e.chance || 0;
+  pc.onchange = () => setEffect(i, j, "chance", parseFloat(pc.value) || 0);
+  rp.appendChild(pc);
+  const hp = document.createElement("span"); hp.className = "hint"; hp.textContent = "%（0 = 必触发）"; rp.appendChild(hp);
+  const lc = document.createElement("span"); lc.className = "eff-label"; lc.style.marginLeft = "12px"; lc.textContent = "冷却"; rp.appendChild(lc);
+  const cd = document.createElement("input"); cd.type = "number"; cd.min = 0; cd.step = 0.5; cd.style.width = "80px"; cd.value = e.cooldown || 0;
+  cd.onchange = () => setEffect(i, j, "cooldown", parseFloat(cd.value) || 0);
+  rp.appendChild(cd);
+  const hc = document.createElement("span"); hc.className = "hint"; hc.textContent = "秒（0 = 无）"; rp.appendChild(hc);
+  box.appendChild(rp);
+  // 效果（句子式：将 [对象] [动词]）
+  const r2 = document.createElement("div"); r2.className = "eff-row";
+  const l2 = document.createElement("span"); l2.className = "eff-label"; l2.textContent = "将"; r2.appendChild(l2);
+  if (e.kind === "stat" || e.kind === "growth") {
+    const ss = document.createElement("select");
+    STATS.forEach(([v, cn]) => { const o = document.createElement("option"); o.value = v; o.textContent = cn; if (v === e.stat) o.selected = true; ss.appendChild(o); });
+    ss.onchange = () => setEffect(i, j, "stat", parseInt(ss.value));
+    r2.appendChild(ss);
+  } else if (e.kind !== "gold" && e.kind !== "reset_cooldown") {
+    const ti = document.createElement("input"); ti.type = "text"; ti.style.width = "210px";
+    ti.placeholder = (e.kind === "add_to_pool") ? "卡id 或词条，如 武功秘籍" : ((e.kind === "grant_card") ? "筛选词，如 绝世（留空=任意）" : "补充说明");
+    ti.value = e.target || "";
+    ti.onchange = () => setEffect(i, j, "target", ti.value);
+    r2.appendChild(ti);
+  }
+  const ks = document.createElement("select");
+  EFFECT_KINDS.forEach(k => { const o = document.createElement("option"); o.value = k.v; o.textContent = k.cn; if (k.v === e.kind) o.selected = true; ks.appendChild(o); });
+  ks.onchange = () => setEffect(i, j, "kind", ks.value);
+  r2.appendChild(ks);
+  if (e.kind === "stat") {
+    const vt = document.createElement("select");
+    [["0", "固定值 +"], ["1", "百分比 +"]].forEach(([v, cn]) => { const o = document.createElement("option"); o.value = v; o.textContent = cn; if (String(e.valueType) === v) o.selected = true; vt.appendChild(o); });
+    vt.onchange = () => setEffect(i, j, "valueType", parseInt(vt.value));
+    r2.appendChild(vt);
+    const vn = document.createElement("input"); vn.type = "number"; vn.step = 0.1; vn.style.width = "100px"; vn.value = e.value;
+    vn.onchange = () => setEffect(i, j, "value", parseFloat(vn.value) || 0);
+    r2.appendChild(vn);
+  } else if (e.kind === "gold") {
+    const vn = document.createElement("input"); vn.type = "number"; vn.style.width = "120px"; vn.value = e.value;
+    vn.onchange = () => setEffect(i, j, "value", parseFloat(vn.value) || 0);
+    r2.appendChild(vn);
+    const u = document.createElement("span"); u.className = "hint"; u.textContent = "金币"; r2.appendChild(u);
+  } else if (e.kind === "growth") {
+    const vn = document.createElement("input"); vn.type = "number"; vn.step = 0.1; vn.style.width = "100px"; vn.value = e.value;
+    vn.onchange = () => setEffect(i, j, "value", parseFloat(vn.value) || 0);
+    r2.appendChild(vn);
+    const u = document.createElement("span"); u.className = "hint"; u.textContent = "每级 +N"; r2.appendChild(u);
+  } else if (e.kind === "grant_card" || e.kind === "add_to_pool") {
+    const cn2 = document.createElement("input"); cn2.type = "number"; cn2.min = 1; cn2.style.width = "80px"; cn2.value = e.count || 1;
+    cn2.onchange = () => setEffect(i, j, "count", parseInt(cn2.value) || 1);
+    r2.appendChild(cn2);
+    const u = document.createElement("span"); u.className = "hint"; u.textContent = "张"; r2.appendChild(u);
+  }
+  box.appendChild(r2);
+  // 描述（自动生成 + 可改）
+  const rd = document.createElement("div"); rd.className = "eff-row";
+  const ld = document.createElement("span"); ld.className = "eff-label"; ld.textContent = "描述"; rd.appendChild(ld);
+  const dt = document.createElement("textarea"); dt.style.minHeight = "36px"; dt.style.flex = "1";
+  dt.placeholder = "自动生成 ✓ 可手改 ✓ 这段给玩家看";
+  dt.value = (e.descTouched ? e.desc : autoDesc(e));
+  dt.oninput = () => { e.desc = dt.value; e.descTouched = true; save(); };
+  rd.appendChild(dt);
+  const rb = document.createElement("button"); rb.className = "small"; rb.textContent = "重生成";
+  rb.onclick = () => { e.desc = autoDesc(e); e.descTouched = false; render(); };
+  rd.appendChild(rb);
+  box.appendChild(rd);
+  const rm = document.createElement("button"); rm.className = "danger small"; rm.textContent = "删这条效果";
+  rm.onclick = () => { r.effects.splice(j, 1); render(); };
+  box.appendChild(rm);
+  return box;
+}
+// 【v2 #5】导出游戏可直接读的 JSON ✗（游戏侧 CardTableLoader 还没写 ✓ 格式先定 ✓）
+function exportJson() {
+  const table = {
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    cards: rows.map(r => ({
+      id: r.id, name: r.name, rarity: String(r.rarity).toUpperCase(),
+      tags: String(r.tags || "").split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+      desc: r.desc, occupy: !!r.occupy, icon: r.icon,
+      unlockText: r.unlock,
+      effects: (r.effects || []).map(e => {
+        const o = { kind: e.kind };
+        if (e.cond) {
+          o.condition = { trigger: e.trigger, mode: e.mode };
+          if (e.trigger === "CARD_OWNED") o.condition.cardId = e.triggerCard || "";
+          else o.condition.param = e.triggerN;
+        }
+        if (e.chance > 0) o.chance = e.chance / 100;
+        if (e.cooldown > 0) o.cooldown = e.cooldown;
+        if (e.kind === "stat") { o.stat = e.stat; o.valueType = e.valueType; o.value = e.value; }
+        else if (e.kind === "growth") { o.stat = e.stat; o.value = e.value; }
+        else if (e.kind === "gold") { o.value = e.value; }
+        else { o.target = e.target || ""; o.count = e.count || 1; }
+        o.desc = e.descTouched ? e.desc : autoDesc(e);
+        return o;
+      })
+    }))
+  };
+  const blob = new Blob([JSON.stringify(table, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "talent_table.json";
+  a.click();
+  document.getElementById("status").textContent = "✓ 已导出 talent_table.json（游戏直读格式 ✓ 游戏侧加载器待做 ✗）";
+}
 // ==================== 启动 ====================
 load(); render();
 </script>
