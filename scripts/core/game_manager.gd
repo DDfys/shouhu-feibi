@@ -176,9 +176,6 @@ func grant_card_for(peer_id: int, card: CardData) -> bool:
 		return false
 	if not p.talent_slot.add_card(card):
 		return false
-	# 【批 6.26】**诊断** ✓：用户报「一次给了 10 张绝世」✗ 但 `GrantCardEffect` 的打印没出现 ✗
-	#   → 说明是**另一个调用者** ✓ 这里打调用栈 ✓ 下次复现把这几行发我 ✓
-	print("【grant_card】", card.card_name, " | 栈：", get_stack().slice(0, 4))
 	if peer_id == LOCAL_PEER_ID:
 		EventBus.card_drawn.emit(card)
 	# 【批 34-H】**卡身动作**在「获得时」执行 ✓（例：破碎虚空「获取后将问道长生加入卡池」✓）

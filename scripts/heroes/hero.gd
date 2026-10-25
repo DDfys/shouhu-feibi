@@ -754,13 +754,6 @@ func _remove_slot(combined: Array, used: Dictionary, slot: int) -> void:
 func _check_card_actions(active_cards: Array) -> void:
 	if hero_progress == null or active_cards.is_empty():
 		return
-	# 【批 6.27 诊断】用户实测 `card2` 被**反复触发** ✗ 每次送 1 张绝世 ✗ 而台账只有读/写/声明 4 处 ✗ 没有 reset
-	#   → 打印每次进来时的台账 ✓ 下一轮就能看出「有没有记账」✗
-	if not _ready_done:
-		return
-	print("[dbg_actions] ", name, " 台账=", hero_progress.fired_card_actions.keys(), " 卡数=", active_cards.size())
-	if hero_progress == null or active_cards.is_empty():
-		return
 	if not _ready_done:
 		return                         # 身体还没就绪（_ready 中）→ 等末尾统一触发，避免动作被初始化抹掉
 	for c in active_cards:
@@ -775,6 +768,9 @@ func _check_card_actions(active_cards: Array) -> void:
 			"power": 1.0,
 			"targets": [self],
 		}
+		# 【批 6.34】触发瞬间探针 ✓ —— 只在这一刻打 ✓ 不刷屏 ✓
+		#   目的：查清「台账里已有 card2 却还触发」✗（用户 2026-10-25 日志自相矛盾 ✓）
+		print("[dbg_fire] ", name, " 卡=", c.id, " 触发前台账=", hero_progress.fired_card_actions.keys())
 		var results: Array = ActionRunner.run_all(c.actions, ctx)
 		if results.is_empty():
 			continue                       # 被护栏挡住 / 没有可执行项 → 不算触发，下次还会试 ✓
