@@ -2331,6 +2331,23 @@
 	- **自检 374/375 PASS** ✓（唯一红 = UI8 测试断言 ✗ 功能正常 ✓）
 	- **git**：`b349d2c` 文档153 → `db00559` 卡池去重 → 文档数字校正 ✓
 
+155. **批 6.34（P0-1 台账 bug 修好 ✓ / UI8-UI9 修绿 ✓ → 375/375 首次全绿 ✓）**
+    - 🔍 **P0-1 定案依据**（用户跑的探针日志 ✓）：`[dbg_fire]` **尝试 10 次** ✗ 但 `[Hero] 触发` **只成功 2 次** ✓
+      → **不是「触发 10 次」** ✗ 是 **HeroA + HeroB 各触发 1 次** ✗ = **2 张**（前 8 次 `ActionRunner` 返回空 → 不记账 → 重试 = **设计如此** ✓）
+    - ✅ **根因**：台账 `fired_card_actions` 在 **`HeroProgress`（每英雄一份）** ✗ —— 但**卡是玩家的** ✓ → 两个英雄各给一次 ✗
+    - ✅ **修法**：
+      ① `TalentSlot`（玩家级）新增 `fired_card_actions` ✓（与 `ever_owned` / `counters` 同级 ✓）
+      ② `hero.gd` 新增 `_fired_card_actions()` ✓ → 从 `hero_progress.owner_peer_id` 找玩家 → 取 `talent_slot.fired_card_actions` ✓
+      ③ `HeroProgress.fired_card_actions` **改成只读转发属性** ✓（`get:` 返回玩家级那份 ✓）→ **自检 Z62~Z65 一行没改** ✓
+    - ✅ **UI8/UI9 长期红也修了** ✓：真因是自检设了 `unlock_all_for_tests` → 池里**没有真锁定卡** ✗ → `u8_locked = null` ✗
+      → 改成**临时摘一张「没拥有、没收容」的卡**制造锁定态 ✓ → 测完（UI9 之后）恢复 ✓
+      ⚠️ 踩坑 ✗：`CardTip.STATE_OWNED = 0`（枚举序 0/1/2/3 = 拥有/收容/锁定/可抽 ✓）—— 我先当成布尔值 ✗ 挑到已拥有的卡 ✗
+    - ⚠️ **类缓存陷阱（高频）** ✗：**每次 `--check-only` 都会重写 `.godot/global_script_class_cache.cfg`** ✗
+      → 解耦新建的 `TalentImporter`（`tools/talent_importer.gd`）**每次都被扫掉** ✗ → 自检直接 `SELFCHECK_BOOT_FAIL` ✗
+      → 临时方案：**跑完 check-only 后手工补一条缓存** ✓（`base=RefCounted` / `path=res://tools/talent_importer.gd` ✓）
+      → 根治建议 ✗：把 `class_name TalentImporter` 去掉，3 处调用方改 `const TalentImporter = preload(...)` ✓（未做 ✓）
+    - **自检 375/375 PASS** ✓（**首次零红** ✓）  git: `aade36f` P0-1 修复 → `73260cc` 文档 ✓
+
 **⚠️ 临时物（代码里都标了 `【临时】` / `【仍未拆干净】`）**
 
 - ~~基地被毁**直接 `game_over`**~~ → **第八刀已解决**（改回游侠模式，判负交回状态机）。
