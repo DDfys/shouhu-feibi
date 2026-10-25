@@ -49,6 +49,17 @@
   .chip:hover { background:#3b4555; }
   .stat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; max-height:280px; overflow:auto; }
   .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  /* 【v3】详情预览面板（照用户截图 ✓） */
+  #preview { position:fixed; right:0; top:0; bottom:0; width:300px; background:#232830; border-left:2px solid #3a4250;
+             padding:14px; overflow:auto; z-index:20; }
+  #preview h3 { margin:0 0 2px; font-size:18px; color:#ffd479; text-align:center; }
+  #preview .rar { text-align:center; color:#9fb3c8; font-size:15px; letter-spacing:2px; }
+  #preview .tags { text-align:center; color:#7ec97e; font-size:12px; margin:4px 0 8px; }
+  #preview .sec { border-top:1px solid #3a4250; padding-top:8px; margin-top:8px; }
+  #preview .effline { font-size:13px; color:#e6e6e6; margin:3px 0; padding-left:4px; border-left:2px solid #4e8a5f; }
+  #preview .flavor { font-size:12px; color:#9fb3c8; font-style:italic; margin-top:8px; line-height:1.5; }
+  #preview .cnt { font-size:12px; color:#c9a77e; margin-top:6px; }
+  .wrap { padding-right:320px; }
 </style>
 </head>
 <body>
@@ -75,6 +86,8 @@
     <tbody id="tbody"></tbody>
   </table>
 </div>
+
+<aside id="preview"></aside>
 
 <dialog id="termDlg">
   <h2>术语速查（与解析器完全一致）</h2>
@@ -142,17 +155,32 @@ const EFFECT_KINDS = [
 
 const RARITIES = [["R","R"],["SR","SR"],["SSR","SSR"],["UR","UR"],["SP","SP"],["EX","EX"]];
 
+// 【v3】解锁条件（对齐 unlock_rule.gd 的 Kind ✓ + 1 个待游戏支持的）
+const UNLOCK_KINDS = [
+  { v:"START",             cn:"开局解锁（入口卡）",                 need:null },
+  { v:"AFTER_CARD",        cn:"获得指定卡后，加入天赋池",            need:"卡id" },
+  { v:"OWNED_IF_ACQUIRE",  cn:"获得指定卡后，直接获得本卡",          need:"卡id" },
+  { v:"COLLECT_SET",       cn:"集齐指定系列 N 张后解锁",             need:"系列名|N" },
+  { v:"ONE_OF",            cn:"获得以下任一卡后加入池（多卡id）",     need:"卡id,卡id" },
+  { v:"CHANCE_ON_OWN",     cn:"【待游戏支持】拥有指定卡时 N% 概率解锁", need:"卡id|N" }
+];
+
 // CSV 列（与 tools/talent_importer.gd 的 IMPORT_COLUMNS 对齐）
 const CSV_COLS = ["id","名称","稀有度","效果描述","系列","占格","解锁","进化目标","图标","效果","备注"];
 
 // ==================== 状态 ====================
 let rows = [];
+let selRow = 0;   // 【v3】预览选中的行
 const KEY = "talent_editor_rows_v1";
 
 function uid() { return "card" + Math.random().toString(36).slice(2, 8); }
 
 function blankRow() {
-  return { id: uid(), name:"", rarity:"R", tags:"", desc:"", unlock:"开局解锁", occupy:true, icon:"", effects:[] };
+  return {
+    id: uid(), name:"", rarity:"R", tags:"", desc:"",
+    unlock:"开局解锁", unlockKind:"START", unlockCard:"", unlockN:0,
+    occupy:true, icon:"", effects:[]
+  };
 }
 function blankEffect() {
   return {
@@ -185,6 +213,8 @@ function render() {
   const tb = document.getElementById("tbody");
   tb.innerHTML = "";
   rows.forEach((r, i) => tb.appendChild(renderRow(r, i)));
+  if (selRow >= rows.length) selRow = Math.max(0, rows.length - 1);
+  renderPreview();
   save();
 }
 
@@ -216,7 +246,21 @@ function renderRow(r, i) {
   tr.appendChild(tdDesc);
 
   const tdUnlock = document.createElement("td"); tdUnlock.className="unlock";
-  tdUnlock.innerHTML = '<input type="text" placeholder="如：开局解锁 / 获得X后加入天赋池" value="' + esc(r.unlock) + '" oninput="setField(' + i + ',\'unlock\',this.value)">';
+  // 【v3】解锁条件改成下拉 ✓ + 参数输入 ✓（不再手写文本 ✗）
+  const ukSel = document.createElement("select"); ukSel.style.width = "100%"; ukSel.style.marginBottom = "3px";
+  UNLOCK_KINDS.forEach(k => { const o = document.createElement("option"); o.value = k.v; o.textContent = k.cn; if (k.v === r.unlockKind) o.selected = true; ukSel.appendChild(o); });
+  ukSel.onchange = () => setField(i, "unlockKind", ukSel.value);
+  tdUnlock.appendChild(ukSel);
+  const ukDef = UNLOCK_KINDS.find(k => k.v === r.unlockKind);
+  if (ukDef && ukDef.need) {
+    const uin = document.createElement("input"); uin.type = "text"; uin.style.width = "100%";
+    uin.placeholder = ukDef.need; uin.value = r.unlockCard || "";
+    uin.onchange = () => setField(i, "unlockCard", uin.value);
+    tdUnlock.appendChild(uin);
+  }
+  const pv = document.createElement("button"); pv.className = "small"; pv.textContent = "预览"; pv.style.marginTop = "3px";
+  pv.onclick = () => { selRow = i; renderPreview(); };
+  tdUnlock.appendChild(pv);
   tr.appendChild(tdUnlock);
 
   const tdOcc = document.createElement("td"); tdOcc.className="occ";
@@ -665,6 +709,44 @@ function exportJson() {
   a.download = "talent_table.json";
   a.click();
   document.getElementById("status").textContent = "✓ 已导出 talent_table.json（游戏直读格式 ✓ 游戏侧加载器待做 ✗）";
+}
+// ==================== 【v3】详情预览（照用户截图 ✓ 游戏侧 card_tip 也要照这个改 ✗） ====================
+function unlockText(r) {
+  const k = UNLOCK_KINDS.find(x => x.v === r.unlockKind);
+  if (!k) return r.unlock || "";
+  if (!k.need) return k.cn;
+  const p = String(r.unlockCard || "");
+  if (r.unlockKind === "COLLECT_SET") {
+    const a = p.split("|");
+    return "集齐「" + (a[0] || "?") + "」系列 " + (a[1] || "?") + " 张后解锁";
+  }
+  if (r.unlockKind === "CHANCE_ON_OWN") {
+    const a = p.split("|");
+    return "拥有「" + (a[0] || "?") + "」时 " + (a[1] || "?") + "% 概率解锁";
+  }
+  if (r.unlockKind === "ONE_OF") return "获得「" + p + "」任一后加入天赋池";
+  if (r.unlockKind === "START") return "开局解锁";
+  return "获得「" + p + "」后加入天赋池";
+}
+
+function renderPreview() {
+  const el = document.getElementById("preview");
+  if (!el) return;
+  const r = rows[selRow];
+  if (!r) { el.innerHTML = '<div class="hint">选一行，点「预览」</div>'; return; }
+  const effs = (r.effects || []).map(function (e, k) {
+    return '<div class="effline">效果' + (k + 1) + '：' + esc(e.descTouched ? e.desc : autoDesc(e)) + '</div>';
+  }).join("");
+  const counters = {};
+  (r.effects || []).forEach(function (e) { if (e.counter) counters[e.counter] = 1; });
+  const cntHtml = Object.keys(counters).map(function (c) { return '<div class="cnt">' + esc(c) + '计数：0</div>'; }).join("");
+  el.innerHTML =
+    '<h3>' + esc(r.name || "（未命名）") + '</h3>' +
+    '<div class="rar">' + esc(String(r.rarity).toUpperCase()) + '</div>' +
+    '<div class="tags">' + esc(r.tags || "无词条") + (r.occupy ? " / 占格" : " / 不占格") + '</div>' +
+    '<div class="sec">' + (effs || '<div class="hint">（还没有效果）</div>') + cntHtml + '</div>' +
+    '<div class="sec flavor">' + esc(r.desc || "（无描述）") + '</div>' +
+    '<div class="sec hint">解锁：' + esc(unlockText(r)) + '</div>';
 }
 // ==================== 启动 ====================
 load(); render();
