@@ -35,14 +35,20 @@ static func owner_peer_of(ctx: Dictionary) -> int:
 			return int(explicit)
 		var caster = ctx.get("caster")
 		if caster != null and is_instance_valid(caster):
+			# ⚠️ 只有解析出**合法归属（>= 0）才用** ✓ —— 怪（unit_owner_id() = -1）与哑节点
+			#   都退回本地玩家兜底 ✓（与旧行为一致 ✓ 否则效果结算直接 no_player ✗）
 			if caster.has_method("unit_owner_id"):
-				return int(caster.unit_owner_id())
+				var uo: int = int(caster.unit_owner_id())
+				if uo >= 0:
+					return uo
 			var hp = caster.get("hero_progress")
 			if hp != null and "owner_peer_id" in hp:
-				return int(hp.owner_peer_id)
+				var hpp: int = int(hp.owner_peer_id)
+				if hpp >= 0:
+					return hpp
 			for f in ["owner_peer_id", "peer_id"]:
 				var v = caster.get(f)
-				if v != null:
+				if v != null and int(v) >= 0:
 					return int(v)
 	return GameManager.LOCAL_PEER_ID
 

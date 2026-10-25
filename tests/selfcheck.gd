@@ -6291,6 +6291,7 @@ func run() -> Dictionary:
 	zd_atk.hero_data = zd_hd
 	z5_world.add_child(zd_atk)
 	var zd_ed := EnemyData.new()
+	GameManager.talent_slot.cards.clear(); GameManager.talent_slot.removed_cards.clear()   # 【Z73 隔离】清掉前面随机测试留在格里的卡 → 本段断言不依赖随机槽位 ✓
 	zd_ed.id = "zd_dummy"
 	zd_ed.unit_type = UnitData.UnitType.SOLDIER
 	zd_ed.faction = UnitData.Faction.ENEMY
