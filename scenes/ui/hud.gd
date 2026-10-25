@@ -148,10 +148,11 @@ func _build_top() -> void:
 	exit_button.pressed.connect(_on_exit_pressed)
 	row.add_child(exit_button)
 	# 【批 6.26】**调试按钮：+99999 金币** ✓（用户 2026-10-25 要求 ✓）
-	#   ⚠️ 只在调试用 ✓ 发布前要么删 ✓ 要么受 `OS.is_debug_build()` 保护 ✓（见 _on_debug_gold_add）
-	var _dbg_gold_btn: Button = _mk_button("DebugGoldButton", "+99999 金币", "")
-	_dbg_gold_btn.pressed.connect(_on_debug_gold_add)
-	row.add_child(_dbg_gold_btn)
+	#   【解耦 · 2026-10-25】受 `OS.is_debug_build()` 门控 ✓（发布版不出现 ✓ 编辑器/控制台跑照常 ✓）
+	if OS.is_debug_build():
+		var _dbg_gold_btn: Button = _mk_button("DebugGoldButton", "+99999 金币", "")
+		_dbg_gold_btn.pressed.connect(_on_debug_gold_add)
+		row.add_child(_dbg_gold_btn)
 
 # 【U9·用户拍板】天赋页 / 抽卡 5 选 1 盖住大半屏时，单位属性面板**折叠**（隐藏 ✓），关闭后恢复 ✓
 #   （技能·指令区由 BuildPanel 自己处理 ✓ 两边共用同一份「谁开着」的记录 ✓）

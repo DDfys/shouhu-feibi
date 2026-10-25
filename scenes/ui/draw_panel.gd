@@ -37,9 +37,6 @@ func _ready() -> void:
 	_set_draft_visible(false)   # 【U4】开机时不在选卡 → 草稿区不显示（只留「抽卡」入口 ✓）
 	_register_layout_panel.call_deferred()
 
-	# 【U3】测试用按钮（进化 / 移除）已从场景里拿掉（参考文档的 5 选一界面没有它们 ✓）。
-	#   处理函数 `_on_test_evolve_pressed` / `_on_test_remove_pressed` 保留在文件末尾 ——
-	#   要手动测卡片进化/移除时，在 .tscn 里加一个按钮接上它即可 ✓
 	var hide_btn := get_node_or_null("HideButton")
 	if hide_btn != null:
 		hide_btn.pressed.connect(_on_hide_pressed)
@@ -138,8 +135,8 @@ func _on_card_clicked(card: CardData) -> void:
 		return
 	# 【批 34-F】走核心入口 ✓（UI 不碰解锁逻辑 ✗）—— 会记录曾拥有 ✓ 并触发解锁重评估 ✓
 	if GameManager.grant_card(card):
-		# 添加成功后，检查是否有新卡满足解锁条件
-		GameManager.pool.check_unlocks(GameManager.talent_slot)
+		# 解锁重评估在 grant_card() 内部已做（refresh_unlocks_all ✓）——
+		#   旧 API pool.check_unlocks 的双轨调用已删（UI 不碰解锁逻辑 ✓）
 		_set_draft_visible(false)   # 选完了 → 收起草稿区（刷新/隐藏/候选一起收 ✓ 只留「抽卡」✓）
 		# **必须延后**：被点的那张卡就是候选项之一，在这里同步摘除它 = 控件在处理自己的点击时离开场景树，
 		# Viewport 会丢掉「这次点击已被 GUI 处理」的标记，抬起漏进 _unhandled_input，
@@ -278,24 +275,6 @@ func _clear_candidates() -> void:
 	for child in card_container.get_children():
 		card_container.remove_child(child)
 		child.queue_free()
-
-# ---------- 测试用按钮（进化 / 移除）----------
-
-func _on_test_evolve_pressed() -> void:
-	var yandi_card = load("res://data/cards/test_yandi.tres") as CardData
-	if yandi_card == null:
-		print("找不到炎帝的卡片文件！")
-		return
-	# 尝试把天赋格里的萧炎进化为炎帝
-	GameManager.talent_slot.evolve_card("xiaoyan", yandi_card)
-
-func _on_test_remove_pressed() -> void:
-	# 在天赋格里找萧炎，找到就移除
-	for card in GameManager.talent_slot.cards:
-		if card.id == "xiaoyan":
-			GameManager.talent_slot.remove_card(card)
-			return
-	print("天赋格里没有萧炎，无法测试移除")
 
 # ---------- 天赋面板开关 ----------
 

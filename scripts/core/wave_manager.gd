@@ -140,7 +140,6 @@ func _grant_wave_gold() -> void:
 			p.gold += WAVE_CLEAR_GOLD
 	# 广播本地玩家余额（UI 面板靠它刷新）
 	EventBus.gold_changed.emit(GameManager.gold)
-	EventBus.gold_changed.emit(GameManager.gold)
 
 # 当前本波还剩几只（HUD / 自检）
 func alive_in_wave() -> int:

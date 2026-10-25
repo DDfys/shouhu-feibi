@@ -25,35 +25,33 @@ const DEFAULT_HERO_DATA := "res://data/units/test_hero_slow.tres"
 
 @onready var world: Node2D = $World
 
+# 【解耦 · 2026-10-25】调试键（F1-F6）与调试打印只在调试构建启用 ✓
+#   （编辑器 / 控制台 exe 从源码跑 = debug ✓ 导出 release 模板 = false ✓）
+var _debug_enabled: bool = OS.is_debug_build()
+
 func _ready() -> void:
-	_setup_debug_input()
 	if debug_enemy_data == null:
 		debug_enemy_data = load(DEFAULT_ENEMY_DATA)
 	if debug_hero_data == null:
 		debug_hero_data = load(DEFAULT_HERO_DATA)
 
-	# ---- 原有：抽卡与天赋格冒烟 ----
-	print("----- 游戏启动，开始测试抽卡与天赋格 -----")
-	var pool = CardPool.new()
-	var talent_slot = TalentSlot.new()
-	var drawn_cards = pool.draw_five()
-	print("----- 尝试将抽出的卡放入天赋格 -----")
-	for card in drawn_cards:
-		talent_slot.add_card(card)
-	print("----- 测试完毕，最终状态：", talent_slot.get_talent_status())
-	print("[调试] F1=生成1只怪 F2=生成%d只 F3=生成1只英雄 F4=**清空我方** F6=**显示碰撞体积**" % DEBUG_SPAWN_BATCH_COUNT)
-	print("[调试] InputMap: %s" % _debug_actions_summary())
-	# 分组计数：验收 1/2 靠它确认主场景里的英雄真的入组了，不靠猜
+	if _debug_enabled:
+		_setup_debug_input()
+		print("[调试] F1=生成1只怪 F2=生成%d只 F3=生成1只英雄 F4=**清空我方** F6=**显示碰撞体积**" % DEBUG_SPAWN_BATCH_COUNT)
+		print("[调试] InputMap: %s" % _debug_actions_summary())
+
 	# 开局进入波次准备倒计时（子节点的 _ready 已经跑完，出怪口已注册）
 	if auto_start_waves and GameManager.wave_manager != null:
 		GameManager.wave_manager.begin_prep()
 
-	print("[调试] 分组计数 heroes=%d selectable=%d unit=%d building=%d" % [
-		get_tree().get_nodes_in_group("heroes").size(),
-		get_tree().get_nodes_in_group("selectable").size(),
-		get_tree().get_nodes_in_group("unit").size(),
-		get_tree().get_nodes_in_group("building").size(),
-	])
+	if _debug_enabled:
+		# 分组计数：验收 1/2 靠它确认主场景里的英雄真的入组了，不靠猜
+		print("[调试] 分组计数 heroes=%d selectable=%d unit=%d building=%d" % [
+			get_tree().get_nodes_in_group("heroes").size(),
+			get_tree().get_nodes_in_group("selectable").size(),
+			get_tree().get_nodes_in_group("unit").size(),
+			get_tree().get_nodes_in_group("building").size(),
+		])
 
 # 运行时注册 InputMap action —— 避免手写 project.godot 的 [input] 序列化格式。
 # 先 has_action 判重，防止重复添加（场景重载 / 再次调用）。
@@ -73,6 +71,8 @@ func _ensure_action(action: String, key: int) -> void:
 	InputMap.action_add_event(action, ev)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not _debug_enabled:
+		return
 	if event.is_action_pressed("debug_spawn_enemy"):
 		spawn_enemies(1)
 	elif event.is_action_pressed("debug_spawn_enemy_batch"):
