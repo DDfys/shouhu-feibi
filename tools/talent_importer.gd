@@ -207,7 +207,7 @@ static func parse_effect_token(tok: String) -> Dictionary:
 	#   ⚠️ 旧版只在「触发类的效果子句」里认金币 ✗（`每击杀1只，金币+10` ✓）→ 独立的 `金币+N` 掉待补 ✗
 	if t.begins_with("金币") or t.begins_with("加金币"):
 		# ⚠️ 用 `_extract_num`（**提取**数字 ✓）不是 `_import_num`（**整串解析** ✗ 会返回 null ✓ 实测 ✓）
-		var gv := _extract_num(t)
+		var gv : Variant = _extract_num(t)
 		if gv == null:
 			return {"ok": false, "reason": "金币缺数值"}
 		var ge := GoldEffect.new()
@@ -303,7 +303,7 @@ static func parse_effect_token(tok: String) -> Dictionary:
 	var stat: int = amap[best]
 	# 成长：X成长+N → GrowthEffect ✓
 	if rest.begins_with("成长"):
-		var gnum := _import_num(rest.substr(2))
+		var gnum : Variant = _import_num(rest.substr(2))
 		if gnum == null:
 			return {"ok": false, "reason": "成长缺数值"}
 		return {"ok": true, "kind": "growth", "stat": stat, "value": gnum}
@@ -357,7 +357,7 @@ static func parse_effect_token(tok: String) -> Dictionary:
 	var is_pct := num_txt.ends_with("%")
 	if is_pct:
 		num_txt = num_txt.substr(0, num_txt.length() - 1).strip_edges()
-	var numv := _import_num(num_txt)
+	var numv : Variant = _import_num(num_txt)
 	if numv == null:
 		return {"ok": false, "reason": "数值不是数字"}
 	var v: float = float(numv)
@@ -722,12 +722,12 @@ static func parse_conditional_token(tok: String) -> Dictionary:
 	var mode := -1
 	# 每击杀N只
 	if head.begins_with("每击杀") or head.begins_with("每杀"):
-		var n := _extract_num(head)
+		var n : Variant = _extract_num(head)
 		trig = 4   # KILL
 		param = n if n != null else 1.0
 		mode = 3   # REPEAT
 	elif head.begins_with("击杀") or head.begins_with("杀"):
-		var n2 := _extract_num(head)
+		var n2 : Variant = _extract_num(head)
 		trig = 4
 		param = n2 if n2 != null else 1.0
 		mode = 1   # ONCE
@@ -752,14 +752,14 @@ static func parse_conditional_token(tok: String) -> Dictionary:
 		param = 1.0
 		mode = 3
 	elif head.find("残血") >= 0 or head.find("血量低于") >= 0 or head.find("生命低于") >= 0:
-		var p := _extract_num(head)
+		var p : Variant = _extract_num(head)
 		if p == null:
 			return {"ok": false, "reason": "残血要写百分比，例：残血30%以下"}
 		trig = 0   # HP_BELOW
 		param = p / 100.0
 		mode = 2   # TOGGLE
 	elif head.find("等级") >= 0:
-		var lv := _extract_num(head)
+		var lv : Variant = _extract_num(head)
 		if lv == null:
 			return {"ok": false, "reason": "等级触发要写数字，例：等级5时"}
 		trig = 5   # HERO_LEVEL_UP
@@ -806,7 +806,7 @@ static func _build_clause_effect(body: String) -> Dictionary:
 		return out
 	# 金币：`金币+10` / `加金币10` / `金币10` ✓
 	if b.find("金币") >= 0:
-		var n := _extract_num(b)
+		var n : Variant = _extract_num(b)
 		if n == null:
 			return {"ok": false, "reason": "金币缺数值"}
 		var ge := GoldEffect.new()
@@ -1060,7 +1060,7 @@ static func _parse_settle_token(tok: String) -> Dictionary:
 	ce.trigger_param = 0.0
 	# 金币 → 动作 ✓；其它 → 属性效果 ✓
 	if body.find("金币") >= 0:
-		var n := _extract_num(body)
+		var n : Variant = _extract_num(body)
 		if n == null:
 			return {"ok": false, "reason": "结算金币缺数值"}
 		var ge := GoldEffect.new()
@@ -1096,7 +1096,7 @@ static func parse_counter_token(tok: String) -> Dictionary:
 		t = t.substr(t.find("：") + 1).strip_edges()
 	for cname in KNOWN_COUNTERS:
 		if t.find(String(cname)) >= 0:
-			var n := _extract_num(t)
+			var n : Variant = _extract_num(t)
 			if n == null:
 				return {"ok": false, "reason": "计数器缺数值"}
 			var eff := AddCounterEffect.new()
@@ -1123,7 +1123,7 @@ static func _parse_damage_taken_token(tok: String) -> Dictionary:
 	var dur := 0.0
 	var dur_i := rest.find("持续")
 	if dur_i >= 0:
-		var dnum := _extract_num(rest.substr(dur_i + 2))
+		var dnum : Variant = _extract_num(rest.substr(dur_i + 2))
 		if dnum != null:
 			dur = float(dnum)
 		# 从效果文本里去掉「持续N秒。」✓
@@ -1136,7 +1136,7 @@ static func _parse_damage_taken_token(tok: String) -> Dictionary:
 	if cd_i < 0:
 		cd_i = rest.find("内置 CD")
 	if cd_i >= 0:
-		var cnum := _extract_num(rest.substr(cd_i + 4))
+		var cnum : Variant = _extract_num(rest.substr(cd_i + 4))
 		if cnum != null:
 			cd = float(cnum)
 	# 去「临时增加 / 临时」前缀 ✓
