@@ -33,7 +33,15 @@ var state: HeroState = HeroState.ALIVE
 # 卡的一次性动作**已触发台账**（第十五刀 15.4）：card_id → true。
 # 【为什么在灵魂上】动作是「这个英雄对这张卡只做一次」——变身换形态、节点重建都不该二次触发；
 #   反过来，进收容所（移除的卡）与进化都不回滚已经发生的动作 ✓
-var fired_card_actions: Dictionary = {}
+# 【批 6.34】**台账已移到玩家层**（`TalentSlot.fired_card_actions` ✓ 因为卡是玩家的一份 ✓）。
+#   这里保留成一个**只读转发属性** ✓ —— 旧调用方（自检 Z62~Z65）**一行都不用改** ✓。
+#   ⚠️ 为什么当初放这里 ✗：以为「灵魂侧 = 每英雄一份」✓ 但用户实测 HeroA/HeroB **各触发一次** ✗。
+var fired_card_actions: Dictionary:
+	get:
+		var p = GameManager.players.get(int(owner_peer_id))
+		if p == null or p.talent_slot == null:
+			return {}
+		return p.talent_slot.fired_card_actions
 
 var _uid_seq: int = 0              # 台账「登记组」的编号，同名卡也能精确区分
 

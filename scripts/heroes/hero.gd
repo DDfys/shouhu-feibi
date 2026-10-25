@@ -751,6 +751,16 @@ func _remove_slot(combined: Array, used: Dictionary, slot: int) -> void:
 # 卡的一次性动作：对每张「带 actions 且本英雄还没触发过」的卡执行一次。
 # 【只在真的跑了的时候记账】护栏关掉行为效果时 `ActionRunner` 返回空数组 → **不记账** ✓
 #   （否则开关会把「一次性」白白消耗掉，护栏轮里就再也测不出这条）✓
+# 【批 6.34】取**玩家级**的一次性动作台账 ✓（不是英雄级 ✗）
+#   用户实测：`card2`（老乞丐）被 HeroA 和 HeroB **各触发一次** ✗ → 卡是玩家的 ✓ 台账必须跟玩家走 ✓
+func _fired_card_actions() -> Dictionary:
+	if hero_progress == null:
+		return {}
+	var p = GameManager.players.get(int(hero_progress.owner_peer_id))
+	if p == null or p.talent_slot == null:
+		return {}
+	return p.talent_slot.fired_card_actions
+
 func _check_card_actions(active_cards: Array) -> void:
 	if hero_progress == null or active_cards.is_empty():
 		return
@@ -759,7 +769,8 @@ func _check_card_actions(active_cards: Array) -> void:
 	for c in active_cards:
 		if c == null or c.actions.is_empty():
 			continue
-		if hero_progress.fired_card_actions.has(c.id):
+		var _fired := _fired_card_actions()
+		if _fired.has(c.id):
 			continue
 		var ctx := {
 			"caster": self,
@@ -768,13 +779,10 @@ func _check_card_actions(active_cards: Array) -> void:
 			"power": 1.0,
 			"targets": [self],
 		}
-		# 【批 6.34】触发瞬间探针 ✓ —— 只在这一刻打 ✓ 不刷屏 ✓
-		#   目的：查清「台账里已有 card2 却还触发」✗（用户 2026-10-25 日志自相矛盾 ✓）
-		print("[dbg_fire] ", name, " 卡=", c.id, " 触发前台账=", hero_progress.fired_card_actions.keys())
 		var results: Array = ActionRunner.run_all(c.actions, ctx)
 		if results.is_empty():
 			continue                       # 被护栏挡住 / 没有可执行项 → 不算触发，下次还会试 ✓
-		hero_progress.fired_card_actions[c.id] = true
+		_fired[c.id] = true   # 【批 6.34】记在**玩家**账上 ✓ 两个英雄只触发一次 ✓
 		print("[Hero] %s 触发卡的一次性动作：%s（%d 条）" % [name, c.id, results.size()])
 
 # 天赋授予的**被动技能**（PASSIVE 档）：进技能栏被动区、不占槽、不能按出来；

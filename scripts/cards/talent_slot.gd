@@ -18,6 +18,9 @@ var rule_flags: Dictionary = {}      # "<card_id>:<kind>" -> true ✓
 # 【批 34-I】武学卡的**修炼值**（每张卡独立 ✓ 用户表备注：每次击杀+1、波次结算+10 ✓ 每 100 = 1 层 ✓）
 #   增长时**额外**加「修炼速度」属性 ✓（固定值 ✓ 用户拍板语义 ✓）
 var card_counters: Dictionary = {}   # card_id -> 修炼值 ✓
+# 【批 6.34】**卡的一次性动作台账 → 玩家级** ✓（用户 2026-10-25 实测：同一张卡被 HeroA/HeroB **各触发一次** ✗）
+#   旧位置在 `HeroProgress`（**每个英雄一份** ✗）→ 两个英雄各给一次 ✗ → 卡是玩家的 ✓ 台账也必须在玩家身上 ✓
+var fired_card_actions: Dictionary = {}   # card_id -> true ✓
 const TRAINING_PER_LAYER := 100      # 每 100 修炼值 = 1 层 ✓（用户表备注 ✓）
 var max_slots: int = 40               # 开局最大天赋格
 # 【批 34-M】**天赋上限加成** ✓（英雄重算时从这里同步 ✓ 用户：卡槽上限=天赋上限 ✓ 同一个概念 ✓）
