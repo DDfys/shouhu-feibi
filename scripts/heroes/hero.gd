@@ -33,11 +33,7 @@ var stats: StatBlock = StatBlock.new()       # 属性计算器
 var active_effects: Dictionary = {}
 # 存活秒数：**节点自记、累加 delta**，不用墙钟（暂停 / 时间缩放 / headless 快跑下都跟游戏时间一致）。
 var alive_time: float = 0.0
-# 条件效果的检查节拍（秒）：TIME_AFTER 类条件**每秒检查一次**（累加形式，与 _attack_cd 同性质）。
-const COND_CHECK_INTERVAL := 1.0
-var _cond_tick: float = 0.0
-# 上次做条件检查时的存活秒数（TIME_AFTER 的「上一跳值」，窗口 = [上次检查, 现在]）
-var _last_cond_time: float = 0.0
+# （条件效果的检查节流已删 ✓ 【解耦 · 2026-10-25】与兵/塔/基地/怪对齐：ConditionRunner 每帧 tick(delta) ✓）
 
 # ---------- 操作层（第二刀：选中 + 移动）----------
 @export var pick_radius: float = 24.0        # 选取半径：SelectionController 的单击/框选命中用
@@ -89,7 +85,6 @@ var _attack_interval: float = INF   # INF = 不攻击（攻速 <= 0）
 var _attack_cd: float = 0.0
 
 var _cond_runner: ConditionRunner = null   # 【批 14-B】条件效果（五类单位共用对象 ✓ 英雄的路径也迁过来了 ✓）
-var _cond_last_ratio: float = 1.0
 
 func _ready() -> void:
 	# War3 式俯视角，不要用默认的 Grounded
@@ -109,7 +104,6 @@ func _ready() -> void:
 	# 【批 14-B】条件副手就位（判定/写容器/卡的 TOGGLE 全在 ConditionRunner ✓ 本文件不再写第二份 ✗）
 	_cond_runner = ConditionRunner.new()
 	_cond_runner.setup(self)
-	_cond_last_ratio = 1.0
 
 	if hero_progress == null:
 		hero_progress = HeroProgress.new()
@@ -479,14 +473,12 @@ func hp_ratio() -> float:
 
 # 条件检查（第十二刀）：**单位自身的条件是一次性、永久**（触发过就不再检查、回血也不撤销）。
 # 判定逻辑全在 ConditionalEffect 的静态函数里，这里只负责「取当前值 → 写容器 → 重算」。
-func _check_conditions(trigger: int, prev_value: float) -> void:
-	# 【批 14-B 迁移】判定与写容器全交给 ConditionRunner ✓ 本函数只剩「把触发面转成 runner 的两个入口」✓
+func _check_conditions(_trigger: int, prev_value: float) -> void:
+	# 【批 14-B 迁移】判定与写容器全交给 ConditionRunner ✓（TIME_AFTER 那路已由每帧 tick 接管 ✓
+	#   这里只剩「血量变化 → HP_BELOW 通知」一个触发面 ✓）
 	if _cond_runner == null:
 		return
-	if trigger == EffectCondition.TriggerType.TIME_AFTER:
-		_cond_runner.tick(0.0)          # 只评估 ✓ 存活秒数以宿主为准 ✓
-	else:
-		_cond_runner.notify_hp(prev_value)
+	_cond_runner.notify_hp(prev_value)
 
 # 天赋格的 cards + 收容所的 removed_cards。
 # 移除 = 从面板收起、释放格子，效果仍在（所以两边都要读）；进化才会让旧卡彻底消失。
@@ -940,7 +932,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
-	# 存活秒数（第十二刀）：只在活着时累加；TIME_AFTER 类条件每秒检查一次。
+	# 存活秒数（第十二刀）：只在活着时累加。
 	alive_time += delta
 	# 光环（第十三刀）：持有者每帧调一次，内部按 0.25 秒限流；死了下一帧就会自己清场
 	if _aura_emitter != null:
@@ -948,12 +940,10 @@ func _physics_process(delta: float) -> void:
 	# 技能（第十三刀 · 批 2）：冷却递减 + 持续效果到期清理
 	if _skill_book != null:
 		_skill_book.tick(delta)
-	_cond_tick += delta
-	if _cond_tick >= COND_CHECK_INTERVAL:
-		_cond_tick = 0.0
-		# prev 用「上次检查时的存活秒数」——检查每秒一次，窗口要覆盖整秒
-		_check_conditions(EffectCondition.TriggerType.TIME_AFTER, _last_cond_time)
-		_last_cond_time = alive_time
+	# 【解耦 · 2026-10-25】条件效果与兵/塔/基地/怪**对齐** ✓ 每帧 tick(delta) ——
+	#   原来每秒 tick(0.0) ✗ → 临时 buff 与效果冷却的计时 **永不到期** ✗（delta 恒 0 ✗）
+	if _cond_runner != null:
+		_cond_runner.tick(delta)
 
 	_attack_cd -= delta
 
@@ -1209,9 +1199,12 @@ func take_damage(amount: float, source = null, is_crit: bool = false) -> void:
 func heal(amount: float, source = null) -> void:
 	if is_dead() or amount <= 0.0:
 		return
+	var prev_ratio := hp_ratio()
 	var mx: float = stats.get_final(StatBlock.StatType.MAX_HP)
 	current_hp = minf(current_hp + amount, mx)
 	DamageNumber.spawn(get_parent(), global_position + Vector2(0, -18), amount, Color(0.55, 1.0, 0.62))
+	# 【解耦 · 2026-10-25】回血也通知条件系统 ✓（TOGGLE 的「回到 50% 以上要消失」靠它 ✓ 与 take_damage 对称 ✓）
+	_check_conditions(EffectCondition.TriggerType.HP_BELOW, prev_ratio)
 
 # 是否处于死亡状态（REVIVING / WAITING）。
 # **enemy.gd 就是靠它跳过尸体的** —— _nearest_in_group / _valid_locked 都写了

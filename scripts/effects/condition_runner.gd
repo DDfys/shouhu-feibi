@@ -336,8 +336,10 @@ func _run_actions(ce) -> void:
 	ActionRunner.run_all(ce.actions, {"caster": host, "skill": null, "level": 1, "power": 1.0, "targets": [host]})
 
 func _trigger_max(ce, key_id: String, c: Dictionary) -> void:
+	# 【解耦 · 2026-10-25】ctx 键从 "host" 改 "caster" ✓ —— 与 _run_actions / ActionRunner 约定一致 ✓
+	#   （原来写 "host" ✗ → on_max_actions 里读 caster 的效果拿到 null ✗）
 	if not ce.on_max_actions.is_empty():
-		ActionRunner.run_all(ce.on_max_actions, {"host": host, "targets": [host], "level": 1})
+		ActionRunner.run_all(ce.on_max_actions, {"caster": host, "skill": null, "level": 1, "power": 1.0, "targets": [host]})
 	if not ce.on_max_modifiers.is_empty():
 		var mk := DamagePipeline.key_of(str(host.get_instance_id()), "charge:" + key_id)
 		if DamagePipeline.write_modifiers(host, mk, ce.on_max_modifiers):

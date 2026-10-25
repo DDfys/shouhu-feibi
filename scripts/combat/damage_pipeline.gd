@@ -25,12 +25,17 @@ static func modifiers_of(unit, scope: int) -> Array:
 			if m != null and m.scope == scope:
 				out.append(m)
 	# ② 英雄：天赋格里的卡也能带修正器 ✓（卡是「天赋」不是属性 ✓ 走这条 ✓）
-	if unit.has_method("unit_owner_id") and unit.get("hero_progress") != null and GameManager.talent_slot != null:
-		for c in GameManager.talent_slot.cards:
-			if c != null and "damage_modifiers" in c:
-				for m in c.damage_modifiers:
-					if m != null and m.scope == scope:
-						out.append(m)
+	#   【解耦 · 2026-10-25】按 unit_owner_id() 取**归属玩家**的天赋格 ✓（与 ConditionRunner._talent_cards 同口径 ✓）
+	#   原来直读 GameManager.talent_slot（本地玩家）✗ —— 多人时 A 的英雄会吃到 B 的卡 ✗
+	if unit.has_method("unit_owner_id") and unit.get("hero_progress") != null:
+		var pl = GameManager.players.get(int(unit.unit_owner_id()))
+		var owner_slot = pl.talent_slot if pl != null else GameManager.talent_slot
+		if owner_slot != null:
+			for c in owner_slot.cards:
+				if c != null and "damage_modifiers" in c:
+					for m in c.damage_modifiers:
+						if m != null and m.scope == scope:
+							out.append(m)
 	# ③ **运行时临时修正器**（技能持续期内挂的 ✓ 批 10）：容器里 `dmg:*` 的值得读 ✓
 	out.append_array(container_modifiers(unit, scope))
 	return out
@@ -249,9 +254,11 @@ static func _apply_to(attacker, victim, res: Dictionary, is_skill: bool) -> void
 		res["amount"] = 0.0
 		return
 	# 【批 34-V】**免死** ✓（用户规则：这一击会死 → 不死了 ✓ 免疫这一击 ✓ 然后回血 ✓）
+	#   【解耦 · 2026-10-25】of(victim) 可能返回 null（没有条件容器的单位 ✓）—— 先判空再调 ✗ 原来会崩 ✗
 	var guard_ratio := 0.0
-	if victim.has_method("stats") or victim.get("stats") != null:
-		guard_ratio = ConditionRunner.of(victim).try_lethal_guard(float(res["amount"]))
+	var _vg: ConditionRunner = ConditionRunner.of(victim)
+	if _vg != null:
+		guard_ratio = _vg.try_lethal_guard(float(res["amount"]))
 	if guard_ratio > 0.0:
 		res["amount"] = 0.0
 		res["guarded"] = true

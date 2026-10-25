@@ -72,7 +72,7 @@ func refresh_ui() -> void:
 	_states.clear()
 
 	# ① 拥有天赋：格数 = 天赋格容量（空位也画格 ✓ 参考图3 就是一片空格）
-	var capacity: int = GameManager.talent_slot.max_slots
+	var capacity: int = GameManager.talent_slot.get_capacity()   # 【解耦 · 2026-10-25】语义访问器 ✓（= max_slots + bonus_slots ✓ 直读 max_slots 会在有加成格时显示错 ✗）
 	var owned: Array = GameManager.talent_slot.cards
 	for i in range(capacity):
 		var c: CardData = owned[i] if i < owned.size() else null
