@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dragrf00jvoqr"]
+
+[ext_resource type="Script" uid="uid://djn3qb7bw0p5o" path="res://scenes/main.gd" id="1_o5qli"]
+[ext_resource type="Script" path="res://scenes/ui/ui_layout.gd" id="90_uilayout"]
+[ext_resource type="Script" path="res://scripts/map/nav_boot.gd" id="91_navboot"]
+[ext_resource type="PackedScene" uid="uid://qv2o5f2tsp1v" path="res://scenes/ui/draw_panel.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://crbp37irdf3jc" path="res://scenes/ui/talent_panel.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://it8lk64faqsr" path="res://scripts/controls/camera_rig.gd" id="4_cam"]
+[ext_resource type="Script" uid="uid://bucwumk74ug6s" path="res://scripts/controls/selection_controller.gd" id="5_sel"]
+[ext_resource type="Script" uid="uid://bu1nck8qk2lax" path="res://scripts/controls/selection_box.gd" id="6_box"]
+[ext_resource type="PackedScene" path="res://scenes/units/hero.tscn" id="7_hero"]
+[ext_resource type="Resource" path="res://data/units/test_hero_slow.tres" id="8_hslow"]
+[ext_resource type="Resource" path="res://data/enemies/test_slow.tres" id="8_hslow2"]
+[ext_resource type="Resource" path="res://data/enemies/test_fast.tres" id="8_hslow3"]
+[ext_resource type="Resource" path="res://data/enemies/boss_test.tres" id="18_boss"]
+[ext_resource type="Resource" path="res://data/units/test_hero_full.tres" id="9_hfast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hero_stats_panel.tscn" id="10_hsp"]
+[ext_resource type="Resource" path="res://data/units/test_base.tres" id="11_bdata"]
+[ext_resource type="PackedScene" path="res://scenes/units/base.tscn" id="12_base"]
+[ext_resource type="Script" uid="uid://dkhe6h6a2d1to" path="res://scripts/units/spawn_gate.gd" id="13_gate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="14_hud"]
+[ext_resource type="Script" uid="uid://b1prnt6l6qlxu" path="res://scripts/units/build_site.gd" id="15_bsite"]
+[ext_resource type="PackedScene" path="res://scenes/ui/build_panel.tscn" id="16_bpanel"]
+[ext_resource type="Script" path="res://scripts/map/game_map.gd" id="17_map"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skill_bar.tscn" id="19_skbar"]
+
+[node name="Main" type="Node" unique_id=2122848381]
+script = ExtResource("1_o5qli")
+
+[node name="UILayout" type="Node" parent="." unique_id=1900090001]
+script = ExtResource("90_uilayout")
+
+[node name="World" type="Node2D" parent="." unique_id=1409770640]
+
+[node name="Camera" type="Camera2D" parent="World" unique_id=429387421]
+script = ExtResource("4_cam")
+
+[node name="SelectionBox" type="Node2D" parent="World" unique_id=1760157490]
+script = ExtResource("6_box")
+
+[node name="HeroA" parent="World" unique_id=926522827 instance=ExtResource("7_hero")]
+position = Vector2(-200, 0)
+hero_data = ExtResource("8_hslow")
+
+[node name="HeroB" parent="World" unique_id=222906991 instance=ExtResource("7_hero")]
+position = Vector2(200, 0)
+hero_data = ExtResource("9_hfast")
+
+[node name="Base" parent="World" unique_id=227073247 instance=ExtResource("12_base")]
+position = Vector2(0, -400)
+base_data = ExtResource("11_bdata")
+metadata/temp_note = "临时坐标，等地形进来改"
+
+[node name="SpawnGate" type="Node2D" parent="World" unique_id=751864119]
+position = Vector2(-1200, 0)
+script = ExtResource("13_gate")
+enemy_data = ExtResource("8_hslow2")
+alternate_enemy_data = ExtResource("8_hslow3")
+boss_data = ExtResource("18_boss")
+metadata/temp_note = "临时坐标，等地形进来改"
+
+[node name="BuildSite" type="Node2D" parent="World" unique_id=1948197359]
+script = ExtResource("15_bsite")
+
+[node name="NavBoot" type="Node" parent="World"]
+script = ExtResource("91_navboot")
+
+[node name="GameMap" type="Node2D" parent="World"]
+script = ExtResource("17_map")
+paths = Array[PackedVector2Array]([PackedVector2Array(-1200, 0, -900, 250, -520, 150, -320, -220, -120, -400)])
+road_half = 52.0
+road_build_gap = 18.0
+world_bounds = Rect2(-1400, -900, 1900, 1500)
+
+selection_box_path = NodePath("../World/SelectionBox")
+
+[node name="Selection" type="Node2D" parent="."]
+script = ExtResource("5_sel")
+selection_box_path = NodePath("World/SelectionBox")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=21689167]
+
+[node name="DrawPanel" parent="UILayer" unique_id=1452321109 node_paths=PackedStringArray("talent_panel") instance=ExtResource("2_0wfyh")]
+talent_panel = NodePath("../TalentPanel")
+
+[node name="TalentButton" type="Button" parent="UILayer/DrawPanel" unique_id=2126299795]
+custom_maximum_size = Vector2(800, 500)
+layout_mode = 0
+offset_left = 1055.0
+offset_top = 435.0
+offset_right = 1127.0
+offset_bottom = 466.0
+text = "打开天赋"
+
+[node name="TalentPanel" parent="UILayer" unique_id=564615108 instance=ExtResource("3_sugp2")]
+layer = 20
+
+
+layer = 5
+
+[node name="HUD" parent="." unique_id=1090549860 instance=ExtResource("14_hud")]
+
+[node name="BuildPanel" parent="." unique_id=2073637160 instance=ExtResource("16_bpanel")]
+
+# 【U2】独立的 SkillBar 节点已移除：技能栏现在**并入右下角指令区**（BuildPanel/Panel/Box/SkillHost）
+# 它的场景文件 res://scenes/ui/skill_bar.tscn 仍然保留 —— 自检单独实例化它（z15/z66/z67）✓

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_yqn7w"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_i3vqw"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_ynk08"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_dhtca"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_hoxno"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_142ri"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_l2fii"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_htvgf"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_vn0hl"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_egyr8"]
+
+[sub_resource type="Resource" id="Resource_rqwuj"]
+script = ExtResource("2_i3vqw")
+counter_name = "旧部"
+amount = 75
+description = "家族信物:每回合会有家族旧部（75%）或是刺客组织（25%）找上门"
+
+[sub_resource type="Resource" id="Resource_htlmx"]
+script = ExtResource("10_egyr8")
+kind = 2
+text = "获得初出茅庐后加入天赋池"
+card_ids = Array[String](["card24"])
+
+[resource]
+script = ExtResource("9_vn0hl")
+id = "card25"
+card_name = "灭门之祸"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "家族一夜被屠，你靠躲在水井里逃过一劫，身负血仇踏入江湖，某日，你为追寻线索来到一处废弃破庙……"
+actions = Array[ExtResource("1_yqn7w")]([SubResource("Resource_rqwuj")])
+unlock_condition = "获得初出茅庐后加入天赋池"
+unlock_rule = SubResource("Resource_htlmx")
+unlock_series_count = 999
+icon = ExtResource("8_htvgf")

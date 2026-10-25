@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_wntdn"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_on0jh"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_fqr6j"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_v678i"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_srros"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_s4i1p"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_7rocu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_nrvek"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_e4owp"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_j8wx0"]
+
+[sub_resource type="Resource" id="Resource_dg2jn"]
+script = ExtResource("6_s4i1p")
+stat_type = 15
+pool = 1
+value_type = 1
+value = 65.0
+description = "黑锋猎寇：结算攻击力+7%，暴击伤害+65%"
+
+[sub_resource type="Resource" id="Resource_3s0jf"]
+script = ExtResource("6_s4i1p")
+stat_type = 0
+pool = 1
+value_type = 1
+value = 40.0
+description = "影卫统领：生命/攻击+40%"
+
+[sub_resource type="Resource" id="Resource_jxgkc"]
+script = ExtResource("6_s4i1p")
+pool = 1
+value_type = 1
+value = 40.0
+description = "影卫统领：生命/攻击+40%"
+
+[sub_resource type="Resource" id="Resource_t3gfj"]
+script = ExtResource("6_s4i1p")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "影卫统领：生命/攻击+40%，天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_diu7h"]
+script = ExtResource("10_j8wx0")
+kind = 8
+text = "通过拜祖大典效果获得"
+
+[resource]
+script = ExtResource("9_e4owp")
+id = "card411"
+card_name = "黑锋统领・苍雷"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "昔日断臂突围的小队队长，现为影卫统领。"
+source_effects_text = "黑锋猎寇：结算攻击力+7%，暴击伤害+65%；影卫统领：生命/攻击+40%，天赋上限+1"
+effects = Array[ExtResource("5_srros")]([SubResource("Resource_dg2jn"), SubResource("Resource_3s0jf"), SubResource("Resource_jxgkc"), SubResource("Resource_t3gfj")])
+unlock_condition = "通过拜祖大典效果获得"
+unlock_rule = SubResource("Resource_diu7h")
+unlock_series_count = 999
+icon = ExtResource("8_nrvek")

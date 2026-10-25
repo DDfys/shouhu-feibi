@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_vgdkr"]
+[ext_resource type="Script" path="res://scripts/effects/grant_card_effect.gd" id="2_tbnuu"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_0cn6q"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_pxo48"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_rlonm"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_wkac2"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_0mjv2"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_4on0o"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_56twe"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_47qoo"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_p5emk"]
+
+[sub_resource type="Resource" id="Resource_2pfv0"]
+script = ExtResource("2_tbnuu")
+tag_filter = "武功秘籍"
+description = "传道授业：获得一本未获得的随机武学"
+
+[sub_resource type="Resource" id="Resource_pleql"]
+script = ExtResource("7_0mjv2")
+stat_type = 21
+pool = 1
+value = 1.0
+description = "悉心指点：修炼速度+1"
+
+[sub_resource type="Resource" id="Resource_qvlu0"]
+script = ExtResource("11_p5emk")
+kind = 8
+text = "通过家族信物效果获得，家族旧部之一"
+category_tag = "旧部"
+
+[resource]
+script = ExtResource("10_47qoo")
+id = "card36"
+card_name = "客卿・简先生"
+tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
+rarity = 1
+effect_text = "家族供养的客卿，不知为何没有逃离。"
+effects = Array[ExtResource("6_wkac2")]([SubResource("Resource_pleql")])
+actions = Array[ExtResource("1_vgdkr")]([SubResource("Resource_2pfv0")])
+unlock_condition = "通过家族信物效果获得，家族旧部之一"
+unlock_rule = SubResource("Resource_qvlu0")
+unlock_series_count = 999
+icon = ExtResource("9_56twe")

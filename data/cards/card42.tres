@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_ekpbw"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_rmj03"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_oeaby"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_mnjio"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_11fr6"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_mrepm"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_lx6pi"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_bpg0x"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_1kkgc"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_5mmf3"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_66ts0"]
+
+[sub_resource type="Resource" id="Resource_14yvu"]
+script = ExtResource("2_rmj03")
+counter_name = "旧部"
+amount = 2
+description = "驿首：旧部*2"
+
+[sub_resource type="Resource" id="Resource_uru1c"]
+script = ExtResource("7_lx6pi")
+stat_type = 5
+pool = 1
+value_type = 1
+value = 25.0
+description = "鸿羽：攻速+25%，天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_0nwkx"]
+script = ExtResource("7_lx6pi")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "鸿羽：攻速+25%，天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_bxine"]
+script = ExtResource("11_66ts0")
+kind = 8
+text = "通过拜祖大典效果获得"
+
+[resource]
+script = ExtResource("10_5mmf3")
+id = "card42"
+card_name = "鸿羽驿首・晚棠"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "曾经孤身游走江湖的密驿信使，如今掌一族传檄之事。"
+effects = Array[ExtResource("6_mrepm")]([SubResource("Resource_uru1c"), SubResource("Resource_0nwkx")])
+actions = Array[ExtResource("1_ekpbw")]([SubResource("Resource_14yvu")])
+unlock_condition = "通过拜祖大典效果获得"
+unlock_rule = SubResource("Resource_bxine")
+unlock_series_count = 999
+icon = ExtResource("9_1kkgc")

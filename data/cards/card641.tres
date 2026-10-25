@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_8jchh"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_jx7ho"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_3ksto"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_sbhf3"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_t2pae"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_fjsle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_11jgf"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_6v4xv"]
+
+[resource]
+script = ExtResource("8_6v4xv")
+id = "card641"
+card_name = "江湖奇遇"
+source_effects_text = "随机事件：摔落崖底，英雄救美，路见不平，"
+unlock_series_count = 999
+icon = ExtResource("7_11jgf")

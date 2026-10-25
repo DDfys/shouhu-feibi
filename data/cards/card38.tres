@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_3ddxe"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_jq2ku"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_l1nr0"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_gjh36"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_g5k5n"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_vt3gl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_ycbfo"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_ewq7d"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="9_qs4lh"]
+
+[sub_resource type="Resource" id="Resource_vgh6d"]
+script = ExtResource("9_qs4lh")
+kind = 9
+text = "获得重建家族后，直接获得本天赋，替换灭门之祸"
+card_ids = Array[String](["card25", "card37"])
+
+[resource]
+script = ExtResource("8_ewq7d")
+id = "card38"
+card_name = "我已归来"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 3
+effect_text = "刀已出鞘，债需血偿"
+unlock_condition = "获得重建家族后，直接获得本天赋，替换灭门之祸"
+unlock_rule = SubResource("Resource_vgh6d")
+unlock_series_count = 999
+icon = ExtResource("7_ycbfo")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" uid="uid://xvn0ixa0ehwm" path="res://scripts/units/hero_data.gd" id="1_hd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_aura"]
+[ext_resource type="Resource" path="res://data/auras/test_aura.tres" id="4_aurares"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="5_skill"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_projectile.tres" id="6_q"]
+
+[resource]
+script = ExtResource("1_hd")
+id = "test_form_a"
+unit_name = "形态 A·法师（低血高攻）"
+unit_type = 0
+max_hp = 600.0
+attack = 90.0
+defense = 8.0
+move_speed = 260.0
+attack_speed = 1.0
+attack_range = 140.0
+strength = 8.0
+agility = 8.0
+intelligence = 20.0
+primary_attr = 10
+str_growth = 1.0
+max_level = 20
+xp_base = 100.0
+xp_growth = 1.5
+auras = Array[ExtResource("3_aura")]([ExtResource("4_aurares")])
+skills = Array[ExtResource("5_skill")]([ExtResource("6_q")])
+icon = ExtResource("2_icon")

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_sk"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="2_fx"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="3_sm"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="4_icon"]
+
+[sub_resource type="Resource" id="Fx_1"]
+script = ExtResource("3_sm")
+stat_type = 2
+value_type = 1
+value = -30
+pool = 0
+target_scope = 0
+target_type = 0
+
+[resource]
+script = ExtResource("1_sk")
+skill_name = "test_skill_r"
+slot_index = 2
+cooldown = 15
+cost = 1
+target_filter = 2
+range = 300
+duration = 6
+max_level = 4
+power_per_level = 0.5
+cd_per_level = 0.1
+effects = Array[ExtResource("2_fx")]([SubResource("Fx_1")])
+icon = ExtResource("4_icon")

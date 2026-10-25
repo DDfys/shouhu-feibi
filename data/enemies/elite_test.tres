@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://dw4yohh3qfdbe" path="res://scripts/enemies/enemy_data.gd" id="1_ed"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_ce"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="4_fx"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="5_sm"]
+
+[sub_resource type="Resource" id="Fx_1"]
+script = ExtResource("5_sm")
+stat_type = 2
+value_type = 1
+value = 50
+pool = 0
+target_scope = 1
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("3_ce")
+trigger = 0
+trigger_param = 0.5
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_1")])
+
+[resource]
+script = ExtResource("1_ed")
+id = "elite_test"
+unit_name = "测试精英"
+unit_type = 1
+faction = 1
+max_hp = 800.0
+attack = 30.0
+defense = 5.0
+move_speed = 90.0
+attack_speed = 0.8
+attack_range = 40.0
+hp_regen_percent = 0.0
+tier = 1
+gold_drop = 50
+exp_drop = 100
+aggro_radius = 400.0
+leash_radius = 600.0
+is_flying = false
+conditional_effects = Array[ExtResource("3_ce")]([SubResource("Cond_1")])
+icon = ExtResource("2_icon")

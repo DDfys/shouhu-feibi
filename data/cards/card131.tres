@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_23eco"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_uu32r"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_mifg0"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_47yyq"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_kteqj"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_oylc3"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_upkke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_7b37n"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_tvxm4"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_qjdkn"]
+
+[sub_resource type="Resource" id="Resource_21b01"]
+script = ExtResource("6_oylc3")
+stat_type = 21
+pool = 1
+value = 2.0
+description = "清灵气：修炼速度+2"
+
+[sub_resource type="Resource" id="Resource_rr3ei"]
+script = ExtResource("6_oylc3")
+pool = 1
+per_layer_value = 500.0
+description = "清风十二剑：攻击力+（层数*500）"
+
+[sub_resource type="Resource" id="Resource_4n802"]
+script = ExtResource("10_qjdkn")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("9_tvxm4")
+id = "card131"
+card_name = "清风剑诀"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 2
+effect_text = "清风徐来，剑意如风。"
+source_effects_text = "清灵气：修炼速度+2；清风十二剑：攻击力+（层数*500）"
+effects = Array[ExtResource("5_kteqj")]([SubResource("Resource_21b01"), SubResource("Resource_rr3ei")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_4n802")
+unlock_series_count = 999
+icon = ExtResource("8_7b37n")

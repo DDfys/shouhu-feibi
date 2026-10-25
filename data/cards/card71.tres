@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_1derj"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_fdjwq"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_62pif"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_mti2r"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_i4siw"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="6_nl3gw"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_dgmox"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_63t1y"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_xob70"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_1keau"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_aom7v"]
+
+[sub_resource type="Resource" id="Resource_841ke"]
+script = ExtResource("6_nl3gw")
+growth_stat_type = 12
+growth_value = 2.0
+description = "百里挑一的凡人：基础全属性成长+2，修炼速度+1"
+
+[sub_resource type="Resource" id="Resource_q4gn8"]
+script = ExtResource("7_dgmox")
+stat_type = 21
+pool = 1
+value = 1.0
+description = "百里挑一的凡人：基础全属性成长+2，修炼速度+1"
+
+[sub_resource type="Resource" id="Resource_dfvpe"]
+script = ExtResource("11_aom7v")
+kind = 8
+text = "根据资质鉴定结果决定是否获得"
+
+[resource]
+script = ExtResource("10_1keau")
+id = "card71"
+card_name = "百里挑一"
+tags = Array[String](["江湖系列"])
+rarity = 1
+is_occupying = false
+source_effects_text = "百里挑一的凡人：基础全属性成长+2，修炼速度+1；（此天赋不占格）"
+effects = Array[ExtResource("5_i4siw")]([SubResource("Resource_841ke"), SubResource("Resource_q4gn8")])
+unlock_condition = "根据资质鉴定结果决定是否获得"
+unlock_rule = SubResource("Resource_dfvpe")
+unlock_series_count = 999
+icon = ExtResource("9_xob70")

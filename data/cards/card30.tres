@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_bq7hp"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_1bwpg"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_j6hm2"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_1iv43"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_aoc2n"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_fhysb"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_o0bvf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_mcm17"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_07ldt"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_t3kys"]
+
+[sub_resource type="Resource" id="Resource_ip7na"]
+script = ExtResource("2_1bwpg")
+counter_name = "旧部"
+amount = 60
+description = "薪火不绝：全属性+（旧部计数*60）"
+
+[sub_resource type="Resource" id="Resource_lcd0j"]
+script = ExtResource("10_t3kys")
+kind = 3
+text = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
+card_ids = Array[String](["card25", "card28"])
+
+[resource]
+script = ExtResource("9_07ldt")
+id = "card30"
+card_name = "家族薪火"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 1
+effect_text = "大火焚尽宗祠屋宇，却烧不断宗族血脉。残存族人愿追随于你，守望相持，静待复兴之日。"
+actions = Array[ExtResource("1_bq7hp")]([SubResource("Resource_ip7na")])
+unlock_condition = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
+unlock_rule = SubResource("Resource_lcd0j")
+unlock_series_count = 999
+icon = ExtResource("8_mcm17")

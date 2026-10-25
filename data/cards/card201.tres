@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_6naax"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_ax58e"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_6t307"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="4_b5l1g"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="5_x66xb"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="6_uhqtl"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_cyxl5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_65gvm"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_ysy1n"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_nmr5h"]
+
+[sub_resource type="Resource" id="Resource_ogaq3"]
+script = ExtResource("5_x66xb")
+stat_type = 24
+pool = 1
+value_type = 1
+value = 50.0
+description = "伤害提升 50%"
+
+[sub_resource type="Resource" id="Resource_sfrp1"]
+script = ExtResource("3_6t307")
+mode = 2
+trigger_param = 0.25
+effects = Array[ExtResource("4_b5l1g")]([SubResource("Resource_ogaq3")])
+
+[sub_resource type="Resource" id="Resource_vwswx"]
+script = ExtResource("5_x66xb")
+pool = 1
+value_type = 1
+value = 50.0
+description = "白虎主杀：攻击力+50%，暴击伤害+100%"
+
+[sub_resource type="Resource" id="Resource_10o07"]
+script = ExtResource("5_x66xb")
+stat_type = 15
+pool = 1
+value_type = 1
+value = 100.0
+description = "白虎主杀：攻击力+50%，暴击伤害+100%"
+
+[sub_resource type="Resource" id="Resource_jdnxp"]
+script = ExtResource("5_x66xb")
+stat_type = 26
+pool = 1
+value = 50.0
+description = "金罡破甲：固定穿透+50，物理穿透和法术穿透+10%"
+
+[sub_resource type="Resource" id="Resource_0f5vt"]
+script = ExtResource("5_x66xb")
+stat_type = 19
+pool = 1
+value_type = 1
+value = 10.0
+description = "物理穿透和法术穿透+10%"
+
+[sub_resource type="Resource" id="Resource_qk5s2"]
+script = ExtResource("5_x66xb")
+stat_type = 20
+pool = 1
+value_type = 1
+value = 10.0
+description = "物理穿透和法术穿透+10%"
+
+[sub_resource type="Resource" id="Resource_mhl3q"]
+script = ExtResource("10_nmr5h")
+kind = 7
+text = "猫猫爪满层后每次击杀有7%概率将其替换（保留）为此天赋；"
+card_ids = Array[String](["card111"])
+chance = 0.07
+
+[resource]
+script = ExtResource("9_ysy1n")
+id = "card201"
+card_name = "白虎裂空断魂爪（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "金锋锐利，杀伐果断。"
+source_effects_text = "白虎主杀：攻击力+50%，暴击伤害+100%；金罡破甲：固定穿透+50，物理穿透和法术穿透+10%；断魂追猎：对血量低于25% 的敌人，伤害提升 50%"
+effects = Array[ExtResource("4_b5l1g")]([SubResource("Resource_vwswx"), SubResource("Resource_10o07"), SubResource("Resource_jdnxp"), SubResource("Resource_0f5vt"), SubResource("Resource_qk5s2")])
+conditional_effects = Array[ExtResource("3_6t307")]([SubResource("Resource_sfrp1")])
+unlock_condition = "猫猫爪满层后每次击杀有7%概率将其替换（保留）为此天赋；"
+unlock_rule = SubResource("Resource_mhl3q")
+unlock_series_count = 999
+icon = ExtResource("8_65gvm")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_68qr4"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_mxsxt"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_e5qbq"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="4_h8676"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_bugoa"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="6_pxq0h"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_cr2gq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_gb2yr"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_afww5"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_123un"]
+
+[sub_resource type="Resource" id="Resource_q5r12"]
+script = ExtResource("4_h8676")
+gold_amount = 400
+description = "掌库筹粮：结算金币+400，天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_l45pr"]
+script = ExtResource("3_e5qbq")
+mode = 3
+trigger = 3
+trigger_param = 0.0
+actions = Array[ExtResource("1_68qr4")]([SubResource("Resource_q5r12")])
+
+[sub_resource type="Resource" id="Resource_ni14l"]
+script = ExtResource("10_123un")
+kind = 8
+text = "通过家族信物效果获得，家族旧部之一"
+category_tag = "旧部"
+
+[resource]
+script = ExtResource("9_afww5")
+id = "card31"
+card_name = "退休管家・陈伯"
+tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
+rarity = 1
+effect_text = "耄耋之年的老管家，正是当打之时"
+conditional_effects = Array[ExtResource("3_e5qbq")]([SubResource("Resource_l45pr")])
+unlock_condition = "通过家族信物效果获得，家族旧部之一"
+unlock_rule = SubResource("Resource_ni14l")
+unlock_series_count = 999
+icon = ExtResource("8_gb2yr")

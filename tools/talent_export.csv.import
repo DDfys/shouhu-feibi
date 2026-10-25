@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bpmrhg5vuehne"
+
+[deps]
+
+files=["res://tools/talent_export.名称.translation", "res://tools/talent_export.稀有度.translation", "res://tools/talent_export.卡片词条.translation", "res://tools/talent_export.效果.translation", "res://tools/talent_export.描述.translation", "res://tools/talent_export.解锁条件.translation", "res://tools/talent_export.占格.translation", "res://tools/talent_export.图标.translation"]
+
+source_file="res://tools/talent_export.csv"
+dest_files=["res://tools/talent_export.名称.translation", "res://tools/talent_export.稀有度.translation", "res://tools/talent_export.卡片词条.translation", "res://tools/talent_export.效果.translation", "res://tools/talent_export.描述.translation", "res://tools/talent_export.解锁条件.translation", "res://tools/talent_export.占格.translation", "res://tools/talent_export.图标.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

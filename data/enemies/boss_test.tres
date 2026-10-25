@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://da6mrctln1d4u"]
+
+[ext_resource type="Script" uid="uid://dw4yohh3qfdbe" path="res://scripts/enemies/enemy_data.gd" id="1_ed"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://b86ma3d7m6icm" path="res://scripts/effects/conditional_effect.gd" id="3_ce"]
+[ext_resource type="Script" uid="uid://cs8d6bm3iucka" path="res://scripts/effects/aura_data.gd" id="3_xu8hd"]
+[ext_resource type="Script" uid="uid://diueav1eu5x7h" path="res://scripts/units/unit_data.gd" id="4_3vm6f"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="4_fx"]
+[ext_resource type="Script" uid="uid://cwfwn8swsn0bf" path="res://scripts/cards/stat_modifier_effect.gd" id="5_sm"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="8_rj2gn"]
+[ext_resource type="Resource" path="res://data/auras/boss_command_aura.tres" id="91_bossaura"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_summon.tres" id="92_summon"]
+[ext_resource type="Resource" path="res://data/skills/boss_skill_aoe.tres" id="93_aoe"]
+
+[sub_resource type="Resource" id="Fx_6"]
+script = ExtResource("5_sm")
+value_type = 1
+value = 50
+target_type = 0
+
+[sub_resource type="Resource" id="Fx_7"]
+script = ExtResource("5_sm")
+stat_type = 0
+value_type = 1
+value = 50
+target_type = 0
+
+[sub_resource type="Resource" id="Fx_8"]
+script = ExtResource("5_sm")
+stat_type = 3
+value = 10
+target_type = 0
+
+[sub_resource type="Resource" id="Fx_9"]
+script = ExtResource("5_sm")
+stat_type = 5
+value_type = 1
+value = 40
+target_type = 0
+
+[sub_resource type="Resource" id="Fx_1"]
+script = ExtResource("5_sm")
+value_type = 1
+value = 50
+target_type = 0
+
+[sub_resource type="Resource" id="Fx_2"]
+script = ExtResource("5_sm")
+stat_type = 5
+value_type = 1
+value = 30
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("3_ce")
+trigger_param = 0.66
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_1"), SubResource("Fx_2")])
+
+[sub_resource type="Resource" id="Fx_3"]
+script = ExtResource("5_sm")
+value_type = 1
+value = 50
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_2"]
+script = ExtResource("3_ce")
+trigger_param = 0.33
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_3")])
+
+[sub_resource type="Resource" id="Fx_4"]
+script = ExtResource("5_sm")
+value_type = 1
+value = 100
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_3"]
+script = ExtResource("3_ce")
+trigger_param = 0.2
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_4")])
+
+[sub_resource type="Resource" id="Fx_5"]
+script = ExtResource("5_sm")
+value_type = 1
+value = 100
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_4"]
+script = ExtResource("3_ce")
+trigger = 1
+trigger_param = 60
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_5")])
+
+[resource]
+script = ExtResource("1_ed")
+tier = 2
+gold_drop = 3000
+exp_drop = 1500
+affix_pool = Array[ExtResource("4_fx")]([SubResource("Fx_6"), SubResource("Fx_7"), SubResource("Fx_8"), SubResource("Fx_9")])
+random_affix_count = 2
+id = "boss_test"
+unit_name = "测试 Boss"
+faction = 1
+max_hp = 5000.0
+attack = 200.0
+defense = 20.0
+move_speed = 45.0
+attack_speed = 0.5
+attack_range = 160.0
+icon = ExtResource("2_icon")
+conditional_effects = Array[ExtResource("3_ce")]([SubResource("Cond_1"), SubResource("Cond_2"), SubResource("Cond_3"), SubResource("Cond_4")])
+skills = [ExtResource("92_summon"), ExtResource("93_aoe")]
+auto_cast_skills = true
+auras = [ExtResource("91_bossaura")]

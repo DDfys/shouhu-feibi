@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bihlbgnc26ogj"]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_8smf3"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="1_mbffo"]
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="1_wk8jv"]
+[ext_resource type="Script" uid="uid://bjadvqge56uh3" path="res://scripts/effects/gold_effect.gd" id="2_drd55"]
+[ext_resource type="Resource" uid="uid://c8p6a588nnxa7" path="res://data/series/doupo.tres" id="2_idduf"]
+[ext_resource type="Script" uid="uid://cs8d6bm3iucka" path="res://scripts/effects/aura_data.gd" id="3_1xbax"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="3_ce"]
+[ext_resource type="Script" uid="uid://b86ma3d7m6icm" path="res://scripts/effects/conditional_effect.gd" id="4_qg2jw"]
+[ext_resource type="Script" uid="uid://cwfwn8swsn0bf" path="res://scripts/cards/stat_modifier_effect.gd" id="4_sm"]
+[ext_resource type="Script" uid="uid://c4wtlmorq0udk" path="res://scripts/combat/damage_modifier.gd" id="5_0rp6q"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="8_3f6xb"]
+
+[sub_resource type="Resource" id="Resource_n6fu8"]
+script = ExtResource("2_drd55")
+gold_amount = 3000
+gold_percent = 0.0
+
+[sub_resource type="Resource" id="Resource_qg2jw"]
+script = ExtResource("2_drd55")
+gold_amount = 6666
+gold_percent = 0.0
+
+[sub_resource type="Resource" id="Resource_1xbax"]
+script = ExtResource("4_sm")
+value = 1000.0
+
+[sub_resource type="Resource" id="Resource_drd55"]
+script = ExtResource("4_qg2jw")
+trigger = 2
+effects = Array[ExtResource("3_ce")]([SubResource("Resource_1xbax")])
+actions = Array[ExtResource("1_wk8jv")]([SubResource("Resource_qg2jw")])
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("4_sm")
+stat_type = 12
+value = 1.0
+
+[resource]
+script = ExtResource("1_8smf3")
+id = "xiaoyan"
+card_name = "萧炎"
+series = ExtResource("2_idduf")
+effect_text = "穿越者：全属性+1"
+effects = Array[ExtResource("3_ce")]([SubResource("Effect_1")])
+conditional_effects = Array[ExtResource("4_qg2jw")]([SubResource("Resource_drd55")])
+actions = Array[ExtResource("1_wk8jv")]([SubResource("Resource_n6fu8")])
+unlock_condition = "入口卡"
+evolution_target = "yandi"
+icon = ExtResource("1_mbffo")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

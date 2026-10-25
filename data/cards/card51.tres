@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_imy6j"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_55h6n"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_gik0l"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_1nffv"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_fs34k"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="6_35xgp"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_4fb63"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_awkxi"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_cru6h"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_43qbc"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_iptn6"]
+
+[sub_resource type="Resource" id="Resource_xx4s8"]
+script = ExtResource("6_35xgp")
+growth_stat_type = 12
+growth_value = 4.0
+description = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%"
+
+[sub_resource type="Resource" id="Resource_u1ced"]
+script = ExtResource("7_4fb63")
+stat_type = 21
+pool = 1
+value = 3.0
+description = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%"
+
+[sub_resource type="Resource" id="Resource_5gqb3"]
+script = ExtResource("7_4fb63")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 50.0
+description = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%"
+
+[sub_resource type="Resource" id="Resource_j6bs4"]
+script = ExtResource("11_iptn6")
+kind = 8
+text = "根据资质鉴定结果决定是否获得"
+
+[resource]
+script = ExtResource("10_43qbc")
+id = "card51"
+card_name = "万里挑一"
+tags = Array[String](["江湖系列"])
+rarity = 3
+is_occupying = false
+source_effects_text = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%；（此天赋不占格）"
+effects = Array[ExtResource("5_fs34k")]([SubResource("Resource_xx4s8"), SubResource("Resource_u1ced"), SubResource("Resource_5gqb3")])
+unlock_condition = "根据资质鉴定结果决定是否获得"
+unlock_rule = SubResource("Resource_j6bs4")
+unlock_series_count = 999
+icon = ExtResource("9_cru6h")

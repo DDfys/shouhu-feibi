@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://b4m305opxy3al"]
+
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="1_sk"]
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="2_act"]
+[ext_resource type="Script" uid="uid://dlfc7rtr62laq" path="res://scripts/effects/damage_effect.gd" id="3_dmg"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="3_jkclj"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="4_icon"]
+
+[sub_resource type="Resource" id="Dmg_1"]
+script = ExtResource("3_dmg")
+amount = 120.0
+description = "点中的敌人吃 120 伤害"
+
+[resource]
+script = ExtResource("1_sk")
+slot_index = 4
+skill_name = "test_skill_targeted"
+target_filter = 2
+target_mode = 1
+range = 600.0
+actions = Array[ExtResource("2_act")]([SubResource("Dmg_1")])
+duration = 0.0
+icon = ExtResource("4_icon")

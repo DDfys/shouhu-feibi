@@ -1,0 +1,53 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="守护菲比"
+run/main_scene="uid://dragrf00jvoqr"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventBus="*uid://bpe46rywbxn0p"
+GameManager="*uid://cvwhjuavvpfys"
+NetworkBridge="*res://scripts/core/network_bridge.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/unit_editor/plugin.cfg")
+
+[layer_names]
+
+2d_physics/layer_1="地形"
+2d_physics/layer_2="英雄"
+2d_physics/layer_3="友方单位"
+2d_physics/layer_4="敌方单位"
+2d_physics/layer_5="Hitbox"
+2d_physics/layer_6="Hurtbox"
+2d_physics/layer_7="索敌"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"

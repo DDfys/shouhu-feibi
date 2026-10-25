@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_sm1yc"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_5kia3"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_hbyau"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_v5cnh"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_gfvp5"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_yaxvl"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_igins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_17i7a"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_yyrbr"]
+
+[sub_resource type="Resource" id="Resource_p3mse"]
+script = ExtResource("6_yaxvl")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 20.0
+description = "经脉畅通：全属性+20%，攻速+18%"
+
+[sub_resource type="Resource" id="Resource_cpyg0"]
+script = ExtResource("6_yaxvl")
+stat_type = 5
+pool = 1
+value_type = 1
+value = 18.0
+description = "经脉畅通：全属性+20%，攻速+18%"
+
+[sub_resource type="Resource" id="Resource_sflm3"]
+script = ExtResource("6_yaxvl")
+stat_type = 7
+pool = 1
+value_type = 1
+value = 10.0
+description = "气贯周身：技能伤害+10%"
+
+[resource]
+script = ExtResource("9_yyrbr")
+id = "card771"
+card_name = "通脉"
+tags = Array[String](["江湖系列"])
+rarity = 2
+effect_text = "百脉俱通，二流高手。"
+source_effects_text = "经脉畅通：全属性+20%，攻速+18%；气贯周身：技能伤害+10%"
+effects = Array[ExtResource("5_gfvp5")]([SubResource("Resource_p3mse"), SubResource("Resource_cpyg0"), SubResource("Resource_sflm3")])
+unlock_series_count = 999
+icon = ExtResource("8_17i7a")

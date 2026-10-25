@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="1_sm"]
+
+[resource]
+script = ExtResource("1_sm")
+description = "护甲 +5"
+stat_type = 3
+value_type = 0
+value = 5.0
+pool = 0
+target_scope = 0
+target_type = 0

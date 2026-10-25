@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://dw4yohh3qfdbe" path="res://scripts/enemies/enemy_data.gd" id="1_ed"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_ed")
+id = "test_slow"
+unit_name = "测试怪·慢"
+unit_type = 1
+faction = 1
+max_hp = 300.0
+attack = 60.0
+defense = 0.0
+move_speed = 60.0
+attack_speed = 0.8
+attack_range = 30.0
+tier = 0
+gold_drop = 10
+exp_drop = 120
+icon = ExtResource("2_icon")

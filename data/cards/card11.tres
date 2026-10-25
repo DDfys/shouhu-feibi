@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_w7m6q"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_g2p2h"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_mkb3l"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_btdi5"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_pjwfp"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_ufid3"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_068rv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_l5q5l"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_mpghe"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_y4gu7"]
+
+[sub_resource type="Resource" id="Resource_2apjl"]
+script = ExtResource("6_ufid3")
+stat_type = 5
+pool = 1
+value_type = 1
+per_layer_value = 10.0
+description = "猫猫踩踩：攻速+（层数*10）%"
+
+[sub_resource type="Resource" id="Resource_5cusq"]
+script = ExtResource("6_ufid3")
+stat_type = 20
+pool = 1
+value = 50.0
+description = "我小猫咪也绝非等闲之辈：物理，法术穿透+50"
+
+[sub_resource type="Resource" id="Resource_3xc1n"]
+script = ExtResource("10_y4gu7")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("9_mpghe")
+id = "card11"
+card_name = "猫猫爪"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 1
+effect_text = "看似软萌的一爪，实则暗藏杀机呢喵~"
+effects = Array[ExtResource("5_pjwfp")]([SubResource("Resource_2apjl"), SubResource("Resource_5cusq")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_3xc1n")
+unlock_series_count = 999
+icon = ExtResource("8_l5q5l")

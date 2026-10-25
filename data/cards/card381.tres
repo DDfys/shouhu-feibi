@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_4hsxc"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_0pyb5"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_q2dko"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_15elp"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_hk0hn"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_852eu"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_bx8nc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_kkr40"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_0c81e"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_spyjr"]
+
+[sub_resource type="Resource" id="Resource_ctwfo"]
+script = ExtResource("6_852eu")
+stat_type = 27
+pool = 1
+value = 10.0
+description = "重铸荣光：进攻怪+10，进攻怪强度+50%，若连续战斗胜利10回合，结束进攻，并将后续天赋加入天赋池"
+
+[sub_resource type="Resource" id="Resource_jqjyc"]
+script = ExtResource("6_852eu")
+stat_type = 28
+pool = 1
+value_type = 1
+value = 50.0
+description = "重铸荣光：进攻怪+10，进攻怪强度+50%，若连续战斗胜利10回合，结束进攻，并将后续天赋加入天赋池"
+
+[sub_resource type="Resource" id="Resource_msajo"]
+script = ExtResource("10_spyjr")
+kind = 9
+text = "获得重建家族后，直接获得本天赋，替换灭门之祸"
+card_ids = Array[String](["card251", "card371"])
+
+[resource]
+script = ExtResource("9_0c81e")
+id = "card381"
+card_name = "我已归来"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 3
+effect_text = "刀已出鞘，债需血偿"
+source_effects_text = "重铸荣光：进攻怪+10，进攻怪强度+50%，若连续战斗胜利10回合，结束进攻，并将后续天赋加入天赋池；血债同偿：进入战斗状态后全属性+30%，持续至战斗结束"
+effects = Array[ExtResource("5_hk0hn")]([SubResource("Resource_ctwfo"), SubResource("Resource_jqjyc")])
+unlock_condition = "获得重建家族后，直接获得本天赋，替换灭门之祸"
+unlock_rule = SubResource("Resource_msajo")
+unlock_series_count = 999
+icon = ExtResource("8_kkr40")

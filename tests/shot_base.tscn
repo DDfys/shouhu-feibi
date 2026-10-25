@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/shot_ui.gd" id="1_shot"]
+
+[node name="ShotBase" type="Node"]
+script = ExtResource("1_shot")
+select_hero = false
+select_base = true
+out_path = "res://tests/ui_soldiers.png"

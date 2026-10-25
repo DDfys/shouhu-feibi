@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_81cas"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_drvff"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_pi2c4"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_188yb"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_3pfj5"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_8mswp"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="7_84npc"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_stxtq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_gx1pq"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_mm2go"]
+
+[sub_resource type="Resource" id="Resource_3qepc"]
+script = ExtResource("6_8mswp")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 25.0
+description = "后天返先天：全属性+25%，基础全属性成长+5，获得一次基础全属性成长补齐。"
+
+[sub_resource type="Resource" id="Resource_3m4yd"]
+script = ExtResource("7_84npc")
+growth_stat_type = 12
+growth_value = 5.0
+description = "后天返先天：全属性+25%，基础全属性成长+5，获得一次基础全属性成长补齐。"
+
+[sub_resource type="Resource" id="Resource_44psr"]
+script = ExtResource("6_8mswp")
+stat_type = 1
+pool = 1
+value_type = 1
+value = 20.0
+description = "胎息：生命恢复+20%"
+
+[resource]
+script = ExtResource("10_mm2go")
+id = "card791"
+card_name = "先天境"
+tags = Array[String](["江湖系列"])
+rarity = 2
+effect_text = "先天一返，百病不生。"
+source_effects_text = "后天返先天：全属性+25%，基础全属性成长+5，获得一次基础全属性成长补齐。；胎息：生命恢复+20%"
+effects = Array[ExtResource("5_3pfj5")]([SubResource("Resource_3qepc"), SubResource("Resource_3m4yd"), SubResource("Resource_44psr")])
+unlock_series_count = 999
+icon = ExtResource("9_gx1pq")

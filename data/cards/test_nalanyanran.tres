@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://k1u7srkuju10"]
+
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="1_ce"]
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="2_cd"]
+[ext_resource type="Resource" uid="uid://c8p6a588nnxa7" path="res://data/series/doupo.tres" id="3_se"]
+[ext_resource type="Script" uid="uid://cnonnc3akh28w" path="res://scripts/cards/growth_effect.gd" id="4_gr"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("4_gr")
+growth_stat_type = 12
+value_type = 0
+growth_value = 1.0
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("4_gr")
+growth_stat_type = 13
+value_type = 1
+growth_value = 1.0
+
+[resource]
+script = ExtResource("2_cd")
+id = "nalanyanran"
+card_name = "纳兰嫣然"
+series = ExtResource("3_se")
+effect_text = "基础全属性成长+1，每级+1%主属性加成"
+effects = Array[ExtResource("1_ce")]([SubResource("Effect_1"), SubResource("Effect_2")])
+unlock_series = ExtResource("3_se")
+unlock_series_count = 1
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

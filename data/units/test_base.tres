@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_ud"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="3_build"]
+[ext_resource type="Resource" path="res://data/units/test_tower_arrow.tres" id="4_tower"]
+[ext_resource type="Resource" path="res://data/units/test_soldier.tres" id="5_soldier"]
+[ext_resource type="Resource" path="res://data/units/soldier_archer.tres" id="6_archer"]
+[ext_resource type="Resource" path="res://data/units/soldier_priest.tres" id="7_priest"]
+
+[resource]
+script = ExtResource("1_ud")
+id = "test_base"
+unit_name = "测试基地"
+unit_type = 3
+max_hp = 3200.0
+attack = 60.0
+defense = 10.0
+move_speed = 0.0
+attack_speed = 1.0
+attack_range = 600.0
+hp_regen_percent = 1.0
+builds = [ExtResource("4_tower"), ExtResource("5_soldier"), ExtResource("6_archer"), ExtResource("7_priest")]
+icon = ExtResource("2_icon")

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_drx7d"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_3r5sn"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_eyq6b"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_7qwe4"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_vgy3q"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_h7l3t"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_3pe6j"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_uw6fh"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_va1h5"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_q25pk"]
+
+[sub_resource type="Resource" id="Resource_80fs8"]
+script = ExtResource("6_h7l3t")
+stat_type = 21
+pool = 1
+value = 3.0
+description = "启悟修心：修炼速度+3，经验获取+50%"
+
+[sub_resource type="Resource" id="Resource_e55hq"]
+script = ExtResource("6_h7l3t")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 50.0
+description = "启悟修心：修炼速度+3，经验获取+50%"
+
+[sub_resource type="Resource" id="Resource_msfkj"]
+script = ExtResource("6_h7l3t")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "祭祀天地：天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_aumqa"]
+script = ExtResource("10_q25pk")
+kind = 8
+text = "通过拜祖大典效果获得"
+
+[resource]
+script = ExtResource("9_va1h5")
+id = "card451"
+card_name = "宗正・简先生"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "家族客卿升任宗正，执掌族谱族规。主持宗族祭祀，教化族中子弟。"
+source_effects_text = "启悟修心：修炼速度+3，经验获取+50%；祭祀天地：天赋上限+1"
+effects = Array[ExtResource("5_vgy3q")]([SubResource("Resource_80fs8"), SubResource("Resource_e55hq"), SubResource("Resource_msfkj")])
+unlock_condition = "通过拜祖大典效果获得"
+unlock_rule = SubResource("Resource_aumqa")
+unlock_series_count = 999
+icon = ExtResource("8_uw6fh")

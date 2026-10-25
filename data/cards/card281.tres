@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_wibfu"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_5w4j2"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_lcfgm"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_6yfg8"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_yukss"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_4uts0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_ug58d"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_fjm1q"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="9_44ime"]
+
+[sub_resource type="Resource" id="Resource_opwbo"]
+script = ExtResource("9_44ime")
+kind = 2
+text = "获得灭门之祸，神秘孤儿，失忆青年其中之一后，加入天赋池"
+card_ids = Array[String](["card251", "card261", "card271"])
+
+[resource]
+script = ExtResource("8_fjm1q")
+id = "card281"
+card_name = "废弃破庙"
+tags = Array[String](["江湖系列"])
+effect_text = "武侠主角出生点。"
+source_effects_text = "进入：将身世后续天赋加入天赋池；必死之局：若本天赋加入天赋池后3回合未被获取，则从天赋池中删除本天赋，并删除初出茅庐和开局身世"
+unlock_condition = "获得灭门之祸，神秘孤儿，失忆青年其中之一后，加入天赋池"
+unlock_rule = SubResource("Resource_opwbo")
+unlock_series_count = 999
+icon = ExtResource("7_ug58d")

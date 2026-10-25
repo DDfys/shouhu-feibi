@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_q4jvr"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_iukn8"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_3n6mo"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_fayk1"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="5_giu88"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_dr6kc"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="7_sllh8"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_ecsu6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_53uel"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_rigc8"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_4e7mi"]
+
+[sub_resource type="Resource" id="Resource_tcfpy"]
+script = ExtResource("2_iukn8")
+description = "再开新庭：进化所有旧部天赋，每进化一个，荣光+1"
+
+[sub_resource type="Resource" id="Resource_o08yg"]
+script = ExtResource("5_giu88")
+gold_amount = 5000
+description = "重振门楣：金币+5000，金币结算+500"
+
+[sub_resource type="Resource" id="Resource_0wepl"]
+script = ExtResource("4_fayk1")
+mode = 3
+trigger = 3
+trigger_param = 0.0
+actions = Array[ExtResource("1_q4jvr")]([SubResource("Resource_o08yg")])
+
+[sub_resource type="Resource" id="Resource_atacu"]
+script = ExtResource("11_4e7mi")
+kind = 10
+text = "获得我已归来后战胜胜利10回合加入天赋池"
+card_ids = Array[String](["card38"])
+threshold = 10
+
+[resource]
+script = ExtResource("10_rigc8")
+id = "card39"
+card_name = "拜祖大典"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 4
+effect_text = "祖祠重建，旧部齐聚，祭旗告先。"
+conditional_effects = Array[ExtResource("4_fayk1")]([SubResource("Resource_0wepl")])
+actions = Array[ExtResource("1_q4jvr")]([SubResource("Resource_tcfpy")])
+unlock_condition = "获得我已归来后战胜胜利10回合加入天赋池"
+unlock_rule = SubResource("Resource_atacu")
+unlock_series_count = 999
+icon = ExtResource("9_53uel")

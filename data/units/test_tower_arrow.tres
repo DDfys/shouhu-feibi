@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/tower_data.gd" id="1_td"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/units/test_tower_arrow_2.tres" id="3_up"]
+
+[resource]
+script = ExtResource("1_td")
+id = "test_tower_arrow"
+production_mode = 1
+unit_name = "箭塔"
+unit_type = 2
+max_hp = 420.0
+attack = 22.0
+defense = 5.0
+move_speed = 0.0
+attack_speed = 1.0
+attack_range = 280.0
+hp_regen_percent = 0.0
+build_cost = 100
+build_radius = 30.0
+upgrade_to = ExtResource("3_up")
+upgrade_cost = 150
+sell_ratio = 0.6
+icon = ExtResource("2_icon")

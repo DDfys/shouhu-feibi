@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" uid="uid://xvn0ixa0ehwm" path="res://scripts/units/hero_data.gd" id="1_hd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_aura"]
+[ext_resource type="Resource" path="res://data/auras/test_aura.tres" id="4_aurares"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="5_skill"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_projectile.tres" id="6_q"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_aoe.tres" id="7_w"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_transform_temp_replace.tres" id="8_r"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_targeted.tres" id="9_a"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_aura_field.tres" id="10_zone"]
+
+[resource]
+script = ExtResource("1_hd")
+id = "test_hero_full"
+unit_name = "测试英雄·全（光环+三技能）"
+unit_type = 0
+max_hp = 500.0
+attack = 50.0
+defense = 10.0
+move_speed = 240.0
+attack_speed = 1.0
+attack_range = 100.0
+strength = 10.0
+agility = 10.0
+intelligence = 10.0
+primary_attr = 9
+str_growth = 2.0
+max_level = 20
+xp_base = 100.0
+xp_growth = 1.5
+auras = Array[ExtResource("3_aura")]([ExtResource("4_aurares")])
+skills = Array[ExtResource("5_skill")]([ExtResource("6_q"), ExtResource("7_w"), ExtResource("10_zone"), ExtResource("8_r"), ExtResource("9_a")])
+icon = ExtResource("2_icon")

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_xrdjm"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_xvsx4"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_51763"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_gqwyh"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_tmkpi"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_jijh8"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_k741n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_n4i1n"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_3o2o1"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_ykivh"]
+
+[sub_resource type="Resource" id="Resource_8a3iw"]
+script = ExtResource("6_jijh8")
+stat_type = 0
+pool = 1
+value_type = 1
+value = 100.0
+description = "朱雀之血：生命值+100%，幸运+1"
+
+[sub_resource type="Resource" id="Resource_hmukf"]
+script = ExtResource("6_jijh8")
+stat_type = 23
+pool = 1
+value = 1.0
+description = "朱雀之血：生命值+100%，幸运+1"
+
+[sub_resource type="Resource" id="Resource_wss53"]
+script = ExtResource("10_ykivh")
+kind = 8
+text = "江湖奇遇有概率获得"
+
+[resource]
+script = ExtResource("9_3o2o1")
+id = "card22"
+card_name = "朱雀焚天涅槃印（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "浴火重生，焚尽八荒。"
+effects = Array[ExtResource("5_tmkpi")]([SubResource("Resource_8a3iw"), SubResource("Resource_hmukf")])
+unlock_condition = "江湖奇遇有概率获得"
+unlock_rule = SubResource("Resource_wss53")
+unlock_series_count = 999
+icon = ExtResource("8_n4i1n")

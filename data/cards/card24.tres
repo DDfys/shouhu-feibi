@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_6ah3s"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_6kcwe"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_f4d5y"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_732ks"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_usygh"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_qbf4w"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_vl73j"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_gji8a"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="9_0sgl3"]
+
+[sub_resource type="Resource" id="Resource_ukn0t"]
+script = ExtResource("9_0sgl3")
+kind = 2
+text = "获得老乞丐的旧书摊后加入天赋池"
+card_ids = Array[String](["card2"])
+
+[resource]
+script = ExtResource("8_gji8a")
+id = "card24"
+card_name = "初出茅庐"
+tags = Array[String](["江湖系列"])
+rarity = 1
+effect_text = "江湖路远，第一步踏出，便是身不由己。"
+unlock_condition = "获得老乞丐的旧书摊后加入天赋池"
+unlock_rule = SubResource("Resource_ukn0t")
+unlock_series_count = 999
+icon = ExtResource("7_vl73j")

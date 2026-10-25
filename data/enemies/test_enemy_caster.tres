@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://dw4yohh3qfdbe" path="res://scripts/enemies/enemy_data.gd" id="1_ed"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="3_sk"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_rage.tres" id="4_rage"]
+
+[resource]
+script = ExtResource("1_ed")
+id = "test_enemy_caster"
+unit_name = "测试施法怪"
+unit_type = 1
+faction = 1
+max_hp = 600.0
+attack = 25.0
+defense = 5.0
+move_speed = 90.0
+attack_speed = 0.8
+attack_range = 40.0
+hp_regen_percent = 0.0
+tier = 1
+gold_drop = 50
+exp_drop = 100
+aggro_radius = 400.0
+leash_radius = 600.0
+is_flying = false
+auto_cast_skills = true
+skills = Array[ExtResource("3_sk")]([ExtResource("4_rage")])
+icon = ExtResource("2_icon")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SoldierData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/soldier_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sd")
+id = "soldier_archer"
+role = 1
+unit_name = "弓箭手"
+unit_type = 1
+max_hp = 150.0
+attack = 22.0
+defense = 2.0
+move_speed = 115.0
+attack_speed = 1.1
+attack_range = 220.0
+hp_regen_percent = 0.0
+build_cost = 100
+build_time = 4.0
+aggro_radius = 260.0
+icon = ExtResource("2_icon")

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_wawcs"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_utd24"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_edly1"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_bgias"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_y7h41"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_kqke4"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_jc8qj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_4d05b"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_vhexi"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_7rvwk"]
+
+[sub_resource type="Resource" id="Resource_ooiaq"]
+script = ExtResource("6_kqke4")
+stat_type = 3
+pool = 1
+value_type = 1
+value = 50.0
+description = "玄武真诀：防御力+50%"
+
+[sub_resource type="Resource" id="Resource_ie5e0"]
+script = ExtResource("10_7rvwk")
+kind = 7
+text = "王八拳满层后每次攻击有4%概率将其替换（保留）为此天赋"
+card_ids = Array[String](["card10"])
+chance = 0.04
+
+[resource]
+script = ExtResource("9_vhexi")
+id = "card19"
+card_name = "玄武镇岳崩天拳（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "镇岳，崩天。"
+effects = Array[ExtResource("5_y7h41")]([SubResource("Resource_ooiaq")])
+unlock_condition = "王八拳满层后每次攻击有4%概率将其替换（保留）为此天赋"
+unlock_rule = SubResource("Resource_ie5e0")
+unlock_series_count = 999
+icon = ExtResource("8_4d05b")

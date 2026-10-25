@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_13saa"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_a1isw"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_w86i0"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_t28me"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_spb18"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_rfo8k"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_qmru4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_lm1p6"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_v16pc"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_ofmct"]
+
+[sub_resource type="Resource" id="Resource_uteej"]
+script = ExtResource("6_rfo8k")
+stat_type = 4
+pool = 1
+value_type = 1
+value = 25.0
+description = "青龙腾霄：移速 + 25%，全属性+40%"
+
+[sub_resource type="Resource" id="Resource_grt5w"]
+script = ExtResource("6_rfo8k")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 40.0
+description = "青龙腾霄：移速 + 25%，全属性+40%"
+
+[sub_resource type="Resource" id="Resource_mk1yf"]
+script = ExtResource("10_ofmct")
+kind = 7
+text = "泥鳅功满层后每回合有12%概率将其替换（保留）为此天赋"
+card_ids = Array[String](["card12"])
+chance = 0.12
+
+[resource]
+script = ExtResource("9_v16pc")
+id = "card21"
+card_name = "青龙破云腾龙掌（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "掌起破苍云，龙腾万里行。"
+effects = Array[ExtResource("5_spb18")]([SubResource("Resource_uteej"), SubResource("Resource_grt5w")])
+unlock_condition = "泥鳅功满层后每回合有12%概率将其替换（保留）为此天赋"
+unlock_rule = SubResource("Resource_mk1yf")
+unlock_series_count = 999
+icon = ExtResource("8_lm1p6")

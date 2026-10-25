@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_reysd"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_2sx15"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_eqoix"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_mtk3y"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_xm28j"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_ikf28"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_yb4mq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_mhpf3"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_yt2xu"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_tks80"]
+
+[sub_resource type="Resource" id="Resource_jkbai"]
+script = ExtResource("2_2sx15")
+counter_name = "刷新次数"
+amount = 2
+description = "垦土屯粮：结算全属性+2%，每回合50%概率+1刷新次数"
+
+[sub_resource type="Resource" id="Resource_x38iy"]
+script = ExtResource("10_tks80")
+kind = 8
+text = "通过家族信物效果获得，家族旧部之一"
+category_tag = "旧部"
+
+[resource]
+script = ExtResource("9_yt2xu")
+id = "card341"
+card_name = "乡老・田翁"
+tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
+rarity = 1
+effect_text = "家族封地的里正，世代耕种家族田土。祸事后，藏起幸存佃农，在乡野秘密开垦田地，隐匿残族。；"
+source_effects_text = "垦土屯粮：结算全属性+2%，每回合50%概率+1刷新次数"
+actions = Array[ExtResource("1_reysd")]([SubResource("Resource_jkbai")])
+unlock_condition = "通过家族信物效果获得，家族旧部之一"
+unlock_rule = SubResource("Resource_x38iy")
+unlock_series_count = 999
+icon = ExtResource("8_mhpf3")

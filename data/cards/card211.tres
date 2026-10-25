@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_571e5"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_3upgn"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_4l4sl"]
+[ext_resource type="Script" path="res://scripts/effects/reset_cooldown_effect.gd" id="4_d0t1l"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_5yfmo"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="6_lbjkd"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_r5un8"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_vuv6i"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_svpl7"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_t0frb"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_stsks"]
+
+[sub_resource type="Resource" id="Resource_1gc54"]
+script = ExtResource("4_d0t1l")
+description = "有20%概率立即刷新技能CD（内置CD 3s）。"
+
+[sub_resource type="Resource" id="Resource_stnt6"]
+script = ExtResource("3_4l4sl")
+mode = 3
+trigger = 6
+trigger_param = 0.0
+actions = Array[ExtResource("1_571e5")]([SubResource("Resource_1gc54")])
+
+[sub_resource type="Resource" id="Resource_s3iv5"]
+script = ExtResource("7_r5un8")
+stat_type = 4
+pool = 1
+value_type = 1
+value = 25.0
+description = "青龙腾霄：移速 + 25%，全属性+40%"
+
+[sub_resource type="Resource" id="Resource_0a40i"]
+script = ExtResource("7_r5un8")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 40.0
+description = "青龙腾霄：移速 + 25%，全属性+40%"
+
+[sub_resource type="Resource" id="Resource_ol3mj"]
+script = ExtResource("7_r5un8")
+stat_type = 24
+pool = 1
+value_type = 1
+value = 22.0
+description = "苍龙贯体：暴击时，伤害额外提升 22%"
+
+[sub_resource type="Resource" id="Resource_eex1v"]
+script = ExtResource("11_stsks")
+kind = 7
+text = "泥鳅功满层后每回合有12%概率将其替换（保留）为此天赋"
+card_ids = Array[String](["card121"])
+chance = 0.12
+
+[resource]
+script = ExtResource("10_t0frb")
+id = "card211"
+card_name = "青龙破云腾龙掌（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "掌起破苍云，龙腾万里行。"
+source_effects_text = "青龙腾霄：移速 + 25%，全属性+40%；云龙九现：技能命中后，有20%概率立即刷新技能CD（内置CD 3s）。；苍龙贯体：暴击时，伤害额外提升 22%"
+effects = Array[ExtResource("5_5yfmo")]([SubResource("Resource_s3iv5"), SubResource("Resource_0a40i"), SubResource("Resource_ol3mj")])
+conditional_effects = Array[ExtResource("3_4l4sl")]([SubResource("Resource_stnt6")])
+unlock_condition = "泥鳅功满层后每回合有12%概率将其替换（保留）为此天赋"
+unlock_rule = SubResource("Resource_eex1v")
+unlock_series_count = 999
+icon = ExtResource("9_svpl7")

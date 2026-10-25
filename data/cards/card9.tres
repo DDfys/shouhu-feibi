@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_iy3tq"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_mlviv"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_sp35e"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_10uri"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_3hwj6"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_p4rmc"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_r0xwf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_8t45q"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_xml6c"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_gnh6d"]
+
+[sub_resource type="Resource" id="Resource_mo2wh"]
+script = ExtResource("6_p4rmc")
+stat_type = 21
+pool = 1
+value = 2.0
+description = "痴迷武学：修炼速度+2"
+
+[sub_resource type="Resource" id="Resource_2pwol"]
+script = ExtResource("10_gnh6d")
+kind = 6
+text = "获得任意一本武学秘籍后20%加入卡池（仅第一次获得后判定）"
+category_tag = "武功秘籍"
+chance = 0.2
+
+[resource]
+script = ExtResource("9_xml6c")
+id = "card9"
+card_name = "武痴"
+tags = Array[String](["江湖系列"])
+rarity = 2
+effect_text = "只要练不死，就往死里练。心中无女人，拔剑自然神。"
+effects = Array[ExtResource("5_3hwj6")]([SubResource("Resource_mo2wh")])
+unlock_condition = "获得任意一本武学秘籍后20%加入卡池（仅第一次获得后判定）"
+unlock_rule = SubResource("Resource_2pwol")
+unlock_series_count = 999
+icon = ExtResource("8_8t45q")

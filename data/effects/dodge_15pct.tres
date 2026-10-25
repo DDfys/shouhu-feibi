@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="1_sm"]
+
+[resource]
+script = ExtResource("1_sm")
+description = "闪避 +15%"
+stat_type = 17
+value_type = 0
+value = 0.15

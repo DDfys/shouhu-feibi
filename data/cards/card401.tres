@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_ogr57"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_n6xtk"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_ros30"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="4_4d6o7"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_7d72g"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="6_lb0hj"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_ngaei"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_avel6"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_h1dya"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_uuxi8"]
+
+[sub_resource type="Resource" id="Resource_iwvks"]
+script = ExtResource("4_4d6o7")
+gold_amount = 700
+description = "安享晚年：结算金币+700，天赋上限+2"
+
+[sub_resource type="Resource" id="Resource_gbx5w"]
+script = ExtResource("3_ros30")
+mode = 3
+trigger = 3
+trigger_param = 0.0
+actions = Array[ExtResource("1_ogr57")]([SubResource("Resource_iwvks")])
+
+[sub_resource type="Resource" id="Resource_fnfha"]
+script = ExtResource("10_uuxi8")
+kind = 8
+text = "通过拜祖大典效果获得"
+
+[resource]
+script = ExtResource("9_h1dya")
+id = "card401"
+card_name = "元老家宰・陈伯"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "耄耋之年，荣升家宰。如今宗族重建，他总管府邸、账册与族中钱粮，调度全族物资，维系宗族根基。"
+source_effects_text = "安享晚年：结算金币+700，天赋上限+2"
+conditional_effects = Array[ExtResource("3_ros30")]([SubResource("Resource_gbx5w")])
+unlock_condition = "通过拜祖大典效果获得"
+unlock_rule = SubResource("Resource_fnfha")
+unlock_series_count = 999
+icon = ExtResource("8_avel6")

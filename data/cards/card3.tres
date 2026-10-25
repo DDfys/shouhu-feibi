@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_oe4xu"]
+[ext_resource type="Script" path="res://scripts/effects/grant_card_effect.gd" id="2_ilemk"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_bcah7"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_c2rgj"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_i5hiu"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_m5l7h"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="7_u652j"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="8_iy00y"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="9_dw63b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="10_jwvrb"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="11_ubc3l"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="12_t044i"]
+
+[sub_resource type="Resource" id="Resource_qddbh"]
+script = ExtResource("2_ilemk")
+count = 2
+tag_filter = "武功秘籍"
+name_filter = "绝世"
+description = "「什么？竟然是大天才！」：额外获得两本武功，且必然是绝世武功。"
+
+[sub_resource type="Resource" id="Resource_8tmpl"]
+script = ExtResource("7_u652j")
+growth_stat_type = 12
+growth_value = 9.0
+description = "仙姿：基础全属性成长+9，修炼速度+9，经验获取+99%"
+
+[sub_resource type="Resource" id="Resource_vbwr8"]
+script = ExtResource("8_iy00y")
+stat_type = 21
+pool = 1
+value = 9.0
+description = "仙姿：基础全属性成长+9，修炼速度+9，经验获取+99%"
+
+[sub_resource type="Resource" id="Resource_6xrku"]
+script = ExtResource("8_iy00y")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 99.0
+description = "仙姿：基础全属性成长+9，修炼速度+9，经验获取+99%"
+
+[sub_resource type="Resource" id="Resource_kia1p"]
+script = ExtResource("8_iy00y")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 99.0
+description = "仙人转世：全属性+99%，+1天赋上限"
+
+[sub_resource type="Resource" id="Resource_qjt63"]
+script = ExtResource("8_iy00y")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "仙人转世：全属性+99%，+1天赋上限"
+
+[sub_resource type="Resource" id="Resource_tddlg"]
+script = ExtResource("12_t044i")
+kind = 8
+text = "根据资质鉴定结果决定是否获得"
+
+[resource]
+script = ExtResource("11_ubc3l")
+id = "card3"
+card_name = "仙人之姿"
+tags = Array[String](["江湖系列"])
+rarity = 5
+is_occupying = false
+effects = Array[ExtResource("6_m5l7h")]([SubResource("Resource_8tmpl"), SubResource("Resource_vbwr8"), SubResource("Resource_6xrku"), SubResource("Resource_kia1p"), SubResource("Resource_qjt63")])
+actions = Array[ExtResource("1_oe4xu")]([SubResource("Resource_qddbh")])
+unlock_condition = "根据资质鉴定结果决定是否获得"
+unlock_rule = SubResource("Resource_tddlg")
+unlock_series_count = 999
+icon = ExtResource("10_jwvrb")

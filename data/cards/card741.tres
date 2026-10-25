@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_vqiu6"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_pro0y"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_yuyp7"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_u7l10"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_e644s"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="6_1bpsj"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_215so"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_3u1jw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_ay25h"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_7jycd"]
+
+[sub_resource type="Resource" id="Resource_el6go"]
+script = ExtResource("6_1bpsj")
+growth_stat_type = 12
+growth_value = 1.0
+description = "易筋：基础全属性成长+1，攻速+5%"
+
+[sub_resource type="Resource" id="Resource_4qxpy"]
+script = ExtResource("7_215so")
+stat_type = 5
+pool = 1
+value_type = 1
+value = 5.0
+description = "易筋：基础全属性成长+1，攻速+5%"
+
+[sub_resource type="Resource" id="Resource_dsosa"]
+script = ExtResource("7_215so")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 10.0
+description = "筋长一寸：经验获取+10%"
+
+[resource]
+script = ExtResource("10_7jycd")
+id = "card741"
+card_name = "易筋"
+tags = Array[String](["江湖系列"])
+effect_text = "筋长一寸，力大一分。"
+source_effects_text = "易筋：基础全属性成长+1，攻速+5%；筋长一寸：经验获取+10%"
+effects = Array[ExtResource("5_e644s")]([SubResource("Resource_el6go"), SubResource("Resource_4qxpy"), SubResource("Resource_dsosa")])
+unlock_series_count = 999
+icon = ExtResource("9_ay25h")

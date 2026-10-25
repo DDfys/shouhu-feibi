@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SeriesData" format=3 uid="uid://c8p6a588nnxa7"]
+
+[ext_resource type="Script" uid="uid://dxdae3rxpg0so" path="res://scripts/cards/series_data.gd" id="1_gkvui"]
+
+[resource]
+script = ExtResource("1_gkvui")
+series_name = "斗破苍穹"
+metadata/_custom_type_script = "uid://dxdae3rxpg0so"

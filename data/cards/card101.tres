@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_po1ww"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_l5rjn"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_bxhc6"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="4_5ifta"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="5_yscxd"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="6_uot3h"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_ex616"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_cgwl2"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_3ahg5"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_e16bj"]
+
+[sub_resource type="Resource" id="Resource_43tef"]
+script = ExtResource("5_yscxd")
+stat_type = 12
+pool = 1
+value_type = 1
+per_layer_value = 2.0
+description = "江湖草莽：回合结算属性+（层数*2）%"
+
+[sub_resource type="Resource" id="Resource_62irl"]
+script = ExtResource("3_bxhc6")
+mode = 3
+trigger = 3
+trigger_param = 0.0
+effects = Array[ExtResource("4_5ifta")]([SubResource("Resource_43tef")])
+
+[sub_resource type="Resource" id="Resource_e14gh"]
+script = ExtResource("5_yscxd")
+pool = 1
+per_layer_value = 500.0
+description = "左拳伤害高：攻击力+（层数*500）"
+
+[sub_resource type="Resource" id="Resource_4aa7h"]
+script = ExtResource("5_yscxd")
+pool = 1
+value_type = 1
+per_layer_value = 5.0
+description = "右拳高伤害：攻击伤害+（层数*5）%"
+
+[sub_resource type="Resource" id="Resource_qt0f2"]
+script = ExtResource("10_e16bj")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("9_3ahg5")
+id = "card101"
+card_name = "王八拳"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 1
+effect_text = "烂大街的拳法❌；最经典的拳法✅"
+source_effects_text = "江湖草莽：回合结算属性+（层数*2）%；左拳伤害高：攻击力+（层数*500）；右拳高伤害：攻击伤害+（层数*5）%"
+effects = Array[ExtResource("4_5ifta")]([SubResource("Resource_e14gh"), SubResource("Resource_4aa7h")])
+conditional_effects = Array[ExtResource("3_bxhc6")]([SubResource("Resource_62irl")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_qt0f2")
+unlock_series_count = 999
+icon = ExtResource("8_cgwl2")

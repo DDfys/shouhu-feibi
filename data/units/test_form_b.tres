@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" uid="uid://xvn0ixa0ehwm" path="res://scripts/units/hero_data.gd" id="1_hd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_aoe.tres" id="4_w"]
+
+[resource]
+script = ExtResource("1_hd")
+id = "test_form_b"
+unit_name = "形态 B·剑客（高血高防）"
+unit_type = 0
+max_hp = 1400.0
+attack = 60.0
+defense = 25.0
+move_speed = 220.0
+attack_speed = 0.9
+attack_range = 100.0
+strength = 20.0
+agility = 12.0
+intelligence = 6.0
+primary_attr = 9
+str_growth = 2.5
+max_level = 20
+xp_base = 100.0
+xp_growth = 1.5
+skills = Array[ExtResource("3_skill")]([ExtResource("4_w")])
+icon = ExtResource("2_icon")

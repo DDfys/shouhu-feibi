@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_qvdb4"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_3dbmf"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_k4nuv"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_11n0o"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_ljkgc"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_x8xjq"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_iscgq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_s4s1y"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_id2vt"]
+
+[sub_resource type="Resource" id="Resource_cos0v"]
+script = ExtResource("6_x8xjq")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 12.0
+description = "锻骨：全属性+12%，生命值+7%"
+
+[sub_resource type="Resource" id="Resource_1xy30"]
+script = ExtResource("6_x8xjq")
+stat_type = 0
+pool = 1
+value_type = 1
+value = 7.0
+description = "锻骨：全属性+12%，生命值+7%"
+
+[sub_resource type="Resource" id="Resource_ke8hu"]
+script = ExtResource("6_x8xjq")
+stat_type = 3
+pool = 1
+value_type = 1
+value = 7.0
+description = "骨硬：防御力+7%"
+
+[resource]
+script = ExtResource("9_id2vt")
+id = "card75"
+card_name = "锻骨"
+tags = Array[String](["江湖系列"])
+rarity = 1
+effect_text = "骨如精钢，方能负重。"
+effects = Array[ExtResource("5_ljkgc")]([SubResource("Resource_cos0v"), SubResource("Resource_1xy30"), SubResource("Resource_ke8hu")])
+unlock_series_count = 999
+icon = ExtResource("8_s4s1y")

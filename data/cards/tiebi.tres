@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cpv3uoc5ssfdv"]
+
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="1_dg41u"]
+[ext_resource type="Script" uid="uid://cs8d6bm3iucka" path="res://scripts/effects/aura_data.gd" id="2_r07h3"]
+[ext_resource type="Script" uid="uid://b86ma3d7m6icm" path="res://scripts/effects/conditional_effect.gd" id="3_252hm"]
+[ext_resource type="Script" uid="uid://c4wtlmorq0udk" path="res://scripts/combat/damage_modifier.gd" id="4_bl0fj"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="5_8dg81"]
+[ext_resource type="Script" uid="uid://cwfwn8swsn0bf" path="res://scripts/cards/stat_modifier_effect.gd" id="6_0ovst"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="7_76tkj"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="8_aaypy"]
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="9_7q8uq"]
+
+[sub_resource type="Resource" id="Resource_kq87p"]
+script = ExtResource("6_0ovst")
+stat_type = 3
+pool = 1
+value = 5.0
+description = "防御+5"
+
+[sub_resource type="Resource" id="Resource_iq7rq"]
+script = ExtResource("6_0ovst")
+stat_type = 17
+pool = 1
+value_type = 1
+value = 15.0
+description = "闪避率+15%"
+
+[resource]
+script = ExtResource("9_7q8uq")
+id = "tiebi"
+card_name = "铁壁"
+rarity = 1
+effect_text = "铁壁：护甲+5 且闪避+15%"
+effects = Array[ExtResource("5_8dg81")]([SubResource("Resource_kq87p"), SubResource("Resource_iq7rq")])
+unlock_series_count = 2
+icon = ExtResource("8_aaypy")

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_j42rp"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_jffkt"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_wyim3"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_1h5nv"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_onteo"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_b5bgs"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_ggnbw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_qkbkd"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_j0jwj"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_4yk1y"]
+
+[sub_resource type="Resource" id="Resource_k31ay"]
+script = ExtResource("2_jffkt")
+description = "荣光：每回合荣光+1"
+
+[sub_resource type="Resource" id="Resource_q0630"]
+script = ExtResource("2_jffkt")
+description = "永存：最终伤害+（荣光*1）%"
+
+[sub_resource type="Resource" id="Resource_emg0m"]
+script = ExtResource("10_4yk1y")
+kind = 5
+text = "荣光计数大于等于5时加入天赋池"
+counter_name = "荣光"
+threshold = 5
+
+[resource]
+script = ExtResource("9_j0jwj")
+id = "card461"
+card_name = "祖祠重光"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 5
+effect_text = "这份荣光，我不会独享！"
+source_effects_text = "荣光：每回合荣光+1；永存：最终伤害+（荣光*1）%"
+actions = Array[ExtResource("1_j42rp")]([SubResource("Resource_k31ay"), SubResource("Resource_q0630")])
+unlock_condition = "荣光计数大于等于5时加入天赋池"
+unlock_rule = SubResource("Resource_emg0m")
+unlock_series_count = 999
+icon = ExtResource("8_qkbkd")

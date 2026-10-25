@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://bdlwvetdl5rr3"]
+
+[ext_resource type="Script" uid="uid://cs8d6bm3iucka" path="res://scripts/effects/aura_data.gd" id="1_ec7c2"]
+[ext_resource type="Script" uid="uid://xvn0ixa0ehwm" path="res://scripts/units/hero_data.gd" id="1_hd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://diueav1eu5x7h" path="res://scripts/units/unit_data.gd" id="2_xh1v0"]
+[ext_resource type="Script" uid="uid://b86ma3d7m6icm" path="res://scripts/effects/conditional_effect.gd" id="3_yhso0"]
+[ext_resource type="Script" uid="uid://c4wtlmorq0udk" path="res://scripts/combat/damage_modifier.gd" id="4_rn68k"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="6_2y56a"]
+[ext_resource type="Script" uid="uid://cnonnc3akh28w" path="res://scripts/cards/growth_effect.gd" id="7_xh1v0"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="8_0l3vx"]
+[ext_resource type="Resource" uid="uid://rvccfxnrd8oa" path="res://data/skills/new_skill.tres" id="9_ec7c2"]
+
+[sub_resource type="Resource" id="Resource_yhso0"]
+script = ExtResource("7_xh1v0")
+
+[resource]
+script = ExtResource("1_hd")
+strength = 10.0
+agility = 10.0
+intelligence = 10.0
+str_growth = 2.0
+id = "test_hero_slow"
+unit_name = "测试英雄·慢"
+unit_type = 0
+max_hp = 500.0
+attack = 50.0
+defense = 10.0
+move_speed = 60.0
+attack_range = 100.0
+icon = ExtResource("2_icon")
+passive_effects = Array[ExtResource("6_2y56a")]([SubResource("Resource_yhso0")])
+skills = Array[ExtResource("8_0l3vx")]([ExtResource("9_ec7c2")])

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://qv2o5f2tsp1v"]
+
+[ext_resource type="Script" uid="uid://3mtbgdeha3ne" path="res://scenes/ui/draw_panel.gd" id="1_h1o15"]
+
+[node name="DrawPanel" type="Control" unique_id=1452321109]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_h1o15")
+
+[node name="GoldLabel" type="Label" parent="." unique_id=1815245628]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 98.0
+offset_bottom = 43.0
+text = "金币: 5000"
+
+[node name="TalentLabel" type="Label" parent="." unique_id=1013365942]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 119.0
+offset_bottom = 83.0
+text = "天赋格: 0 / 40"
+
+[node name="CardContainer" type="HBoxContainer" parent="." unique_id=769348089]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 320.0
+offset_right = 1460.0
+offset_bottom = 660.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="DrawButton" type="Button" parent="." unique_id=1680650884]
+layout_mode = 0
+offset_left = 1750.0
+offset_top = 700.0
+offset_right = 1910.0
+offset_bottom = 740.0
+text = "抽卡 (1000金币)"
+
+[node name="RefreshButton" type="Button" parent="." unique_id=766972409]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 700.0
+offset_right = 1020.0
+offset_bottom = 740.0
+text = "刷新 (500金币)"
+
+[node name="HideButton" type="Button" parent="." unique_id=815726583]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 700.0
+offset_right = 1160.0
+offset_bottom = 740.0
+text = "隐藏"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_cd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/test_skill_targeted.tres" id="4_grant"]
+
+[resource]
+script = ExtResource("1_cd")
+id = "test_card_skill"
+card_name = "测试卡·授技"
+effect_text = "【测试卡】额外授予技能「单体指向」（加空槽）"
+skill_grant = 0
+granted_skills = Array[ExtResource("3_skill")]([ExtResource("4_grant")])
+unlock_condition = "测试卡（开局解锁）"
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

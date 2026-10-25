@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/heroes/hero.gd" id="1_hero"]
+[ext_resource type="Script" path="res://scripts/controls/selection_ring.gd" id="2_ring"]
+[ext_resource type="Script" path="res://scripts/combat/attack_line.gd" id="3_line"]
+[ext_resource type="Script" path="res://scripts/effects/aura_ring.gd" id="4_aura"]
+
+[sub_resource type="CircleShape2D" id="Shape_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="Shape_hurt"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="Shape_hit"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="Shape_sense"]
+radius = 250.0
+
+[node name="Hero" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_hero")
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Shape_hurt")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 40
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("Shape_hit")
+
+[node name="SenseArea" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 8
+
+[node name="Shape" type="CollisionShape2D" parent="SenseArea"]
+shape = SubResource("Shape_sense")
+
+[node name="SelectionRing" type="Node2D" parent="."]
+script = ExtResource("2_ring")
+
+[node name="AuraRing" type="Node2D" parent="."]
+visible = false
+z_index = -1
+script = ExtResource("4_aura")
+
+[node name="AttackLine" type="Node2D" parent="."]
+script = ExtResource("3_line")

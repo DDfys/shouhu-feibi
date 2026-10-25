@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_i1caa"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_dle1y"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_6a8ok"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_16eg8"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_y6mri"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_epnfc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_q8dvs"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_kryc1"]
+
+[resource]
+script = ExtResource("8_kryc1")
+id = "card67"
+card_name = "义结金兰"
+unlock_series_count = 999
+icon = ExtResource("7_q8dvs")

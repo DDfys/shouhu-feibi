@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://chhy2kwvlu4ek"]
+
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="1_gyj2p"]
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_jq1h5"]
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="1_po3gx"]
+[ext_resource type="Script" uid="uid://cs8d6bm3iucka" path="res://scripts/effects/aura_data.gd" id="2_4kkpb"]
+[ext_resource type="Resource" uid="uid://c8p6a588nnxa7" path="res://data/series/doupo.tres" id="2_t6aem"]
+[ext_resource type="Script" uid="uid://b86ma3d7m6icm" path="res://scripts/effects/conditional_effect.gd" id="3_8ma4b"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="3_ce"]
+[ext_resource type="Script" uid="uid://c4wtlmorq0udk" path="res://scripts/combat/damage_modifier.gd" id="4_qux27"]
+[ext_resource type="Script" uid="uid://cwfwn8swsn0bf" path="res://scripts/cards/stat_modifier_effect.gd" id="4_sm"]
+[ext_resource type="Script" uid="uid://bjadvqge56uh3" path="res://scripts/effects/gold_effect.gd" id="5_8ma4b"]
+[ext_resource type="Script" uid="uid://cnonnc3akh28w" path="res://scripts/cards/growth_effect.gd" id="8_4kkpb"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="8_keke3"]
+
+[sub_resource type="Resource" id="Resource_jxt1w"]
+script = ExtResource("5_8ma4b")
+gold_amount = 10000
+
+[sub_resource type="Resource" id="Resource_uvu2l"]
+script = ExtResource("4_sm")
+stat_type = 5
+pool = 1
+value_type = 1
+value = 100.0
+target_type = 0
+
+[sub_resource type="Resource" id="Resource_kw424"]
+script = ExtResource("2_4kkpb")
+aura_name = "攻速"
+effects = Array[ExtResource("3_ce")]([SubResource("Resource_uvu2l")])
+
+[sub_resource type="Resource" id="Resource_keke3"]
+script = ExtResource("5_8ma4b")
+
+[sub_resource type="Resource" id="Resource_i220v"]
+script = ExtResource("3_8ma4b")
+mode = 3
+trigger = 4
+actions = Array[ExtResource("1_po3gx")]([SubResource("Resource_keke3")])
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("4_sm")
+stat_type = 12
+value = 9999.0
+
+[sub_resource type="Resource" id="Resource_4kkpb"]
+script = ExtResource("4_sm")
+value = 2000.0
+
+[sub_resource type="Resource" id="Resource_8ma4b"]
+script = ExtResource("8_4kkpb")
+growth_value = 1.0
+
+[sub_resource type="Resource" id="Resource_qux27"]
+script = ExtResource("4_sm")
+stat_type = 9
+pool = 1
+value_type = 1
+value = 100.0
+
+[resource]
+script = ExtResource("1_jq1h5")
+id = "yandi"
+card_name = "炎帝·萧炎"
+series = ExtResource("2_t6aem")
+rarity = 5
+effect_text = "炎帝：全属性+9999"
+effects = Array[ExtResource("3_ce")]([SubResource("Effect_1"), SubResource("Resource_4kkpb"), SubResource("Resource_8ma4b"), SubResource("Resource_qux27")])
+conditional_effects = Array[ExtResource("3_8ma4b")]([SubResource("Resource_i220v")])
+auras = Array[ExtResource("2_4kkpb")]([SubResource("Resource_kw424")])
+actions = Array[ExtResource("1_po3gx")]([SubResource("Resource_jxt1w")])
+unlock_series = ExtResource("2_t6aem")
+unlock_series_count = 3
+icon = ExtResource("1_gyj2p")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

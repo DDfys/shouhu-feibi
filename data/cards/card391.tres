@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_7520u"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_n6djy"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_kthj5"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_f0aux"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="5_u6155"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_1jwt3"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="7_hp4yj"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="8_pp8km"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="9_dwqsd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="10_hg3u2"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="11_ui4jf"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="12_173va"]
+
+[sub_resource type="Resource" id="Resource_erqyj"]
+script = ExtResource("2_n6djy")
+description = "再开新庭：进化所有旧部天赋，每进化一个，荣光+1"
+
+[sub_resource type="Resource" id="Resource_pl7bf"]
+script = ExtResource("5_u6155")
+gold_amount = 5000
+description = "重振门楣：金币+5000，金币结算+500"
+
+[sub_resource type="Resource" id="Resource_a3vl6"]
+script = ExtResource("4_f0aux")
+mode = 3
+trigger = 3
+trigger_param = 0.0
+actions = Array[ExtResource("1_7520u")]([SubResource("Resource_pl7bf")])
+
+[sub_resource type="Resource" id="Resource_cpt2p"]
+script = ExtResource("8_pp8km")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "祭拜先祖：全队获得天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_qixax"]
+script = ExtResource("12_173va")
+kind = 10
+text = "获得我已归来后战胜胜利10回合加入天赋池"
+card_ids = Array[String](["card381"])
+threshold = 10
+
+[resource]
+script = ExtResource("11_ui4jf")
+id = "card391"
+card_name = "拜祖大典"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 4
+effect_text = "祖祠重建，旧部齐聚，祭旗告先。"
+source_effects_text = "祭拜先祖：全队获得天赋上限+1；重振门楣：金币+5000，金币结算+500；再开新庭：进化所有旧部天赋，每进化一个，荣光+1"
+effects = Array[ExtResource("6_1jwt3")]([SubResource("Resource_cpt2p")])
+conditional_effects = Array[ExtResource("4_f0aux")]([SubResource("Resource_a3vl6")])
+actions = Array[ExtResource("1_7520u")]([SubResource("Resource_erqyj")])
+unlock_condition = "获得我已归来后战胜胜利10回合加入天赋池"
+unlock_rule = SubResource("Resource_qixax")
+unlock_series_count = 999
+icon = ExtResource("10_hg3u2")

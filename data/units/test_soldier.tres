@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoldierData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/soldier_data.gd" id="1_sd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_sd")
+id = "test_soldier"
+unit_name = "步兵"
+unit_type = 1
+max_hp = 200.0
+attack = 15.0
+defense = 3.0
+move_speed = 120.0
+attack_speed = 1.0
+attack_range = 60.0
+hp_regen_percent = 0.0
+build_cost = 75
+build_time = 3.0
+aggro_radius = 220.0
+icon = ExtResource("2_icon")

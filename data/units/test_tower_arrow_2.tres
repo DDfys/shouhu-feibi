@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/tower_data.gd" id="1_td"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_td")
+id = "test_tower_arrow_2"
+production_mode = 1
+unit_name = "重箭塔"
+unit_type = 2
+max_hp = 640.0
+attack = 38.0
+defense = 8.0
+move_speed = 0.0
+attack_speed = 1.15
+attack_range = 320.0
+hp_regen_percent = 0.0
+build_cost = 160
+build_radius = 30.0
+sell_ratio = 0.6
+icon = ExtResource("2_icon")

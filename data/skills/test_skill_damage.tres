@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_sk"]
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/effects/damage_effect.gd" id="3_dmg"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="4_icon"]
+
+[sub_resource type="Resource" id="Act_1"]
+script = ExtResource("3_dmg")
+description = "对范围内敌人造成 200 伤害（无视防御）"
+amount = 200.0
+use_defense = false
+
+[resource]
+script = ExtResource("1_sk")
+skill_name = "test_skill_damage"
+slot_index = 0
+cooldown = 6.0
+cost = 1
+target_filter = 2
+range = 300.0
+duration = 0.0
+max_level = 4
+power_per_level = 0.5
+cd_per_level = 0.1
+actions = Array[ExtResource("2_act")]([SubResource("Act_1")])
+icon = ExtResource("4_icon")

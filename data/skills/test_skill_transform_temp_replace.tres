@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://jmx7br5dbd5q"]
+
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="1_sk"]
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="2_act"]
+[ext_resource type="Script" uid="uid://b6g4yrgk3qefc" path="res://scripts/effects/transform_effect.gd" id="3_tr"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="4_bx2xt"]
+[ext_resource type="Resource" path="res://data/units/test_form_a.tres" id="4_form"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="5_icon"]
+
+[sub_resource type="Resource" id="Tr_1"]
+script = ExtResource("3_tr")
+target_data = ExtResource("4_form")
+duration = 20
+description = "test_skill_transform_temp_replace"
+
+[resource]
+script = ExtResource("1_sk")
+slot_index = 3
+skill_name = "test_skill_transform_temp_replace"
+cooldown = 30
+actions = Array[ExtResource("2_act")]([SubResource("Tr_1")])
+duration = 0.0
+icon = ExtResource("5_icon")

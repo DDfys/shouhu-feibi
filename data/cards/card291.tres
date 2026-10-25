@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_1oulc"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="2_auxv7"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_743mt"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_a3ppp"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_y5772"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_lf3sf"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_n6acp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_akd2d"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_j2o23"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_bfwf2"]
+
+[sub_resource type="Resource" id="Resource_byi1s"]
+script = ExtResource("2_auxv7")
+gold_amount = 3000
+description = "打开机关：金币+3000"
+
+[sub_resource type="Resource" id="Resource_apb3q"]
+script = ExtResource("10_bfwf2")
+kind = 3
+text = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
+card_ids = Array[String](["card251", "card281"])
+
+[resource]
+script = ExtResource("9_j2o23")
+id = "card291"
+card_name = "残简密信"
+tags = Array[String](["江湖系列", "灭门之祸"])
+effect_text = "依照线索来到破庙，等候你的，可能是忠心残存的旧部，也可能是追杀你许久的刺客。"
+source_effects_text = "家族印记：立刻触发一次家族信物效果；打开机关：金币+3000"
+actions = Array[ExtResource("1_1oulc")]([SubResource("Resource_byi1s")])
+unlock_condition = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
+unlock_rule = SubResource("Resource_apb3q")
+unlock_series_count = 999
+icon = ExtResource("8_akd2d")

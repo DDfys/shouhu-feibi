@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" uid="uid://xvn0ixa0ehwm" path="res://scripts/units/hero_data.gd" id="1_hd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_aura"]
+[ext_resource type="Resource" path="res://data/auras/test_aura.tres" id="4_aurares"]
+
+[resource]
+script = ExtResource("1_hd")
+id = "test_hero_aura"
+unit_name = "测试英雄·带光环"
+unit_type = 0
+max_hp = 500.0
+attack = 50.0
+defense = 10.0
+move_speed = 240.0
+attack_speed = 1.0
+attack_range = 100.0
+strength = 10.0
+agility = 10.0
+intelligence = 10.0
+primary_attr = 9
+str_growth = 2.0
+max_level = 20
+xp_base = 100.0
+xp_growth = 1.5
+auras = Array[ExtResource("3_aura")]([ExtResource("4_aurares")])
+icon = ExtResource("2_icon")

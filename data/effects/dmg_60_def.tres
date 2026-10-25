@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DamageEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/damage_effect.gd" id="1_dmg"]
+
+[resource]
+script = ExtResource("1_dmg")
+description = "造成 60 伤害（走攻防差）"
+amount = 60.0
+use_defense = true

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GoldEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+description = "加 10 金币"
+gold_mode = 0
+gold_amount = 10

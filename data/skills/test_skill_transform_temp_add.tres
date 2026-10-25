@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_sk"]
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/effects/transform_effect.gd" id="3_tr"]
+[ext_resource type="Resource" path="res://data/units/test_form_a.tres" id="4_form"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="5_icon"]
+
+[sub_resource type="Resource" id="Tr_1"]
+script = ExtResource("3_tr")
+description = "test_skill_transform_temp_add"
+target_data = ExtResource("4_form")
+duration = 20
+skill_mode = 1
+
+[resource]
+script = ExtResource("1_sk")
+skill_name = "test_skill_transform_temp_add"
+slot_index = 4
+cooldown = 30
+cost = 1
+target_filter = 0
+target_mode = 0
+range = 250.0
+duration = 0.0
+max_level = 4
+power_per_level = 0.5
+cd_per_level = 0.1
+actions = Array[ExtResource("2_act")]([SubResource("Tr_1")])
+icon = ExtResource("5_icon")

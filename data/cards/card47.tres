@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_lvu6s"]
+[ext_resource type="Script" path="res://scripts/effects/grant_card_effect.gd" id="2_8dgne"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_xres0"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_buck3"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_d31h2"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_i2pqj"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_w2x2h"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="8_78apk"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="9_a8qrj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="10_4ko7r"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="11_n1f4w"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="12_2gpt6"]
+
+[sub_resource type="Resource" id="Resource_uirvt"]
+script = ExtResource("2_8dgne")
+tag_filter = "武功秘籍"
+name_filter = "绝世"
+description = "「什么？你竟然真的是天才！」：额外获得一本武功，且必然是绝世武功。"
+
+[sub_resource type="Resource" id="Resource_rumot"]
+script = ExtResource("7_w2x2h")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 50.0
+description = "绝世：全属性+50%，基础全属性成长+5"
+
+[sub_resource type="Resource" id="Resource_mcbqp"]
+script = ExtResource("8_78apk")
+growth_stat_type = 12
+growth_value = 5.0
+description = "绝世：全属性+50%，基础全属性成长+5"
+
+[sub_resource type="Resource" id="Resource_pw7jh"]
+script = ExtResource("7_w2x2h")
+stat_type = 21
+pool = 1
+value = 4.0
+description = "天骄：修炼速度+4，经验获取+60%"
+
+[sub_resource type="Resource" id="Resource_rj1g2"]
+script = ExtResource("7_w2x2h")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 60.0
+description = "天骄：修炼速度+4，经验获取+60%"
+
+[sub_resource type="Resource" id="Resource_ycmdl"]
+script = ExtResource("12_2gpt6")
+kind = 8
+text = "根据资质鉴定结果决定是否获得"
+
+[resource]
+script = ExtResource("11_n1f4w")
+id = "card47"
+card_name = "绝世天骄"
+tags = Array[String](["江湖系列"])
+rarity = 4
+is_occupying = false
+source_effects_text = "绝世：全属性+50%，基础全属性成长+5；天骄：修炼速度+4，经验获取+60%；「什么？你竟然真的是天才！」：额外获得一本武功，且必然是绝世武功。；（此天赋不占格）"
+effects = Array[ExtResource("6_i2pqj")]([SubResource("Resource_rumot"), SubResource("Resource_mcbqp"), SubResource("Resource_pw7jh"), SubResource("Resource_rj1g2")])
+actions = Array[ExtResource("1_lvu6s")]([SubResource("Resource_uirvt")])
+unlock_condition = "根据资质鉴定结果决定是否获得"
+unlock_rule = SubResource("Resource_ycmdl")
+unlock_series_count = 999
+icon = ExtResource("10_4ko7r")

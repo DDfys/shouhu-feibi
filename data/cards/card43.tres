@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_w512k"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_g4rse"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_ltnro"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_26e0d"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_dnfn3"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_qwvio"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_f3tfe"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_4k7rl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_w07q3"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_wxouo"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_irred"]
+
+[sub_resource type="Resource" id="Resource_sj3s6"]
+script = ExtResource("2_g4rse")
+counter_name = "刷新次数"
+amount = 5
+description = "稷土归宗：结算全属性+5%，每回合+1刷新次数"
+
+[sub_resource type="Resource" id="Resource_jmqub"]
+script = ExtResource("7_f3tfe")
+stat_type = 22
+pool = 1
+value = 1.0
+description = "掌事：天赋上限+1"
+
+[sub_resource type="Resource" id="Resource_7f3uj"]
+script = ExtResource("11_irred")
+kind = 8
+text = "通过拜祖大典效果获得"
+
+[resource]
+script = ExtResource("10_wxouo")
+id = "card43"
+card_name = "田稷掌事・田翁"
+tags = Array[String](["江湖系列", "灭门之祸"])
+rarity = 2
+effect_text = "开垦荒田，收拢流民，广袤田地重新归于本家，是宗族最稳固的粮草根基。"
+effects = Array[ExtResource("6_qwvio")]([SubResource("Resource_jmqub")])
+actions = Array[ExtResource("1_w512k")]([SubResource("Resource_sj3s6")])
+unlock_condition = "通过拜祖大典效果获得"
+unlock_rule = SubResource("Resource_7f3uj")
+unlock_series_count = 999
+icon = ExtResource("9_w07q3")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DamageEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/damage_effect.gd" id="1_dmg"]
+
+[resource]
+script = ExtResource("1_dmg")
+description = "造成 200 伤害（无视防御）"
+amount = 200.0
+use_defense = false

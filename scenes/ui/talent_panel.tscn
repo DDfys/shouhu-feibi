@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://crbp37irdf3jc"]
+
+[ext_resource type="Script" uid="uid://cjijgx7gy4igb" path="res://scenes/ui/talent_panel.gd" id="1_ypf5d"]
+[ext_resource type="Script" uid="uid://djbjihsew4ltu" path="res://scenes/ui/window_panel.gd" id="2_sw0pt"]
+
+[node name="TalentPanel" type="CanvasLayer" unique_id=564615108]
+visible = false
+script = ExtResource("1_ypf5d")
+
+[node name="WindowPanel" type="Panel" parent="." unique_id=1651697987]
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.17
+anchor_right = 0.87
+anchor_bottom = 0.82
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_sw0pt")
+
+[node name="TabContainer" type="TabContainer" parent="WindowPanel" unique_id=1614158551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 36.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+tab_0/title = "拥有天赋"
+tab_1/title = "天赋池"
+
+[node name="OwnedCenter" type="VBoxContainer" parent="WindowPanel/TabContainer" unique_id=430800116]
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "拥有天赋"
+
+[node name="OwnedGrid" type="GridContainer" parent="WindowPanel/TabContainer/OwnedCenter" unique_id=121419666]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="PoolCenter" type="VBoxContainer" parent="WindowPanel/TabContainer" unique_id=772399118]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "天赋池"
+
+[node name="PoolGrid" type="GridContainer" parent="WindowPanel/TabContainer/PoolCenter" unique_id=1558414504]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="CloseBtn" type="Button" parent="WindowPanel" unique_id=585084241]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 41.0
+grow_horizontal = 0
+text = "关闭"

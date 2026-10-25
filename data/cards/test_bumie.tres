@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_cd"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="2_cond"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="3_icon"]
+
+[sub_resource type="Resource" id="Cond_bumie"]
+script = ExtResource("2_cond")
+mode = 0
+trigger = 9
+trigger_param = 0.0
+near_death_heal = 0.4
+cooldown = 30.0
+description = "濒死免死：免疫致死伤害并回复 40% 最大生命（内置 30 秒 CD）"
+
+[resource]
+script = ExtResource("1_cd")
+id = "test_bumie"
+card_name = "测试·濒死免死"
+tags = Array[String](["测试"])
+rarity = 3
+is_occupying = true
+effect_text = "濒死时免疫致死伤害 ✓ 并回复 40% 最大生命 ✓ 内置 30 秒 CD ✓（英雄不复活 ✗ 不是重生 ✗）"
+conditional_effects = Array[ExtResource("2_cond")]([SubResource("Cond_bumie")])
+icon = ExtResource("3_icon")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

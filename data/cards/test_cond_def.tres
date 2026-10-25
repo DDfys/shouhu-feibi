@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_cd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_cond"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="4_fx"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="5_sm"]
+
+[sub_resource type="Resource" id="Fx_1"]
+script = ExtResource("5_sm")
+stat_type = 3
+value_type = 1
+value = 100
+pool = 0
+target_scope = 1
+target_type = 0
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("3_cond")
+trigger = 0
+trigger_param = 0.5
+effects = Array[ExtResource("4_fx")]([SubResource("Fx_1")])
+
+[resource]
+script = ExtResource("1_cd")
+id = "test_cond_def"
+card_name = "测试卡·绝境守护"
+effect_text = "【测试卡】血量低于 50% 时防御 +100%（条件效果：持续判定）"
+conditional_effects = Array[ExtResource("3_cond")]([SubResource("Cond_1")])
+unlock_condition = "测试卡（开局解锁）"
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

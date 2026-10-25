@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_pn6vx"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_xdwaw"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_iwf26"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_j6d02"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_imb2t"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_xidhf"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_gvnke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_ed8y4"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_sots1"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_p2t0n"]
+
+[sub_resource type="Resource" id="Resource_27mfh"]
+script = ExtResource("6_xidhf")
+stat_type = 12
+pool = 1
+per_layer_value = 200.0
+description = "阴阳相济：全属性 +（层数 * 200），修炼速度 + 3"
+
+[sub_resource type="Resource" id="Resource_vqmo2"]
+script = ExtResource("6_xidhf")
+stat_type = 21
+pool = 1
+value = 3.0
+description = "阴阳相济：全属性 +（层数 * 200），修炼速度 + 3"
+
+[sub_resource type="Resource" id="Resource_y1mdj"]
+script = ExtResource("10_p2t0n")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("9_sots1")
+id = "card17"
+card_name = "阴阳交泰天地轮回诀（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "阴生阳，阳化阴，生死轮回掌于心。"
+effects = Array[ExtResource("5_imb2t")]([SubResource("Resource_27mfh"), SubResource("Resource_vqmo2")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_y1mdj")
+unlock_series_count = 999
+icon = ExtResource("8_ed8y4")

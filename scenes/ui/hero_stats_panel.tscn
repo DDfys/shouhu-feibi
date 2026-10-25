@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hero_stats_panel.gd" id="1_hsp"]
+
+[node name="HeroStatsPanel" type="CanvasLayer"]
+script = ExtResource("1_hsp")
+
+[node name="InfoLabel" type="RichTextLabel" parent="."]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 820.0
+offset_bottom = 236.0
+bbcode_enabled = true
+text = "未选中英雄"

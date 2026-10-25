@@ -1,0 +1,2 @@
+# 【批 1 修】templates/ 是**给玩家看的模板** ✓ 不是游戏资源 ✓ 不要导入
+# 否则 cards_template.csv 会被 Godot 当翻译表导入 ✗（同上：NUL 报错 + 假 Locale）

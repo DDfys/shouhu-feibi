@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cvfeopxjx4gjg"]
+
+[ext_resource type="Script" uid="uid://b6xsiwccsps7l" path="res://scenes/ui/build_panel.gd" id="1_bp"]
+
+[node name="BuildPanel" type="CanvasLayer" unique_id=2027167029]
+layer = 6
+script = ExtResource("1_bp")
+
+[node name="Panel" type="Panel" parent="." unique_id=1343105754]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -625.0
+offset_top = -366.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Box" type="VBoxContainer" parent="Panel" unique_id=1549777357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+theme_override_constants/separation = 6
+
+[node name="Tabs" type="HBoxContainer" parent="Panel/Box" unique_id=2082842116]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabBuild" type="Button" parent="Panel/Box/Tabs" unique_id=2140213952]
+layout_mode = 2
+text = "建造"
+
+[node name="TabSkill" type="Button" parent="Panel/Box/Tabs" unique_id=605194132]
+layout_mode = 2
+text = "技能"
+
+[node name="Title" type="Label" parent="Panel/Box" unique_id=685863967]
+layout_mode = 2
+text = "基地：建造与生产"
+
+[node name="TowerTitle" type="Label" parent="Panel/Box" unique_id=731851827]
+layout_mode = 2
+text = "塔（放置型）"
+
+[node name="TowerGrid" type="GridContainer" parent="Panel/Box" unique_id=812363671]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="SoldierTitle" type="Label" parent="Panel/Box" unique_id=188583819]
+layout_mode = 2
+text = "兵（生产型）"
+
+[node name="SoldierGrid" type="GridContainer" parent="Panel/Box" unique_id=1776139866]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="QueueLabel" type="Label" parent="Panel/Box" unique_id=20605238]
+layout_mode = 2
+text = "队列 ——"
+
+[node name="QueueBar" type="ProgressBar" parent="Panel/Box" unique_id=872522807]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+show_percentage = false
+
+[node name="Hint" type="Label" parent="Panel/Box" unique_id=251225181]
+layout_mode = 2
+
+[node name="SkillHost" type="VBoxContainer" parent="Panel/Box" unique_id=675052892]
+layout_mode = 2
+size_flags_vertical = 3

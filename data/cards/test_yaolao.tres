@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://7f0dl0jkmfjn"]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_6h2tv"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="1_8lkxo"]
+[ext_resource type="Resource" uid="uid://c8p6a588nnxa7" path="res://data/series/doupo.tres" id="2_bs8wb"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="3_ce"]
+[ext_resource type="Script" uid="uid://cwfwn8swsn0bf" path="res://scripts/cards/stat_modifier_effect.gd" id="4_sm"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("4_sm")
+stat_type = 0
+value_type = 1
+value = 50.0
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("4_sm")
+stat_type = 1
+value = 5.0
+
+[sub_resource type="Resource" id="Effect_3"]
+script = ExtResource("4_sm")
+stat_type = 2
+value_type = 1
+value = 50.0
+
+[sub_resource type="Resource" id="Effect_4"]
+script = ExtResource("4_sm")
+stat_type = 3
+value = 10.0
+
+[sub_resource type="Resource" id="Effect_5"]
+script = ExtResource("4_sm")
+stat_type = 4
+value_type = 1
+value = 30.0
+
+[sub_resource type="Resource" id="Effect_6"]
+script = ExtResource("4_sm")
+stat_type = 5
+value_type = 1
+value = 50.0
+
+[sub_resource type="Resource" id="Effect_7"]
+script = ExtResource("4_sm")
+stat_type = 6
+value = 100.0
+
+[sub_resource type="Resource" id="Effect_8"]
+script = ExtResource("4_sm")
+stat_type = 7
+value_type = 0
+value = 1.0
+
+[sub_resource type="Resource" id="Effect_9"]
+script = ExtResource("4_sm")
+stat_type = 8
+value_type = 0
+value = 0.2
+
+[resource]
+script = ExtResource("1_6h2tv")
+id = "yaolao"
+card_name = "药老"
+series = ExtResource("2_bs8wb")
+effect_text = "【测试卡】覆盖三张既有卡未触及的 9 项属性：生命上限/生命恢复/攻击/护甲/移速/攻速/射程/技能伤害/冷却缩减"
+effects = Array[ExtResource("3_ce")]([SubResource("Effect_1"), SubResource("Effect_2"), SubResource("Effect_3"), SubResource("Effect_4"), SubResource("Effect_5"), SubResource("Effect_6"), SubResource("Effect_7"), SubResource("Effect_8"), SubResource("Effect_9")])
+unlock_series = ExtResource("2_bs8wb")
+unlock_series_count = 1
+icon = ExtResource("1_8lkxo")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_v8ur5"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_aonu2"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_hn37s"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_haq28"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_7dj44"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_oal54"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_01mc2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_iaudo"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_a06gf"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_avc52"]
+
+[sub_resource type="Resource" id="Resource_wiuet"]
+script = ExtResource("6_oal54")
+stat_type = 0
+pool = 1
+value_type = 1
+value = 10.0
+description = "浴血而战：生命值每降低 10%，攻击伤害 + 8%"
+
+[sub_resource type="Resource" id="Resource_4w10p"]
+script = ExtResource("6_oal54")
+pool = 1
+value_type = 1
+value = 8.0
+description = "浴血而战：生命值每降低 10%，攻击伤害 + 8%"
+
+[sub_resource type="Resource" id="Resource_j0idq"]
+script = ExtResource("6_oal54")
+stat_type = 14
+pool = 1
+value_type = 1
+per_layer_value = 3.0
+description = "魔神降世：暴击率 +（层数 * 3）%，暴击伤害 + 55%"
+
+[sub_resource type="Resource" id="Resource_gpr41"]
+script = ExtResource("6_oal54")
+stat_type = 15
+pool = 1
+value_type = 1
+value = 55.0
+description = "魔神降世：暴击率 +（层数 * 3）%，暴击伤害 + 55%"
+
+[sub_resource type="Resource" id="Resource_prlbu"]
+script = ExtResource("10_avc52")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("9_a06gf")
+id = "card16"
+card_name = "狱血魔神斩（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "以血养刃，斩尽此世一切阻碍！"
+effects = Array[ExtResource("5_7dj44")]([SubResource("Resource_wiuet"), SubResource("Resource_4w10p"), SubResource("Resource_j0idq"), SubResource("Resource_gpr41")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_prlbu")
+unlock_series_count = 999
+icon = ExtResource("8_iaudo")

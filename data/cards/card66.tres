@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_jh4m1"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_nqpnw"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_8gf6b"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_s8nnr"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_w17t2"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_fjw5n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_kyo7i"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_fpygg"]
+
+[resource]
+script = ExtResource("8_fpygg")
+id = "card66"
+card_name = "蒙面劫匪"
+unlock_series_count = 999
+icon = ExtResource("7_kyo7i")

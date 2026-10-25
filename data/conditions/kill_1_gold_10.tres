@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConditionalEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="1_ce"]
+[ext_resource type="Script" path="res://scripts/effects/gold_effect.gd" id="2_g"]
+
+[sub_resource type="Resource" id="Act_gold"]
+script = ExtResource("2_g")
+description = "加 10 金币"
+gold_mode = 0
+gold_amount = 10
+
+[resource]
+script = ExtResource("1_ce")
+mode = 1
+trigger = 4
+trigger_param = 1.0
+actions = Array[ExtResource("2_g")]([SubResource("Act_gold")])

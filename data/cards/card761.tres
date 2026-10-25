@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_wikf1"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_lntqe"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_tikvh"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_te4di"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_dde3q"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_fmr5y"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="7_y3gn0"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_cyodt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_j7od4"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_nysob"]
+
+[sub_resource type="Resource" id="Resource_ki1lx"]
+script = ExtResource("6_fmr5y")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 15.0
+description = "伐毛洗髓：全属性+15%，基础全属性成长+2"
+
+[sub_resource type="Resource" id="Resource_1qswv"]
+script = ExtResource("7_y3gn0")
+growth_stat_type = 12
+growth_value = 2.0
+description = "伐毛洗髓：全属性+15%，基础全属性成长+2"
+
+[sub_resource type="Resource" id="Resource_o5ic7"]
+script = ExtResource("6_fmr5y")
+stat_type = 18
+pool = 1
+value_type = 1
+value = 15.0
+description = "血纯：经验获取+15%"
+
+[resource]
+script = ExtResource("10_nysob")
+id = "card761"
+card_name = "换血"
+tags = Array[String](["江湖系列"])
+rarity = 1
+effect_text = "脱胎换骨，三流高手。"
+source_effects_text = "伐毛洗髓：全属性+15%，基础全属性成长+2；血纯：经验获取+15%"
+effects = Array[ExtResource("5_dde3q")]([SubResource("Resource_ki1lx"), SubResource("Resource_1qswv"), SubResource("Resource_o5ic7")])
+unlock_series_count = 999
+icon = ExtResource("9_j7od4")

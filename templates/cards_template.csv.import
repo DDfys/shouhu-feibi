@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b0fliaig0xa2t"
+
+[deps]
+
+files=["res://templates/cards_template.名称.translation", "res://templates/cards_template.稀有度.translation", "res://templates/cards_template.效果描述.translation", "res://templates/cards_template.系列.translation", "res://templates/cards_template.占格.translation", "res://templates/cards_template.解锁.translation", "res://templates/cards_template.图标.translation", "res://templates/cards_template.效果.translation"]
+
+source_file="res://templates/cards_template.csv"
+dest_files=["res://templates/cards_template.名称.translation", "res://templates/cards_template.稀有度.translation", "res://templates/cards_template.效果描述.translation", "res://templates/cards_template.系列.translation", "res://templates/cards_template.占格.translation", "res://templates/cards_template.解锁.translation", "res://templates/cards_template.图标.translation", "res://templates/cards_template.效果.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

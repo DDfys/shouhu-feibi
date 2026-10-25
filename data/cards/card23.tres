@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_h7cxj"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_qje70"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_1g42l"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_5rnyk"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_und08"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_icyog"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_ickrd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_yk8w3"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_0stoj"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_hfr3x"]
+
+[sub_resource type="Resource" id="Resource_o1bpl"]
+script = ExtResource("6_icyog")
+stat_type = 12
+pool = 1
+value_type = 1
+value = 60.0
+description = "四象镇世间：全属性+60%，移除（保留效果和属性）四圣武学"
+
+[sub_resource type="Resource" id="Resource_f5q4i"]
+script = ExtResource("6_icyog")
+stat_type = 24
+pool = 1
+value_type = 1
+value = 10.0
+description = "四圣诛邪：最终伤害+10%"
+
+[sub_resource type="Resource" id="Resource_ykh5a"]
+script = ExtResource("6_icyog")
+stat_type = 22
+pool = 1
+value = 2.0
+description = "麒麟赐福：天赋上限+2"
+
+[sub_resource type="Resource" id="Resource_dw7fc"]
+script = ExtResource("10_hfr3x")
+kind = 4
+text = "集齐青龙白虎朱雀玄武四门绝世武学后加入天赋池"
+card_ids = Array[String](["card4", "card19", "card20", "card21", "card22"])
+
+[resource]
+script = ExtResource("9_0stoj")
+id = "card23"
+card_name = "四圣诛邪"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 4
+effect_text = "青龙白虎，朱雀玄武，四圣齐出，诸邪尽诛。"
+effects = Array[ExtResource("5_und08")]([SubResource("Resource_o1bpl"), SubResource("Resource_f5q4i"), SubResource("Resource_ykh5a")])
+unlock_condition = "集齐青龙白虎朱雀玄武四门绝世武学后加入天赋池"
+unlock_rule = SubResource("Resource_dw7fc")
+unlock_series_count = 999
+icon = ExtResource("8_yk8w3")

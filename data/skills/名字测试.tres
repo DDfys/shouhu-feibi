@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://ccn0fldek28s2"]
+
+[ext_resource type="Script" uid="uid://i20a8pu3mu34" path="res://scripts/effects/action_effect.gd" id="1_7xf77"]
+[ext_resource type="Script" uid="uid://c4wtlmorq0udk" path="res://scripts/combat/damage_modifier.gd" id="2_gddqj"]
+[ext_resource type="Script" uid="uid://diekit78r3kju" path="res://scripts/cards/card_effect.gd" id="3_jtwip"]
+[ext_resource type="Script" uid="uid://c37o280io6vkm" path="res://scripts/skills/skill_data.gd" id="4_lsc3u"]
+
+[resource]
+script = ExtResource("4_lsc3u")
+skill_name = "名字测试"
+cooldown = 2.0
+cd_per_level = 0.09999999997671694

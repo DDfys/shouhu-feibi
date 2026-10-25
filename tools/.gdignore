@@ -1,0 +1,4 @@
+# 【批 1 修】tools/ 是开发脚本目录 ✓ 不要让 Godot 导入这里的东西
+# 特别是 talent_export.csv —— Godot 会把 .csv 当**翻译表**导入 ✗
+# 结果：控制台刷 `Unicode parsing error … NUL character` + `Locale '进化目标' does not contain any translation` ✗
+# （表头第一行被当成语言代码 ✓）

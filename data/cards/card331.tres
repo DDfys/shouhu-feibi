@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_lua30"]
+[ext_resource type="Script" path="res://scripts/effects/add_counter_effect.gd" id="2_gkp4f"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_l73fn"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="4_keays"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="5_sgns6"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="6_msol2"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_6h26y"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_0u0cf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_8fx1l"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_tyu86"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_1upbv"]
+
+[sub_resource type="Resource" id="Resource_4umeh"]
+script = ExtResource("2_gkp4f")
+counter_name = "旧部"
+description = "千里传书：每回合旧部计数+1"
+
+[sub_resource type="Resource" id="Resource_x5af7"]
+script = ExtResource("7_6h26y")
+stat_type = 17
+pool = 1
+value_type = 1
+value = 10.0
+description = "风紧扯呼：闪避+10%"
+
+[sub_resource type="Resource" id="Resource_erfnl"]
+script = ExtResource("11_1upbv")
+kind = 8
+text = "通过家族信物效果获得，家族旧部之一"
+category_tag = "旧部"
+
+[resource]
+script = ExtResource("10_tyu86")
+id = "card331"
+card_name = "驿使・晚棠"
+tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
+rarity = 1
+effect_text = "家族密驿女信使，自幼训练，熟悉各地隐秘驿道。灭门后游走江湖，秘密串联散落各地的流亡族人。"
+source_effects_text = "千里传书：每回合旧部计数+1；风紧扯呼：闪避+10%"
+effects = Array[ExtResource("6_msol2")]([SubResource("Resource_x5af7")])
+actions = Array[ExtResource("1_lua30")]([SubResource("Resource_4umeh")])
+unlock_condition = "通过家族信物效果获得，家族旧部之一"
+unlock_rule = SubResource("Resource_erfnl")
+unlock_series_count = 999
+icon = ExtResource("9_8fx1l")

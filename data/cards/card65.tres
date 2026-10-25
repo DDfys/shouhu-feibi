@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_h6uxa"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_j44xf"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_j8k41"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_441ss"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_a0tu6"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="6_nb0go"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="7_pb1px"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="8_kon6q"]
+
+[resource]
+script = ExtResource("8_kon6q")
+id = "card65"
+card_name = "摔落悬崖"
+unlock_series_count = 999
+icon = ExtResource("7_pb1px")

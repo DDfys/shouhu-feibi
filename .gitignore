@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 手工备份 zip 与临时目录不进版本库（git 已承担回滚职责）
+_backup/
+_t/

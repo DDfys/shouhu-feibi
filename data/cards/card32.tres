@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_m28cu"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_3gqwg"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_dpdnn"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_vuqv8"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_tv264"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="6_u7fa7"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="7_dvpo2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="8_jmboy"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="9_5x4ce"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="10_k41nr"]
+
+[sub_resource type="Resource" id="Resource_quv0m"]
+script = ExtResource("6_u7fa7")
+stat_type = 15
+pool = 1
+value_type = 1
+value = 45.0
+description = "断刃死卫：结算攻击力+3%，暴击伤害+45%"
+
+[sub_resource type="Resource" id="Resource_oclmk"]
+script = ExtResource("10_k41nr")
+kind = 8
+text = "通过家族信物效果获得，家族旧部之一"
+category_tag = "旧部"
+
+[resource]
+script = ExtResource("9_5x4ce")
+id = "card32"
+card_name = "影卫・苍雷"
+tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
+rarity = 1
+effect_text = "宗族护卫的小队长，血战突围，断臂逃生"
+effects = Array[ExtResource("5_tv264")]([SubResource("Resource_quv0m")])
+unlock_condition = "通过家族信物效果获得，家族旧部之一"
+unlock_rule = SubResource("Resource_oclmk")
+unlock_series_count = 999
+icon = ExtResource("8_jmboy")

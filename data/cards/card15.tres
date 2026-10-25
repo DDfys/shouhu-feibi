@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/action_effect.gd" id="1_h7jco"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="2_2clul"]
+[ext_resource type="Script" path="res://scripts/effects/conditional_effect.gd" id="3_gs0b7"]
+[ext_resource type="Script" path="res://scripts/combat/damage_modifier.gd" id="4_7p8my"]
+[ext_resource type="Script" path="res://scripts/cards/card_effect.gd" id="5_idkh0"]
+[ext_resource type="Script" path="res://scripts/cards/growth_effect.gd" id="6_ivtlk"]
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="7_qdw7v"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="8_oh531"]
+[ext_resource type="Texture2D" path="res://assets/sprites/a123.png" id="9_h6rdl"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="10_spuma"]
+[ext_resource type="Script" path="res://scripts/cards/unlock_rule.gd" id="11_phi7m"]
+
+[sub_resource type="Resource" id="Resource_tpwbh"]
+script = ExtResource("6_ivtlk")
+growth_stat_type = 3
+growth_value = 5.0
+description = "不动金刚：防御力成长+5，受伤减免20%"
+
+[sub_resource type="Resource" id="Resource_0ej44"]
+script = ExtResource("7_qdw7v")
+stat_type = 25
+pool = 1
+value_type = 1
+value = 20.0
+description = "不动金刚：防御力成长+5，受伤减免20%"
+
+[sub_resource type="Resource" id="Resource_nf28p"]
+script = ExtResource("7_qdw7v")
+stat_type = 12
+pool = 1
+per_layer_value = 250.0
+description = "明王法相：全属性 +（层数 * 250）"
+
+[sub_resource type="Resource" id="Resource_brdbv"]
+script = ExtResource("11_phi7m")
+kind = 8
+text = "通过各种获得武学秘籍的效果中随机加入"
+category_tag = "武功秘籍"
+
+[resource]
+script = ExtResource("10_spuma")
+id = "card15"
+card_name = "明王镇狱印（绝世）"
+tags = Array[String](["江湖系列", "武功秘籍"])
+rarity = 3
+effect_text = "一印落，镇九幽！"
+effects = Array[ExtResource("5_idkh0")]([SubResource("Resource_tpwbh"), SubResource("Resource_0ej44"), SubResource("Resource_nf28p")])
+unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
+unlock_rule = SubResource("Resource_brdbv")
+unlock_series_count = 999
+icon = ExtResource("9_h6rdl")

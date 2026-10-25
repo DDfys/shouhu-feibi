@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://dwv05u5tj68gq" path="res://scripts/cards/card_data.gd" id="1_cd"]
+[ext_resource type="Texture2D" uid="uid://mhl5mutsh4mc" path="res://assets/sprites/a123.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/effects/aura_data.gd" id="3_aura"]
+[ext_resource type="Resource" path="res://data/auras/test_aura.tres" id="4_aurares"]
+
+[resource]
+script = ExtResource("1_cd")
+id = "test_card_aura"
+card_name = "测试卡·光环"
+effect_text = "【测试卡】给你的英雄额外挂一个常驻光环（范围 250，友军攻击 +20%）"
+auras = Array[ExtResource("3_aura")]([ExtResource("4_aurares")])
+unlock_condition = "测试卡（开局解锁）"
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://dwv05u5tj68gq"

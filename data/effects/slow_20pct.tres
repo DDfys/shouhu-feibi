@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatModifierEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/cards/stat_modifier_effect.gd" id="1_sm"]
+
+[resource]
+script = ExtResource("1_sm")
+description = "移动速度 -20%"
+stat_type = 4
+value_type = 1
+value = -0.2
