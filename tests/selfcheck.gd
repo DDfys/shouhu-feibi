@@ -6018,12 +6018,16 @@ func run() -> Dictionary:
 	var u8_owned_n: int = u8_panel.owned_grid.get_child_count()
 	var u8_pool_cells: int = u8_panel.pool_grid.get_child_count()
 	var u8_adaptive: bool = u8_pool_cells == u8_pool_n and u8_owned_n == u8_cap and u8_pool_n != u8_cap
-	# 未解锁的卡（在卡池里但不在已解锁集里）→ 状态 LOCKED 且格子里画了 ⊘
+	# 【批 6.33】未解锁态：自检设了 `unlock_all_for_tests = true` → 池里**没有**真锁定的卡 ✗
+	#   → 旧写法 `u8_locked = null` → UI8/UI9 都永远挂 ✗（这才是那条红长期存在的原因 ✓）
+	#   → 改成**临时把一张卡从 unlocked_cards 摘掉** ✓ 制造真锁定态 ✓ 用完（UI9 之后）恢复 ✓
 	var u8_locked: CardData = null
 	for c in GameManager.pool.all_cards:
-		if not GameManager.pool.unlocked_cards.has(c):
+		if not GameManager.talent_slot.cards.has(c) and not GameManager.talent_slot.removed_cards.has(c):
 			u8_locked = c
 			break
+	if u8_locked != null:
+		GameManager.pool.unlocked_cards.erase(u8_locked)
 	var u8_locked_state: int = -1 if u8_locked == null else u8_panel.state_of(u8_locked)
 	var u8_locked_has_ban: bool = false
 	if u8_locked != null:
@@ -6047,6 +6051,10 @@ func run() -> Dictionary:
 		u9_locked_cell = u8_panel.create_slot(u8_locked, CardTip.STATE_LOCKED)
 		u8_panel._on_slot_hover(u8_locked, u9_locked_cell)
 	var u9_locked_silent: bool = u8_panel.tip != null and not u8_panel.tip.visible
+	if u8_locked != null:
+		GameManager.pool.unlocked_cards.append(u8_locked)   # 【批 6.33】用完恢复 ✓ 后面的测试还要用它 ✓
+		if u9_locked_cell != null:
+			u9_locked_cell.free()
 	var u9_card: CardData = u8_owned_card if u8_owned_card != null else GameManager.pool.all_cards[0]
 	var u9_cell2: Control = u8_panel.create_slot(u9_card, u8_panel.state_of(u9_card))
 	u8_panel._on_slot_hover(u9_card, u9_cell2)
