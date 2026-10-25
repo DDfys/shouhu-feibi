@@ -493,6 +493,5 @@ func spend_gold(amount: int) -> bool:
 	if p.gold >= amount:
 		p.gold -= amount
 		EventBus.gold_changed.emit(p.gold)
-		EventBus.gold_spent.emit(amount) # 通知UI这次扣了多少钱
 		return true
 	return false

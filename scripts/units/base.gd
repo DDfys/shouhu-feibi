@@ -60,7 +60,6 @@ var armor_type: StringName = &"fortified"
 # 攻击行为（索敌 / 冷却 / 伤害 / 攻击线 + 闪白）与塔共用，见 StaticAttacker。
 var _attacker: StaticAttacker = null
 var _dead: bool = false
-var _last_hp_sent: int = -1
 
 # ---------- 生产队列（第十一刀）----------
 # 队列里只放「要生产哪种兵」的白板；生产进度用一根倒计时表示（同时只生产一只）。
@@ -405,13 +404,9 @@ func _draw() -> void:
 		p + Vector2(0.0, -20.0),
 	]), RALLY_COLOR)
 
-# 血量广播：只在**整数位变化**时发，避免回复期间每帧刷信号
+# 【解耦 · 2026-10-25 信号审计】基地是无敌出兵点 ✓ 不再广播血量（base_hp_changed 已删 ✓ 批 5 计划落地 ✓）
+#   保留 p.base_hp 写入（PlayerData 的 deprecated 字段仍在 ✓ 兼容旧读法 ✓）
 func _broadcast_hp() -> void:
 	var p := GameManager.get_local_player()
 	if p != null:
 		p.base_hp = current_hp
-	var ihp := int(ceil(current_hp))
-	if ihp == _last_hp_sent:
-		return
-	_last_hp_sent = ihp
-	EventBus.base_hp_changed.emit(peer_id, current_hp, max_hp)

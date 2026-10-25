@@ -63,7 +63,7 @@ func _ready() -> void:
 	EventBus.wave_started.connect(_on_wave_started)
 	EventBus.wave_cleared.connect(_on_wave_cleared)
 	EventBus.wave_prep_tick.connect(_on_prep_tick)
-	EventBus.base_hp_changed.connect(_on_base_hp_changed)   # [deprecated 批1] 基地不再有血条 ✓
+	# （base_hp_changed 已删 ✓ 2026-10-25 信号审计：处理器早已空转 ✓）
 	# 【批 1】玩家生命值 ✓（基地血条 → 玩家血条 ✓ 用户：玩家生命值初始 100 ✓ 无上限 ✓ 不回血 ✓）
 	EventBus.player_hp_changed.connect(_on_player_hp_changed)
 	EventBus.gold_changed.connect(_on_gold_changed)
@@ -384,10 +384,6 @@ func _on_prep_tick(seconds_left: float) -> void:
 	if prep_label != null:
 		prep_label.text = "准备 %d 秒" % int(ceil(seconds_left))
 	_refresh_prep_button()   # 【批 3】按钮按「我准备好了没」刷新 ✓
-
-func _on_base_hp_changed(_peer_id: int, current: float, max_hp: float) -> void:
-	# 【批 1】基地改成无敌出兵点 ✓ 不再有血条 ✓ → 这份显示**废弃** ✗（信号保留兼容 ✓ 批 5 删 ✓）
-	return
 
 # 【批 1】玩家生命值变化 ✓（无上限 ✓ 所以只显示当前值 ✓；低血变红 ✓）
 func _on_player_hp_changed(peer_id: int, hp: int) -> void:

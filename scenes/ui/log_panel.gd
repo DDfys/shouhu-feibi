@@ -32,7 +32,6 @@ func _ready() -> void:
 	EventBus.hero_form_changed.connect(_on_form_changed)
 	EventBus.boss_spawned.connect(_on_boss_spawned)
 	EventBus.boss_died.connect(_on_boss_died)
-	EventBus.base_hp_changed.connect(_on_base_hp)
 	EventBus.game_over.connect(_on_game_over)
 	EventBus.game_victory.connect(_on_game_victory)
 
@@ -95,16 +94,6 @@ func _on_boss_spawned(boss: Node2D) -> void:
 
 func _on_boss_died(boss: Node2D) -> void:
 	add_log("BOSS 被击杀：%s" % ("?" if boss == null else boss.name), UITheme.GREEN)
-
-func _on_base_hp(_peer_id: int, current: float, max_hp: float) -> void:
-	# 只在**整数血量变化**时记一行（事件本身已经是「变化才发」，这里再挡一次小数抖动）
-	var now := int(ceil(current))
-	if now == _last_base_hp:
-		return
-	_last_base_hp = now
-	add_log("基地血量：%d / %d" % [now, int(ceil(max_hp))], UITheme.RED if now * 2 < int(ceil(max_hp)) else UITheme.TEXT_DIM)
-
-var _last_base_hp := -99999
 
 func _on_game_over() -> void:
 	add_log("游戏结束", UITheme.RED)

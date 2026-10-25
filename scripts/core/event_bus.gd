@@ -3,7 +3,7 @@ extends Node
 
 # 经济相关
 signal gold_changed(new_amount: int)
-signal gold_spent(amount: int)
+# （gold_spent 已删 ✓ 2026-10-25 信号审计：只发不收 ✓ 消费方用 gold_changed 就够了 ✓）
 
 # 抽卡相关
 signal card_drawn(card_data: Resource)
@@ -13,11 +13,10 @@ signal talent_slot_updated(cards: Array)
 signal wave_started(wave_index: int)
 signal wave_cleared(wave_index: int)      # 补 wave_index：HUD 与结算都要用
 signal wave_prep_tick(seconds_left: float)  # 准备阶段每秒一次（HUD 倒计时）
-# 基地血量变化（HUD 血条）。current/max 都给，UI 不做除法以外的推断。
-signal base_hp_changed(peer_id: int, current: float, max_hp: float)   # [deprecated 批1] 基地不再有血条 ✓ 批 5 删
+# （base_hp_changed 已删 ✓ 2026-10-25 信号审计：基地无敌出兵点后 HUD 处理器已空转 ✓ 批 5 计划落地 ✓）
 # ---------- 【批 1 · 新战斗流程】玩家生命值 / 回合失败 ----------
 signal player_hp_changed(peer_id: int, hp: int)          # 玩家生命值变化 ✓（UI 血条 ✓）
-signal round_failed(wave_index: int, cause: String)      # 回合失败 ✓（cause = all_dead ✓）
+signal round_failed(wave_index: int, cause: String)      # 回合失败 ✓（【只发未接·2026-10-25 审计】HUD/结算将来订阅 ✓ 暂无消费者 ✓）
 
 # 战斗相关
 # 只传易失信息（金币、位置）；需要怪物数据（id / tier 等）请从死亡节点当场取。
@@ -37,7 +36,7 @@ signal hero_exp_changed(hero_progress: HeroProgress)
 signal build_mode_changed(build_id: String)
 # 建造成功：塔已经生成。将来的提示 / 音效 / 统计订阅它，不要在 UI 里轮询场景树。
 signal tower_built(tower_data: Resource, position: Vector2)
-# 【塔升级 / 拆除】（第十六刀批 3）—— 日志与 HUD 订阅它 ✓ 不要在 UI 里轮询场景树 ✓
+# 【塔升级 / 拆除】（第十六刀批 3）—— 【只发未接·2026-10-25 审计】暂无消费者 ✓ 将来日志/HUD 提示订阅它 ✓
 signal tower_upgraded(tower_data: Resource, cost: int, position: Vector2)
 signal tower_sold(tower_data: Resource, refund: int, position: Vector2)
 
@@ -59,15 +58,15 @@ signal boss_died(boss: Node2D)
 signal selection_changed(units: Array)
 
 # 英雄与基地
-signal hero_died()
-signal base_destroyed() # 单机时代的信号；多玩家下由 player_base_destroyed(peer_id) 取代
+signal hero_died()   # 【只发未接·2026-10-25 审计】死亡处理走 hero_states.on_hero_died 直调 ✓ 信号留给将来 UI ✓
+# （base_destroyed 已删 ✓ 2026-10-25 信号审计：零引用 ✓ 由 player_base_destroyed(peer_id) 取代 ✓）
 signal player_base_destroyed(peer_id: int)
 
 # 英雄进度与状态机
 signal hero_leveled_up(hero_progress)
 signal hero_state_changed(hero_id: int, new_state: int)
-signal hero_revived_by_ally(target_peer_id: int, reviver_peer_id: int)
-signal revive_ability_gained()
+# （hero_revived_by_ally 已删 ✓ 2026-10-25 信号审计：零引用 ✓）
+signal revive_ability_gained()   # 【半成品·只连不发·2026-10-25 审计】救援复活功能未做 ✓（hero_state_tracker 订阅着 ✓）
 
 # ---------- 技能（第十三刀 · 批 2）----------
 # 技能栏靠这几个信号刷新（不在回调里抓场景树）。冷却的**数值**由技能栏每帧从技能书读 ——
@@ -79,7 +78,7 @@ signal hero_form_changed(hero_id: int, form_id: String, is_permanent: bool)
 
 signal skill_cast(hero_id: int, slot: int, skill_id: String)            # 成功释放（UI 反馈用）
 signal skill_learned(hero_id: int, slot: int, skill_id: String, level: int)
-signal skill_cooldown_changed(hero_id: int, slot: int, remain: float, total: float)   # 释放那一刻发一次
+signal skill_cooldown_changed(hero_id: int, slot: int, remain: float, total: float)   # 【只发未接·2026-10-25 审计】释放那一刻发一次 ✓
 signal skill_points_changed(hero_id: int, points: int)
 
 # 对局结束
@@ -95,5 +94,5 @@ signal ui_overlay_state_changed(kind: String, open: bool)
 #   不再点对点直连目标面板的 visible ✗（谁开谁关由面板自己决定 ✓ 与 state_changed 的「广播事实」配对 ✓）
 signal ui_overlay_toggle_requested(panel: String)
 
-signal game_over()
+signal game_over()   # 【两个合法 emit 点 ✓ 2026-10-25 审计】① GameManager._check_game_over（玩家血归零 ✓）② hero_state_tracker 救援窗口超时（无基地→全员等待 ✓ S 系测试覆盖 ✓）—— 不是重复发射 ✗
 signal game_victory()
