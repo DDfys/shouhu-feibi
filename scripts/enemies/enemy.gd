@@ -645,21 +645,7 @@ func _check_conditions(trigger: int, prev_value: float) -> void:
 	else:
 		_cond_runner.notify_hp(prev_value)
 	return
-func _legacy_check_conditions_removed(trigger: int, prev_value: float) -> void:
-	if DebugSwitches.disable_condition_triggers:
-		return
-	if enemy_data.conditional_effects.is_empty():
-		return
-	var now_value := EffectCondition.current_value(trigger, hp_ratio(), alive_time)
-	var hits := ConditionalEffect.newly_triggered(enemy_data.conditional_effects, active_effects,
-		trigger, prev_value, now_value)
-	if hits.is_empty():
-		return
-	ConditionalEffect.write_into(active_effects, hits)
-	recalculate_stats()    # 新效果进池 → 立刻生效
-	_play_phase_pulse()    # 【阶段过渡】只表现 ✓（下一行注释说明为什么绝不碰 body）
-	_broadcast_boss_hp()    # 条件可能改了血上限 → 血条跟一次
-	print("[Enemy] %s 触发条件效果 %d 条 → 容器 %s" % [name, hits.size(), active_effects.keys()])
+# （_legacy_check_conditions_removed 已删 ✓ 2026-10-25 死代码 ✓ 批 14-B 迁移后零调用 ✓）
 
 # 【阶段过渡 · 表现层】（第十二刀留的尾巴 ✓）条件（阶段 / 狂暴 / 限时）触发时给一下视觉脉冲 ✓
 #   ⚠️ **只动视觉子节点** ✗：不动 body 的 `position` / `scale` ✓（那会改碰撞与判定 ✓），

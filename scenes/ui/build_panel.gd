@@ -36,9 +36,7 @@ const TipScript := preload("res://scenes/ui/info_tip.gd")   # 浮窗脚本（不
 var tip: PanelContainer = null          # 建造单位详情浮窗（悬停建造/生产按钮 ✓ 用户要求）
 var _skill_bar = null
 var _build_nodes: Array = []
-# 【U2-改】按钮不再按「塔 / 兵」分流 ✗ —— 按产物自己的 `production_mode` 分流（PLACE / QUEUE）✓
-# 基地 / 英雄的白板也在这个目录，它们两个类型都不是，自动被排除。
-const UNIT_DIR := "res://data/units/"
+# （UNIT_DIR 死常量已删 ✓ 2026-10-25 —— 按钮已改为按 builds 能力驱动 ✓）
 
 @onready var panel: Control = get_node_or_null("Panel")
 @onready var tower_grid: GridContainer = get_node_or_null("Panel/Box/TowerGrid")
