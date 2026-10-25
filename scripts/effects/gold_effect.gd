@@ -14,12 +14,15 @@ enum GoldMode { FLAT, PERCENT }
 @export var gold_amount: int = 10          # FLAT：直接加这么多
 @export var gold_percent: float = 0.1      # PERCENT：按**当前金币**的百分比（0.1 = 加 10%）
 
-func execute(_ctx: Dictionary) -> Dictionary:
+func execute(ctx: Dictionary) -> Dictionary:
+	# 【解耦 · 2026-10-25】按 ctx 解析归属玩家 ✓（原来硬连 GameManager.players[0] ✗ 多人结算错人 ✗）
+	var p = ActionRunner.player_of(ctx)
+	if p == null:
+		return {"ok": false, "reason": "no_player", "gold": 0}
 	var gain: int = gold_amount
 	if gold_mode == GoldMode.PERCENT:
-		var cur: int = int(GameManager.players[0].gold) if GameManager.players.has(0) else 0
-		gain = int(round(float(cur) * gold_percent))
+		gain = int(round(float(p.gold) * gold_percent))
 	if gain <= 0:
 		return {"ok": false, "reason": "zero", "gold": 0}
-	GameManager.add_gold(gain)
+	GameManager.add_gold_for(p.peer_id, gain)
 	return {"ok": true, "gold": gain, "mode": gold_mode}

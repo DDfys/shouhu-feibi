@@ -10,10 +10,11 @@ extends ActionEffect
 @export var counter_name: String = "荣光"   # 计数器名 ✓（荣光 / 旧部 / 武道造诣 / 刷新次数 ✓）
 @export var amount: int = 1                  # 每次加多少 ✓
 
-func execute(_ctx: Dictionary) -> Dictionary:
+func execute(ctx: Dictionary) -> Dictionary:
 	if counter_name == "" or amount == 0:
 		return {"ok": false, "reason": "empty"}
-	var p := GameManager.get_local_player()
+	# 【解耦 · 2026-10-25】按 ctx 解析归属玩家 ✓（原来直连 get_local_player() ✗）
+	var p = ActionRunner.player_of(ctx)
 	if p == null or p.talent_slot == null:
 		return {"ok": false, "reason": "no_player"}
 	p.talent_slot.add_counter(counter_name, amount)

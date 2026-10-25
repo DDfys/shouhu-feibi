@@ -12,10 +12,11 @@ extends ActionEffect
 @export var card_ids: Array[String] = []    # 要加入池的卡 id ✓（空则什么都不做 ✓）
 @export var random_one: bool = false       # 多个 id 时：只随机加**一个** ✓（false = 全部加 ✓）
 
-func execute(_ctx: Dictionary) -> Dictionary:
+func execute(ctx: Dictionary) -> Dictionary:
 	if card_ids.is_empty():
 		return {"ok": false, "reason": "no_card_ids"}
-	var p := GameManager.get_local_player()
+	# 【解耦 · 2026-10-25】按 ctx 解析归属玩家 ✓（原来直连 get_local_player() ✗）
+	var p = ActionRunner.player_of(ctx)
 	if p == null or p.pool == null:
 		return {"ok": false, "reason": "no_player"}
 	var ids: Array = card_ids.duplicate()

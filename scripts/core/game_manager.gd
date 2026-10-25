@@ -289,9 +289,13 @@ func refresh_unlocks_all(event: String = "acquire") -> Array[CardData]:
 # 【批 34-F】获得一张天赋卡的**唯一核心入口** ✓（抽卡选卡 / 效果给卡 / 复制 都走这里 ✓）
 #   ⚠️ 不进池 ✓ —— add_card 直接进已拥有 ✓（用户规则：效果给的卡不经过池子 ✓）
 func grant_card(card: CardData) -> bool:
+	return grant_card_for(LOCAL_PEER_ID, card)
+
+# 【解耦 · 2026-10-25】按玩家给卡 ✓（效果结算按归属玩家走这里 ✓ grant_card 是它的本地玩家快捷入口 ✓）
+func grant_card_for(peer_id: int, card: CardData) -> bool:
 	if card == null:
 		return false
-	var p := get_local_player()
+	var p: PlayerData = players.get(peer_id)
 	if p == null or p.talent_slot == null:
 		return false
 	if not p.talent_slot.add_card(card):
@@ -299,7 +303,8 @@ func grant_card(card: CardData) -> bool:
 	# 【批 6.26】**诊断** ✓：用户报「一次给了 10 张绝世」✗ 但 `GrantCardEffect` 的打印没出现 ✗
 	#   → 说明是**另一个调用者** ✓ 这里打调用栈 ✓ 下次复现把这几行发我 ✓
 	print("【grant_card】", card.card_name, " | 栈：", get_stack().slice(0, 4))
-	EventBus.card_drawn.emit(card)
+	if peer_id == LOCAL_PEER_ID:
+		EventBus.card_drawn.emit(card)
 	# 【批 34-H】**卡身动作**在「获得时」执行 ✓（例：破碎虚空「获取后将问道长生加入卡池」✓）
 	if card.actions != null and not card.actions.is_empty():
 		for a in card.actions:
@@ -394,11 +399,17 @@ func set_player_ready(peer_id: int = -1) -> bool:
 
 # 增加金币（波次结算、击杀掉落时调用）
 func add_gold(amount: int) -> void:
-	var p := get_local_player()
-	if p == null:
+	add_gold_for(LOCAL_PEER_ID, amount)
+
+# 【解耦 · 2026-10-25】按玩家加金币 ✓（效果结算走它：按 ActionRunner.owner_peer_of 解析归属 ✓）
+#   只有本地玩家的余额变化才发 gold_changed ✓（UI 只显示本地玩家 ✓ 远端玩家不发 ✗）
+func add_gold_for(peer_id: int, amount: int) -> void:
+	var p: PlayerData = players.get(peer_id)
+	if p == null or amount == 0:
 		return
 	p.gold += amount
-	EventBus.gold_changed.emit(p.gold)
+	if peer_id == LOCAL_PEER_ID:
+		EventBus.gold_changed.emit(p.gold)
 
 # 「扣钱 + 出 5 张候选」的唯一入口。
 #   钱不够 / 卡池为空 → 返回空数组，且**一分钱都不扣**。

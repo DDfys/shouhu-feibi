@@ -23,3 +23,28 @@ static func run_all(actions: Array, ctx: Dictionary) -> Array:
 			continue
 		out.append(a.execute(ctx))
 	return out
+
+# ---------- 【解耦 · 2026-10-25】效果结算的**归属玩家解析**唯一入口 ----------
+# 效果不要再直连 GameManager.get_local_player() / players[0] ✗ —— 多人会结算到错误玩家 ✗。
+# 优先级：ctx 显式 owner_peer_id → caster 的归属（unit_owner_id() / hero_progress / owner 字段）→ 本地玩家兜底。
+# 单机下恒解析为本地玩家 ✓（行为零变化 ✓）。
+static func owner_peer_of(ctx: Dictionary) -> int:
+	if ctx != null:
+		var explicit = ctx.get("owner_peer_id")
+		if explicit != null and int(explicit) >= 0:
+			return int(explicit)
+		var caster = ctx.get("caster")
+		if caster != null and is_instance_valid(caster):
+			if caster.has_method("unit_owner_id"):
+				return int(caster.unit_owner_id())
+			var hp = caster.get("hero_progress")
+			if hp != null and "owner_peer_id" in hp:
+				return int(hp.owner_peer_id)
+			for f in ["owner_peer_id", "peer_id"]:
+				var v = caster.get(f)
+				if v != null:
+					return int(v)
+	return GameManager.LOCAL_PEER_ID
+
+static func player_of(ctx: Dictionary):
+	return GameManager.players.get(owner_peer_of(ctx))

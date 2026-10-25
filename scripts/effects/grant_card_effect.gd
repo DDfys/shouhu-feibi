@@ -37,38 +37,40 @@ enum RarityMode {
 @export var exclude_entry: bool = true          # 排除入口卡（`非入口` ✓）
 @export var talent_cap_bonus: int = 0           # 获得时天赋上限 +N ✓（破碎虚空 ✓）
 
-func execute(_ctx: Dictionary) -> Dictionary:
+func execute(ctx: Dictionary) -> Dictionary:
+	# 【解耦 · 2026-10-25】按 ctx 解析归属玩家并穿透到各筛选 ✓（原来全程硬连本地玩家 ✗）
+	var owner = ActionRunner.player_of(ctx)
+	var owner_pid: int = GameManager.LOCAL_PEER_ID if owner == null else int(owner.peer_id)
 	var gained: Array = []
 	for i in range(maxi(1, count)):
-		var card: CardData = _pick_one()
+		var card: CardData = _pick_one(owner)
 		if card == null:
 			break
-		if GameManager.grant_card(card):
+		if GameManager.grant_card_for(owner_pid, card):
 			gained.append(card)
 	if gained.is_empty():
 		return {"ok": false, "reason": "no_candidate", "got": 0}
-	if talent_cap_bonus != 0:
-		var p := GameManager.get_local_player()
-		if p != null and p.talent_slot != null:
-			p.talent_slot.bonus_slots += talent_cap_bonus   # 批 34-M：加到 bonus_slots ✓ 不动 max_slots ✓
+	if talent_cap_bonus != 0 and owner != null and owner.talent_slot != null:
+		owner.talent_slot.bonus_slots += talent_cap_bonus   # 批 34-M：加到 bonus_slots ✓ 不动 max_slots ✓
 	var names: Array = []
 	for c in gained:
 		names.append(c.card_name)
 	print("【获得天赋卡】", names, "（来源 ", source, "）")
 	return {"ok": true, "got": gained.size(), "cards": names}
 
-# 挑一张 ✓ 挑不到返回 null ✓
-func _pick_one() -> CardData:
+# 挑一张 ✓ 挑不到返回 null ✓（owner = 归属玩家，可能为 null → 内部退回本地玩家 ✓）
+func _pick_one(owner) -> CardData:
 	var pool: Array = []
+	var owner_pid: int = GameManager.LOCAL_PEER_ID if owner == null else int(owner.peer_id)
 	match source:
 		Source.OWNED_SELF:
-			pool = _owned_of(GameManager.LOCAL_PEER_ID)
+			pool = _owned_of(owner_pid)
 		Source.OWNED_TEAM:
-			pool = _owned_others()
+			pool = _owned_others(owner_pid)
 			if pool.is_empty():
-				pool = _owned_of(GameManager.LOCAL_PEER_ID)   # 单机退化为自己 ✓ 用户拍板 ✓
+				pool = _owned_of(owner_pid)   # 单机退化为自己 ✓ 用户拍板 ✓
 		_:
-			pool = _library()
+			pool = _library(owner)
 	if pool.is_empty():
 		return null
 	# 稀有度加权（只在 LIBRARY 有意义 ✓）
@@ -92,13 +94,13 @@ func _pick_one() -> CardData:
 			return Rng.pick(ex)
 	return Rng.pick(pool)
 
-func _library() -> Array:
+func _library(owner) -> Array:
 	var out: Array = []
-	var p := GameManager.get_local_player()
+	var p = owner if owner != null else GameManager.get_local_player()
 	if p == null or p.pool == null:
 		return out
 	for c in p.pool.all_cards:
-		if _passes(c):
+		if _passes(c, p):
 			out.append(c)
 	return out
 
@@ -108,22 +110,23 @@ func _owned_of(peer_id: int) -> Array:
 	if p == null or p.talent_slot == null:
 		return out
 	for c in p.talent_slot.cards + p.talent_slot.removed_cards:
-		if _passes(c):
+		if _passes(c, p):
 			out.append(c)
 	return out
 
 # 队友（**不含自己** ✓）；单机时为空 ✓ → 调用方退化 ✓
-func _owned_others() -> Array:
+func _owned_others(owner_pid: int) -> Array:
 	var out: Array = []
 	for pid in GameManager.players.keys():
-		if pid == GameManager.LOCAL_PEER_ID:
+		if int(pid) == owner_pid:
 			continue
 		for c in _owned_of(int(pid)):
 			out.append(c)
 	return out
 
 # 过滤：词条 / 名字 / 已拥有 / 入口卡 ✓
-func _passes(c: CardData) -> bool:
+#   owner 为可选（【解耦 · 2026-10-25】）：传了按它查已拥有 ✓ 没传退回本地玩家 ✓（兼容直接调用 ✓）
+func _passes(c: CardData, owner = null) -> bool:
 	if c == null:
 		return false
 	if tag_filter != "" and not c.tags.has(tag_filter):
@@ -133,7 +136,7 @@ func _passes(c: CardData) -> bool:
 	if exclude_entry and c.unlock_rule != null and c.unlock_rule.kind == UnlockRule.Kind.START:
 		return false
 	if exclude_owned:
-		var p := GameManager.get_local_player()
+		var p = owner if owner != null else GameManager.get_local_player()
 		if p != null and p.talent_slot != null and p.talent_slot.ever_owned.has(c.id):
 			return false
 	return true
