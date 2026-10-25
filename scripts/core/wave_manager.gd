@@ -123,7 +123,7 @@ func tick(delta: float) -> void:
 # **基地被毁不再等于断粮**：游侠模式照拿（第八刀）。
 func _on_wave_cleared() -> void:
 	EventBus.wave_cleared.emit(wave_index)
-	_grant_wave_gold()
+	grant_wave_gold()
 	_wave_enemies.clear()
 	if wave_index >= TOTAL_WAVES:
 		finished = true
@@ -133,7 +133,8 @@ func _on_wave_cleared() -> void:
 
 # 【批 5 · 2026-10-24】基地已改成**无敌出兵点** ✓ 游侠模式**废除** ✗
 #   → 「存活」= **非观战者** ✓（不再看 base_alive ✗ 它现在恒为 true ✓ 字段保留只为兼容 ✓）
-func _grant_wave_gold() -> void:
+# 【解耦 · 2026-10-25 蓝图B 前置】升公开 ✓ —— 自检直调结算入口 ✓
+func grant_wave_gold() -> void:
 	for pid in GameManager.players.keys():
 		var p = GameManager.players[pid]
 		if p != null and not p.is_spectating:
@@ -148,6 +149,10 @@ func alive_in_wave() -> int:
 		if is_instance_valid(e):
 			n += 1
 	return n
+
+# 【解耦 · 2026-10-25 蓝图B 前置】本波怪清单的**只读视图** ✓ —— 自检不再直读私有字段 _wave_enemies ✗
+func wave_enemies() -> Array:
+	return _wave_enemies
 
 # 【批 1】本波剩余敌人数 ✓（回合失败扣血公式要用：敌人存活 ×1 + 波数 ✓）
 func alive_enemy_count() -> int:

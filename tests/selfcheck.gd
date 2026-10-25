@@ -366,7 +366,7 @@ func _dmg(base: float, caster) -> float:
 
 func _fresh(data: HeroData) -> Dictionary:
 	_pid += 1
-	GameManager.players[_pid] = GameManager._create_player(_pid)
+	GameManager.players[_pid] = GameManager.create_player(_pid)
 	GameManager.players[_pid].base_alive = true
 	var prog := HeroProgress.new()
 	prog.hero_data = data
@@ -525,7 +525,7 @@ func _reset_between_runs() -> void:
 	await get_tree().process_frame
 	DebugSwitches.reset_all()
 	GameManager.players.clear()
-	GameManager.players[GameManager.LOCAL_PEER_ID] = GameManager._create_player(GameManager.LOCAL_PEER_ID)
+	GameManager.players[GameManager.LOCAL_PEER_ID] = GameManager.create_player(GameManager.LOCAL_PEER_ID)
 	GameManager.formations.clear()
 	GameManager.wave_manager = WaveManager.new()   # 上一遍的波次进度不能带进下一遍
 	GameManager.build_manager = BuildManager.new()
@@ -774,7 +774,7 @@ func run() -> Dictionary:
 	P0.base_alive = false
 	P0.is_in_ranger_mode = true
 	var g4_before: int = P0.gold
-	GameManager.wave_manager._grant_wave_gold()
+	GameManager.wave_manager.grant_wave_gold()
 	_chk("G4 游侠模式仍拿波次结算金币（+5000）", P0.gold == g4_before + WaveManager.WAVE_CLEAR_GOLD)
 
 	# ---------- E 敌方单位（战斗层第一 / 二刀）----------
@@ -2257,7 +2257,7 @@ func run() -> Dictionary:
 	var r_cleared_cb := func(w: int) -> void:
 		r_cleared.append(w)
 	EventBus.wave_cleared.connect(r_cleared_cb)
-	for e in r_wm._wave_enemies:
+	for e in r_wm.wave_enemies():
 		if is_instance_valid(e):
 			e.take_damage(99999999.0)
 	# 【捕获时机】必须在杀完之后 —— 击杀本身也掉金币（o_enemy.gold_drop = 5 × 5 只 = +25），
@@ -2280,7 +2280,7 @@ func run() -> Dictionary:
 	EventBus.game_victory.connect(r_victory_cb)
 	r_wm.wave_index = WaveManager.TOTAL_WAVES - 1     # 下一波就是第 30 波
 	r_wm.start_next_wave()
-	for e in r_wm._wave_enemies:
+	for e in r_wm.wave_enemies():
 		if is_instance_valid(e):
 			e.take_damage(99999999.0)
 	for i in range(40):
@@ -3180,7 +3180,7 @@ func run() -> Dictionary:
 	#   修法是 hp_ratio 在 max_hp <= 0 时返回 **1.0**（「还没算出血量」不是「濒死」）。
 	#   这里用**先塞卡、后建身体**的顺序把那个瞬间固定复现出来。
 	_pid += 1
-	GameManager.players[_pid] = GameManager._create_player(_pid)
+	GameManager.players[_pid] = GameManager.create_player(_pid)
 	GameManager.players[_pid].base_alive = true
 	GameManager.players[_pid].talent_slot.add_card(load("res://data/cards/test_cond_atk.tres"))
 	var y19_prog := HeroProgress.new()
@@ -3765,7 +3765,7 @@ func run() -> Dictionary:
 		z21_counts == [2, 3, 4, 5] and z_act_book.level_of(1) == 4)
 	print("     Z21 各等级数量=", z21_counts, " 当前等级=", z_act_book.level_of(1))
 
-	# Z22 召唤物**不进**本波清除判定（WaveManager._wave_enemies 只装 spawn_wave 返回的怪）
+	# Z22 召唤物**不进**本波清除判定（WaveManager.wave_enemies() 只装 spawn_wave 返回的怪）
 	var z22_gate := SpawnGate.new()
 	z22_gate.enemy_data = z_target_data
 	z3_world.add_child(z22_gate)
@@ -3773,7 +3773,7 @@ func run() -> Dictionary:
 	var z22_wm := WaveManager.new()
 	z22_wm.bind_gate(z22_gate)
 	z22_wm.start_next_wave()
-	var z22_wave: Array = z22_wm._wave_enemies.duplicate()   # 自检直接读内部列表（私有；见注释）
+	var z22_wave: Array = z22_wm.wave_enemies().duplicate()   # 自检直接读内部列表（私有；见注释）
 	var z22_alive0: int = z22_wm.alive_in_wave()
 	z_act_prog.skill_points = 8
 	z_act_hero.learn_skill_slot(1)                            # 已满级 → 数量仍为 5
@@ -5301,7 +5301,7 @@ func run() -> Dictionary:
 	# Z64 卡先到、英雄后到：也只在英雄第一次见到它时执行一次
 	_pid += 1
 	var z64_pid: int = _pid
-	GameManager.players[z64_pid] = GameManager._create_player(z64_pid)
+	GameManager.players[z64_pid] = GameManager.create_player(z64_pid)
 	GameManager.players[z64_pid].base_alive = true
 	var z64_card := CardData.new()
 	z64_card.id = "z64_action_card"
@@ -5508,7 +5508,7 @@ func run() -> Dictionary:
 	# Z69 基地接属性层：容器 / stats / units_all 都在，**BASE 卡与光环真的生效**（改之前这两条都是死的）
 	_pid += 1
 	var z69_pid: int = _pid
-	GameManager.players[z69_pid] = GameManager._create_player(z69_pid)
+	GameManager.players[z69_pid] = GameManager.create_player(z69_pid)
 	GameManager.players[z69_pid].base_alive = true
 	var z69_white: UnitData = load("res://data/units/test_base.tres")
 	var z69_card := CardData.new()
@@ -8032,9 +8032,9 @@ func run() -> Dictionary:
 	pt1.player_hp = 500
 	_chk("P102 玩家生命值无上限（可以超过 100）", pt1.player_hp == 500)
 	pt1.player_hp = 100
-	GameManager._damage_player(0, 30)
+	GameManager.damage_player(0, 30)
 	_chk("P103 扣血 100 - 30 = 70", pt1.player_hp == 70)
-	GameManager._damage_player(0, 999)
+	GameManager.damage_player(0, 999)
 	_chk("P104 扣到 0（不出现负数）且 is_defeated() 为 true", pt1.player_hp == 0 and pt1.is_defeated())
 	pt1.player_hp = PlayerData.PLAYER_HP_INITIAL   # 还原 ✓ 不影响后续检查
 	print("     P101–P104 血量已还原=", pt1.player_hp)
@@ -8061,7 +8061,7 @@ func run() -> Dictionary:
 	_chk("P201 准备就绪（单机只剩自己）→ 立刻开下一波", pb_ok1)
 	# ② 多人：加一个没准备的玩家 → 不该开波 ✓
 	var pb_pid := 990301
-	GameManager.players[pb_pid] = GameManager._create_player(pb_pid)
+	GameManager.players[pb_pid] = GameManager.create_player(pb_pid)
 	pb_wm.begin_prep()
 	GameManager.set_player_ready()
 	var pb_ok2: bool = pb_wm.in_prep \
@@ -8795,7 +8795,7 @@ func run() -> Dictionary:
 	await get_tree().physics_frame
 	var w3_normal := 0
 	var w3_boss := 0
-	for e in w_wm._wave_enemies:
+	for e in w_wm.wave_enemies():
 		if not is_instance_valid(e):
 			continue
 		if e.enemy_data != null and e.enemy_data.tier == EnemyData.EnemyTier.BOSS:
@@ -8814,7 +8814,7 @@ func run() -> Dictionary:
 	# 【清场必须在 W4 之前】W3 的 Boss 还活着 → HUD 的血条本来就该显示着，
 	# W4 的"初始隐藏"就会假失败（首跑踩到：初始隐藏=false、掉血后文本还是 W3 那只的血）。
 	# 全部打死 → boss_died → HUD 收起血条，W4 才有一个干净的起点。
-	for e in w_wm._wave_enemies:
+	for e in w_wm.wave_enemies():
 		if is_instance_valid(e):
 			e.take_damage(999999999.0)
 	await get_tree().process_frame

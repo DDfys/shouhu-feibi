@@ -34,7 +34,7 @@ func _ready() -> void:
 	hero_states = HeroStateTracker.new()
 	hero_states.name = "HeroStateTracker"
 	add_child(hero_states)
-	players[LOCAL_PEER_ID] = _create_player(LOCAL_PEER_ID)
+	players[LOCAL_PEER_ID] = create_player(LOCAL_PEER_ID)
 
 	# RefCounted 没有 name 属性，不要给它取名。
 	wave_manager = WaveManager.new()
@@ -118,17 +118,18 @@ func apply_round_failure(cause: String) -> void:
 	if boss_round:
 		# Boss 回合失败 → **所有玩家各扣「波数」** ✓（用户 ✓）
 		for pid in players.keys():
-			_damage_player(int(pid), wave)
+			damage_player(int(pid), wave)
 	else:
 		# 普通回合失败 → **只扣自己** ✓（单机 = 本地玩家；多人归属细化留批 3 ✓）
-		_damage_player(LOCAL_PEER_ID, enemy_alive + wave)
+		damage_player(LOCAL_PEER_ID, enemy_alive + wave)
 	print("【回合失败】第 ", wave, " 波 cause=", cause, " 敌人存活=", enemy_alive, " boss回合=", boss_round)
 	on_round_end("round_failed")   # 【批 4】清场 + 复原 ✓
 	EventBus.round_failed.emit(wave, cause)
 	wave_manager.on_round_failed()
 	_check_game_over()
 
-func _damage_player(peer_id: int, amount: int) -> void:
+# 【解耦 · 2026-10-25 蓝图B 前置】升公开 ✓ —— 玩家扣血的合法操作点（自检直用 ✓ 联机伤害入口 ✓）
+func damage_player(peer_id: int, amount: int) -> void:
 	var p: PlayerData = players.get(peer_id)
 	if p == null:
 		return
@@ -333,7 +334,8 @@ func distribute_exp(amount: int, center: Vector2) -> void:
 			h.add_exp(int(round(float(amount) * exp_mult)))
 
 # 建一个玩家的对局数据。开局金币从 Economy.STARTING_GOLD 取（数值不在这里硬编码）。
-func _create_player(peer_id: int) -> PlayerData:
+# 【解耦 · 2026-10-25 蓝图B 前置】升公开 ✓ —— 自检/多人扩位都要建玩家 ✓ 它本就是合法 API ✗ 不是实现细节 ✗
+func create_player(peer_id: int) -> PlayerData:
 	var p := PlayerData.new()
 	p.peer_id = peer_id
 	p.gold = Economy.STARTING_GOLD
