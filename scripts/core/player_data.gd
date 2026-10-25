@@ -34,3 +34,44 @@ func can_build() -> bool:
 # 该玩家是否已被击败 ✓（= 游戏失败判定依据 ✓）
 func is_defeated() -> bool:
 	return player_hp <= 0
+
+# ---------- 【解耦 · 2026-10-25 蓝图B 第二刀】抽卡 / 刷新交易（每玩家一份 ✓ 联机天然正确 ✓）----------
+# 交易规则（可抽判定 / 免费次数 / 扣钱）的**唯一出处**搬到这里 ✓ GameManager 只做本地玩家转发 + 广播 ✓
+
+# 「能不能抽」必须看**可抽取**（已解锁 − 曾拥有 ✓）✗ 直接看 unlocked_cards 会误判 ✗
+func try_draw(cost: int, luck: float) -> Array[CardData]:
+	if pool == null or talent_slot == null or not pool.has_available(talent_slot):
+		return []
+	if not spend(cost):
+		return []
+	return pool.draw_five(talent_slot, luck)
+
+# 【批 34-S】**刷新**（用户表：`每回合+1刷新次数` ✓）—— ㉠ 免费次数优先 ✓ ㉡ 没免费次数 → 扣金币 ✓
+func try_refresh(cost: int, luck: float) -> Array[CardData]:
+	if pool == null or talent_slot == null:
+		return []
+	if not pool.has_available(talent_slot):
+		return []
+	if talent_slot.get_counter("刷新次数") > 0:
+		talent_slot.add_counter("刷新次数", -1)
+		print("【免费刷新】剩余 ", talent_slot.get_counter("刷新次数"), " 次")
+		return pool.draw_five(talent_slot, luck)
+	if not spend(cost):
+		return []
+	return pool.draw_five(talent_slot, luck)
+
+func free_refresh_count() -> int:
+	return 0 if talent_slot == null else talent_slot.get_counter("刷新次数")
+
+func can_afford_draw() -> bool:
+	return gold >= Economy.DRAW_COST
+
+func can_afford_refresh() -> bool:
+	return free_refresh_count() > 0 or gold >= Economy.REFRESH_COST
+
+# 扣本玩家的钱 ✓（**不发信号** ✗ —— 本地玩家余额广播归 GameManager ✓ 每玩家独立后信号语义才正确 ✓）
+func spend(amount: int) -> bool:
+	if gold >= amount:
+		gold -= amount
+		return true
+	return false

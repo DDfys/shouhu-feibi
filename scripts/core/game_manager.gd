@@ -295,15 +295,15 @@ func add_gold_for(peer_id: int, amount: int) -> void:
 	if peer_id == LOCAL_PEER_ID:
 		EventBus.gold_changed.emit(p.gold)
 
-# 【解耦 · 2026-10-25】UI 置灰用的**纯查询** ✓ —— 费用/免费次数规则的唯一来源 ✓
+# 【解耦 · 2026-10-25】UI 置灰用的**纯查询** ✓ —— 费用/免费次数规则的唯一来源在 PlayerData ✓
 #   UI 不再自己复写 `gold < Economy.X` 这类表达式（双轨判定 ✗ 核心改规则 UI 就分叉 ✗）
 func can_afford_draw() -> bool:
 	var p := get_local_player()
-	return p != null and p.gold >= Economy.DRAW_COST
+	return p != null and p.can_afford_draw()
 
 func can_afford_refresh() -> bool:
 	var p := get_local_player()
-	return p != null and (free_refresh_count() > 0 or p.gold >= Economy.REFRESH_COST)
+	return p != null and p.can_afford_refresh()
 
 # 【解耦 · 2026-10-25】实体命令的统一入口 ✓ —— UI 只传意图 ✗ 不再直调单位方法 ✗
 #   （联机 / 录像回放将来在这里收口 ✓ 实现仍在单位侧 ✓ 钱仍走 spend_gold/add_gold ✓）
@@ -322,18 +322,18 @@ func learn_skill_slot(hero, slot: int) -> Dictionary:
 		return {"ok": false, "reason": "no_hero"}
 	return hero.learn_skill_slot(slot)
 
-# 「扣钱 + 出 5 张候选」的唯一入口。
-#   钱不够 / 卡池为空 → 返回空数组，且**一分钱都不扣**。
+# 「扣钱 + 出 5 张候选」的本地玩家入口。
 #   注意它**只管这一笔交易**，不管"现在能不能抽"——那是 draw_panel 的状态机（IDLE / CHOOSING）。
-#   把这个入口收到这里，是为了让费用判定不散落在 UI 里（ARCHITECTURE 第三章：UI 不碰核心逻辑）。
+#   【解耦 · 2026-10-25 蓝图B 第二刀】交易规则搬到 PlayerData.try_draw ✓ 这里只做本地转发 +
+#   **本地玩家**的余额广播（原 spend_gold 的信号行为 ✓ 钱没变就不发 ✓ 免费刷新不多发 ✓）
 func try_draw(cost: int) -> Array[CardData]:
 	var p := get_local_player()
-	# 【批 34-F】判「能不能抽」必须看**可抽取**（已解锁 − 曾拥有）✓ 直接看 unlocked_cards 会误判 ✗
-	if p == null or p.pool == null or p.talent_slot == null or not p.pool.has_available(p.talent_slot):
+	if p == null:
 		return []
-	if not spend_gold(cost):
-		return []
-	var cards: Array[CardData] = p.pool.draw_five(p.talent_slot, _local_luck())
+	var before: int = p.gold
+	var cards: Array[CardData] = p.try_draw(cost, _local_luck())
+	if p.gold != before:
+		EventBus.gold_changed.emit(p.gold)
 	return cards
 
 # 【批 34-M】本地英雄的幸运 ✓（影响 SP/EX 出现率 ✓）
@@ -362,29 +362,21 @@ func _local_luck() -> float:
 				return float(h.luck())
 	return 0.0
 
-# 【批 34-S】**刷新**的唯一核心入口 ✓（用户表：`每回合+1刷新次数` ✓）
-#   ㉠ **免费次数优先** ✓（`TalentSlot.counters["刷新次数"]` ✓ 用掉一个 ✓ 不扣金币 ✓）
-#   ㉡ 没免费次数 → 走原来的扣金币 ✓（行为与之前完全一致 ✓ 零迁移 ✓）
+# 【批 34-S】**刷新**的本地玩家入口（免费次数优先 ✓）—— 规则在 PlayerData.try_refresh ✓
 func try_refresh(cost: int) -> Array[CardData]:
 	var p := get_local_player()
-	if p == null or p.pool == null or p.talent_slot == null:
+	if p == null:
 		return []
-	if not p.pool.has_available(p.talent_slot):
-		return []
-	if p.talent_slot.get_counter("刷新次数") > 0:
-		p.talent_slot.add_counter("刷新次数", -1)
-		print("【免费刷新】剩余 ", p.talent_slot.get_counter("刷新次数"), " 次")
-		return p.pool.draw_five(p.talent_slot, _local_luck())
-	if not spend_gold(cost):
-		return []
-	return p.pool.draw_five(p.talent_slot, _local_luck())
+	var before: int = p.gold
+	var cards: Array[CardData] = p.try_refresh(cost, _local_luck())
+	if p.gold != before:
+		EventBus.gold_changed.emit(p.gold)
+	return cards
 
 # 【批 34-S】免费刷新剩余次数 ✓（UI 显示用 ✓）
 func free_refresh_count() -> int:
 	var p := get_local_player()
-	if p == null or p.talent_slot == null:
-		return 0
-	return p.talent_slot.get_counter("刷新次数")
+	return 0 if p == null else p.free_refresh_count()
 
 # 消耗金币（抽卡、刷新、建造时调用）
 func spend_gold(amount: int) -> bool:
