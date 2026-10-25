@@ -80,8 +80,7 @@ selection_box_path = NodePath("World/SelectionBox")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=21689167]
 
-[node name="DrawPanel" parent="UILayer" unique_id=1452321109 node_paths=PackedStringArray("talent_panel") instance=ExtResource("2_0wfyh")]
-talent_panel = NodePath("../TalentPanel")
+[node name="DrawPanel" parent="UILayer" unique_id=1452321109 instance=ExtResource("2_0wfyh")]
 
 [node name="TalentButton" type="Button" parent="UILayer/DrawPanel" unique_id=2126299795]
 custom_maximum_size = Vector2(800, 500)

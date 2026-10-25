@@ -411,6 +411,16 @@ func add_gold_for(peer_id: int, amount: int) -> void:
 	if peer_id == LOCAL_PEER_ID:
 		EventBus.gold_changed.emit(p.gold)
 
+# 【解耦 · 2026-10-25】UI 置灰用的**纯查询** ✓ —— 费用/免费次数规则的唯一来源 ✓
+#   UI 不再自己复写 `gold < Economy.X` 这类表达式（双轨判定 ✗ 核心改规则 UI 就分叉 ✗）
+func can_afford_draw() -> bool:
+	var p := get_local_player()
+	return p != null and p.gold >= Economy.DRAW_COST
+
+func can_afford_refresh() -> bool:
+	var p := get_local_player()
+	return p != null and (free_refresh_count() > 0 or p.gold >= Economy.REFRESH_COST)
+
 # 「扣钱 + 出 5 张候选」的唯一入口。
 #   钱不够 / 卡池为空 → 返回空数组，且**一分钱都不扣**。
 #   注意它**只管这一笔交易**，不管"现在能不能抽"——那是 draw_panel 的状态机（IDLE / CHOOSING）。

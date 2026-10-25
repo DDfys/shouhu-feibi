@@ -15,7 +15,7 @@ enum DrawState { IDLE, CHOOSING }
 @onready var card_container: HBoxContainer = $CardContainer
 @onready var draw_button: Button = $DrawButton
 @onready var refresh_button: Button = $RefreshButton
-@export var talent_panel: CanvasLayer  # 用来接收天赋面板的引用
+# 【解耦 · 2026-10-25】talent_panel 引用已删 ✓ —— 开关天赋页改发 EventBus.ui_overlay_toggle_requested ✗ 不再点对点直连 ✗
 
 # 【U5·用户拍板】抽卡 5 选一**没有详情浮窗** —— 卡面自己就把详情显示全了 ✓（参考老项目 ✓）
 #   （保留一个同名成员便于自检断言「这里确实没有浮窗」✓ 永远是 null ✓）
@@ -80,14 +80,13 @@ func _on_talent_slot_updated(_cards: Array) -> void:
 
 # 按钮状态：阶段不对 或 钱不够 → 禁用。两个按钮**不可能同时可用**。
 func _update_button_state() -> void:
-	var gold_now: int = GameManager.gold
 	# ⚠️ **不要用 `_state != IDLE` 禁用抽卡按钮** ✗ —— 用户报「抽卡后点隐藏就再也打不开」✗：
 	#   抽完卡状态是 CHOOSING ✓ 按钮被禁用 ✓ → 下面 `_on_draw_button_pressed` 里那段
 	#   「已有候选 → 重新打开（不再扣钱）」的代码**永远执行不到** ✗
 	#   → 只有「空闲且钱不够」才禁用 ✓；选卡中（CHOOSING）必须**可点**（免费重开 ✓）
-	draw_button.disabled = _state == DrawState.IDLE and gold_now < Economy.DRAW_COST
-	# 【批 34-S】有免费次数时**不需要金币** ✓
-	refresh_button.disabled = _state != DrawState.CHOOSING or (GameManager.free_refresh_count() <= 0 and gold_now < Economy.REFRESH_COST)
+	# 【解耦 · 2026-10-25】可负担性走核心纯查询 ✓（费用/免费次数规则不再在 UI 复写一份 ✗ 双轨判定 ✗）
+	draw_button.disabled = _state == DrawState.IDLE and not GameManager.can_afford_draw()
+	refresh_button.disabled = _state != DrawState.CHOOSING or not GameManager.can_afford_refresh()
 	refresh_button.text = _refresh_button_text()
 	# 【U4·用户拍板】刷新 / 隐藏 / 候选卡**只在抽卡 5 选 1 界面出现** ✓ 不常驻显示 ✓（照老项目）
 	#   没在选卡时：只留「抽卡」入口按钮 ✓
@@ -287,7 +286,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_talent_button_pressed() -> void:
 	_toggle_talent_panel()
 
-# 切换天赋面板显示（居中弹出，整体显隐）
+# 【解耦 · 2026-10-25】只发「切换请求」✓ —— 天赋页自己监听并翻转显隐（EventBus.ui_overlay_toggle_requested ✓）
 func _toggle_talent_panel() -> void:
-	if talent_panel:
-		talent_panel.visible = !talent_panel.visible
+	EventBus.ui_overlay_toggle_requested.emit("talent")

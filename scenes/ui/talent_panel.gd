@@ -36,6 +36,8 @@ func _ready() -> void:
 	# 【U6】切页后必须重算：**非当前页的容器尺寸是 0** ✗（天赋池那页没显示时量出来是 0 → 格子被压到下限 ✓）
 	tab_container.tab_changed.connect(_on_tab_changed)
 	close_btn.pressed.connect(_on_close_btn_pressed)
+	# 【解耦 · 2026-10-25】开关联走 EventBus ✓（draw_panel 的 T 键 / 「打开天赋」按钮只发请求 ✗ 不再点对点直连本面板 ✗）
+	EventBus.ui_overlay_toggle_requested.connect(_on_toggle_requested)
 
 # ---------- UI 编辑模式（U7 方案 C）----------
 # 天赋窗口本来就自己会拖（window_panel.gd ✓）→ 这里只把它登记进布局（可缩放 / 可重置 ✓）
@@ -54,6 +56,11 @@ func _build_tip() -> void:
 
 func _on_visibility_changed() -> void:
 	EventBus.ui_overlay_state_changed.emit("talent", visible)
+
+# 【解耦 · 2026-10-25】「打开/关闭天赋页」的请求入口 ✓（谁发都行：T 键 / 按钮 / 将来的快捷栏 ✓ 本面板自己翻转 ✓）
+func _on_toggle_requested(panel: String) -> void:
+	if panel == "talent":
+		visible = not visible
 
 # 同 DrawPanel：被销毁时补发关闭 ✓
 func _exit_tree() -> void:

@@ -91,5 +91,9 @@ signal ui_edit_mode_requested(open: bool)
 # 属性面板与技能·指令区在这期间**折叠**（隐藏 ✓），关闭后恢复 ✓（用户拍板 U9 ✓）
 signal ui_overlay_state_changed(kind: String, open: bool)
 
+# 【解耦 · 2026-10-25】「打开/关闭某个大界面」的**请求**信号 ✓ —— 请求方（T 键 / 按钮）只发面板名 ✗
+#   不再点对点直连目标面板的 visible ✗（谁开谁关由面板自己决定 ✓ 与 state_changed 的「广播事实」配对 ✓）
+signal ui_overlay_toggle_requested(panel: String)
+
 signal game_over()
 signal game_victory()
