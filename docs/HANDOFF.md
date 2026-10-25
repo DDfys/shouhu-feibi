@@ -2332,21 +2332,34 @@
 	- **git**：`b349d2c` 文档153 → `db00559` 卡池去重 → 文档数字校正 ✓
 
 155. **批 6.34（P0-1 台账 bug 修好 ✓ / UI8-UI9 修绿 ✓ → 375/375 首次全绿 ✓）**
-    - 🔍 **P0-1 定案依据**（用户跑的探针日志 ✓）：`[dbg_fire]` **尝试 10 次** ✗ 但 `[Hero] 触发` **只成功 2 次** ✓
-      → **不是「触发 10 次」** ✗ 是 **HeroA + HeroB 各触发 1 次** ✗ = **2 张**（前 8 次 `ActionRunner` 返回空 → 不记账 → 重试 = **设计如此** ✓）
-    - ✅ **根因**：台账 `fired_card_actions` 在 **`HeroProgress`（每英雄一份）** ✗ —— 但**卡是玩家的** ✓ → 两个英雄各给一次 ✗
-    - ✅ **修法**：
-      ① `TalentSlot`（玩家级）新增 `fired_card_actions` ✓（与 `ever_owned` / `counters` 同级 ✓）
-      ② `hero.gd` 新增 `_fired_card_actions()` ✓ → 从 `hero_progress.owner_peer_id` 找玩家 → 取 `talent_slot.fired_card_actions` ✓
-      ③ `HeroProgress.fired_card_actions` **改成只读转发属性** ✓（`get:` 返回玩家级那份 ✓）→ **自检 Z62~Z65 一行没改** ✓
-    - ✅ **UI8/UI9 长期红也修了** ✓：真因是自检设了 `unlock_all_for_tests` → 池里**没有真锁定卡** ✗ → `u8_locked = null` ✗
-      → 改成**临时摘一张「没拥有、没收容」的卡**制造锁定态 ✓ → 测完（UI9 之后）恢复 ✓
-      ⚠️ 踩坑 ✗：`CardTip.STATE_OWNED = 0`（枚举序 0/1/2/3 = 拥有/收容/锁定/可抽 ✓）—— 我先当成布尔值 ✗ 挑到已拥有的卡 ✗
-    - ⚠️ **类缓存陷阱（高频）** ✗：**每次 `--check-only` 都会重写 `.godot/global_script_class_cache.cfg`** ✗
-      → 解耦新建的 `TalentImporter`（`tools/talent_importer.gd`）**每次都被扫掉** ✗ → 自检直接 `SELFCHECK_BOOT_FAIL` ✗
-      → 临时方案：**跑完 check-only 后手工补一条缓存** ✓（`base=RefCounted` / `path=res://tools/talent_importer.gd` ✓）
-      → 根治建议 ✗：把 `class_name TalentImporter` 去掉，3 处调用方改 `const TalentImporter = preload(...)` ✓（未做 ✓）
-    - **自检 375/375 PASS** ✓（**首次零红** ✓）  git: `aade36f` P0-1 修复 → `73260cc` 文档 ✓
+	- 🔍 **P0-1 定案依据**（用户跑的探针日志 ✓）：`[dbg_fire]` **尝试 10 次** ✗ 但 `[Hero] 触发` **只成功 2 次** ✓
+	  → **不是「触发 10 次」** ✗ 是 **HeroA + HeroB 各触发 1 次** ✗ = **2 张**（前 8 次 `ActionRunner` 返回空 → 不记账 → 重试 = **设计如此** ✓）
+	- ✅ **根因**：台账 `fired_card_actions` 在 **`HeroProgress`（每英雄一份）** ✗ —— 但**卡是玩家的** ✓ → 两个英雄各给一次 ✗
+	- ✅ **修法**：
+	  ① `TalentSlot`（玩家级）新增 `fired_card_actions` ✓（与 `ever_owned` / `counters` 同级 ✓）
+	  ② `hero.gd` 新增 `_fired_card_actions()` ✓ → 从 `hero_progress.owner_peer_id` 找玩家 → 取 `talent_slot.fired_card_actions` ✓
+	  ③ `HeroProgress.fired_card_actions` **改成只读转发属性** ✓（`get:` 返回玩家级那份 ✓）→ **自检 Z62~Z65 一行没改** ✓
+	- ✅ **UI8/UI9 长期红也修了** ✓：真因是自检设了 `unlock_all_for_tests` → 池里**没有真锁定卡** ✗ → `u8_locked = null` ✗
+	  → 改成**临时摘一张「没拥有、没收容」的卡**制造锁定态 ✓ → 测完（UI9 之后）恢复 ✓
+	  ⚠️ 踩坑 ✗：`CardTip.STATE_OWNED = 0`（枚举序 0/1/2/3 = 拥有/收容/锁定/可抽 ✓）—— 我先当成布尔值 ✗ 挑到已拥有的卡 ✗
+	- ⚠️ **类缓存陷阱（高频）** ✗：**每次 `--check-only` 都会重写 `.godot/global_script_class_cache.cfg`** ✗
+	  → 解耦新建的 `TalentImporter`（`tools/talent_importer.gd`）**每次都被扫掉** ✗ → 自检直接 `SELFCHECK_BOOT_FAIL` ✗
+	  → 临时方案：**跑完 check-only 后手工补一条缓存** ✓（`base=RefCounted` / `path=res://tools/talent_importer.gd` ✓）
+	  → 根治建议 ✗：把 `class_name TalentImporter` 去掉，3 处调用方改 `const TalentImporter = preload(...)` ✓（未做 ✓）
+	- **自检 375/375 PASS** ✓（**首次零红** ✓）  git: `aade36f` P0-1 修复 → `73260cc` 文档 ✓
+
+156. **批 6.36（🔴 老乞丐「一次给 10 张」真根因 = **递归** ✗ 不是台账 ✗ —— 已根治 ✓）**
+    - 🔍 **完整调用链**（这才是真凶 ✓，前三次判断都错了 ✗）：
+      `_check_card_actions()` → `GrantCardEffect.execute()` → `talent_slot.add_card()`
+      → `recalculate_stats()` → **嵌套 `_check_card_actions()`** ✗ —— 此时台账**还没记** ✗（旧版记账在 `run_all` 之后 ✗）
+      → 每次嵌套都通过守卫 ✗ → **递归 10 层 = 10 张绝世** ✗
+    - ✅ **修法**：**记账提前到 `run_all` 之前** ✓；`results.is_empty()` 时 **`erase` 撤回** ✓（保留「护栏挡住不消耗」原语义 ✓）
+      ⚠️ 这也解释了为什么前三次「台账层级」的修复全都没用 ✗ —— 台账在哪层都防不住递归 ✗，因为**执行中台账恒为空** ✗
+    - ✅ **补回归测试 Z168** ✓（同一玩家 + 两个英雄 + 同一张动作卡 → 只执行一次 ✓）
+      ⚠️ 但它用的是 `DamageEffect` ✗（不产生新卡 ✗）→ **复现不了递归** ✗ → 下次要补一条用 `GrantCardEffect` 的 ✓
+      ⚠️ 踩坑：`_chk` 的 **id 是大写 `Z158`** ✗ 我只改了变量名 `z158` ✗ → **撞了已有的 Z158** ✗ → `_dup_ids` 判 FAIL ✗（`verdict` 的第三个条件 ✓）
+    - **自检 376/376 PASS** ✓（`TOTAL_EXPECTED` 375 → 376 ✓）
+    - 💡 **教训（写进交接）** ✗：**「动作」类效果里如果会改状态 ✗ → 必须**先置状态再执行** ✓ —— 否则任何「执行中重入」都会递归 ✗
 
 **⚠️ 临时物（代码里都标了 `【临时】` / `【仍未拆干净】`）**
 
