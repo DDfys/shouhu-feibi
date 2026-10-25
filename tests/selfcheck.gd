@@ -5941,7 +5941,7 @@ func run() -> Dictionary:
 	for z_c in z_saved_cards:
 		if not z_pl.talent_slot.cards.has(z_c):
 			z_pl.talent_slot.cards.append(z_c)
-	# U7 抽卡 4 选一（U3，照参考图2）：候选 = **卡**（Button 根 + 品质色边框 + 大图/占位 + 卡名 + 品质字母 + 标签行 + 效果文本）；
+	# U7 抽卡 5 选一（U3，照参考图2）：候选 = **卡**（Button 根 + 品质色边框 + 大图/占位 + 卡名 + 品质字母 + 标签行 + 效果文本）；
 	#    「隐藏」只收起草稿区（不丢候选、不扣钱），再点「抽卡」= 重新打开**同一批**
 	var ui7_panel = (load("res://scenes/ui/draw_panel.tscn") as PackedScene).instantiate()
 	get_tree().root.add_child(ui7_panel)
@@ -5993,7 +5993,7 @@ func run() -> Dictionary:
 	await get_tree().process_frame
 	var ui7_reopen: bool = ui7_panel.draft_visible() and ui7_panel.is_choosing() \
 		and GameManager.gold == ui7_gold_before and ui7_panel.card_container.get_child_count() == 2
-	_chk("UI7 抽卡 4 选一：候选是卡（Button + 品质色边框 + 尺寸）+ 卡面含卡名/品质字母/效果文本 + 子节点不抢点击 + 「隐藏」只收起草稿区且重开是同一批",
+	_chk("UI7 抽卡 5 选一：候选是卡（Button + 品质色边框 + 尺寸）+ 卡面含卡名/品质字母/效果文本 + 子节点不抢点击 + 「隐藏」只收起草稿区且重开是同一批",
 		ui7_count == 2 and ui7_is_buttons and ui7_size_ok and ui7_border_a and ui7_border_b and ui7_texts_ok
 		and ui7_click_through and ui7_hidden and ui7_draw_btn_alive and ui7_btn_usable and ui7_reopen)
 	print("      U7 候选数=", ui7_count, " 都是按钮=", ui7_is_buttons, " 尺寸对=", ui7_size_ok,
@@ -6052,7 +6052,7 @@ func run() -> Dictionary:
 	u8_panel._on_slot_hover(u9_card, u9_cell2)
 	var u9_talent_id: String = u8_panel.tip.shown_card_id()
 	var u9_talent_title: String = u8_panel.tip.title_text()
-	# 【U5·用户拍板】抽卡 4 选一**没有**悬停详情 ✓ —— 因为**卡面本身就把详情显示全了** ✓（参考老项目 ✓）
+	# 【U5·用户拍板】抽卡 5 选一**没有**悬停详情 ✓ —— 因为**卡面本身就把详情显示全了** ✓（参考老项目 ✓）
 	#   所以这里改断言：卡面里能直接读到效果文本（不需要悬停 ✓）
 	var u9_draw = (load("res://scenes/ui/draw_panel.tscn") as PackedScene).instantiate()
 	get_tree().root.add_child(u9_draw)

@@ -8,7 +8,7 @@
 # 【四态（参考图3/图4 的视觉）】OWNED 已拥有 ✓｜REMOVED 已收容（移除的卡：效果仍在、不占格 ✓）｜
 #   LOCKED 未解锁（在卡池里但没解锁 → 画**红 ⊘** ✓）｜AVAILABLE 已解锁未拥有（暗色 ✓）
 #
-# 【详情】悬停任意格 → `CardTip`（**与抽卡 4 选一共用同一份** ✓ 参考文档明确要求 ✓）
+# 【详情】悬停任意格 → `CardTip`（**与抽卡 5 选一共用同一份** ✓ 参考文档明确要求 ✓）
 extends CanvasLayer
 
 # 【U6·用户要求】格子不再写死 96 ✗ —— 基准缩小 30%（68 ✓），实际边长由 `_fit_grid` **按页面均分铺满**决定 ✓
@@ -205,7 +205,7 @@ func _mk_overlay(text: String, col: Color, size: int) -> Label:
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return lb
 
-# 悬停 → **共用**详情面板（与抽卡 4 选一同一份实现 ✓）
+# 悬停 → **共用**详情面板（与抽卡 5 选一同一份实现 ✓）
 func _on_slot_hover(card: CardData, slot: Control) -> void:
 	# 【U9·用户拍板】**未解锁的天赋不弹详情** ✓（看不到的就不剧透 ✓）
 	if tip == null:

@@ -17,7 +17,7 @@ enum DrawState { IDLE, CHOOSING }
 @onready var refresh_button: Button = $RefreshButton
 @export var talent_panel: CanvasLayer  # 用来接收天赋面板的引用
 
-# 【U5·用户拍板】抽卡 4 选一**没有详情浮窗** —— 卡面自己就把详情显示全了 ✓（参考老项目 ✓）
+# 【U5·用户拍板】抽卡 5 选一**没有详情浮窗** —— 卡面自己就把详情显示全了 ✓（参考老项目 ✓）
 #   （保留一个同名成员便于自检断言「这里确实没有浮窗」✓ 永远是 null ✓）
 var tip = null
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 	_set_draft_visible(false)   # 【U4】开机时不在选卡 → 草稿区不显示（只留「抽卡」入口 ✓）
 	_register_layout_panel.call_deferred()
 
-	# 【U3】测试用按钮（进化 / 移除）已从场景里拿掉（参考文档的 4 选一界面没有它们 ✓）。
+	# 【U3】测试用按钮（进化 / 移除）已从场景里拿掉（参考文档的 5 选一界面没有它们 ✓）。
 	#   处理函数 `_on_test_evolve_pressed` / `_on_test_remove_pressed` 保留在文件末尾 ——
 	#   要手动测卡片进化/移除时，在 .tscn 里加一个按钮接上它即可 ✓
 	var hide_btn := get_node_or_null("HideButton")
@@ -150,7 +150,7 @@ func _on_card_clicked(card: CardData) -> void:
 		# 入格失败（天赋格满）→ 留在 CHOOSING，候选不丢，玩家可以继续点别的
 		print("天赋格已满，无法放入！")
 
-# 4 选一：每张候选做成一张**卡**（U3，照参考图2）：
+# 5 选一：每张候选做成一张**卡**（U3，照参考图2）：
 #   品质色边框 + 顶部大图（CardData.icon，没图用色块占位）+ 卡名 + 品质字母 + 标签行 + 效果文本 ✓
 # ⚠️ **卡根节点必须是 Button** —— 自检 `var q_card: Button = card_container.get_child(0)` 是强类型取 ✗，
 #   而且点卡入格走的就是按钮的 pressed ✓（卡内部的子节点一律 MOUSE_FILTER_IGNORE，别抢点击 ✓）
@@ -170,7 +170,7 @@ func _make_card(card: CardData) -> Button:
 	btn.add_theme_stylebox_override("hover", UITheme.card_border(rarity, 4))
 	btn.add_theme_stylebox_override("pressed", UITheme.card_border(rarity, 4))
 	btn.pressed.connect(_on_card_clicked.bind(card))
-	# 【U5·用户拍板】抽卡 4 选一**不做悬停详情** —— 卡面本身就把详情显示全了 ✓（参考老项目 ✓）
+	# 【U5·用户拍板】抽卡 5 选一**不做悬停详情** —— 卡面本身就把详情显示全了 ✓（参考老项目 ✓）
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -267,7 +267,7 @@ func _register_layout_panel() -> void:
 	if ui == null:
 		return
 	var extras: Array = [draw_button, refresh_button, get_node_or_null("HideButton")]
-	ui.register("draw_panel", card_container, "抽卡 4 选一", extras)
+	ui.register("draw_panel", card_container, "抽卡 5 选一", extras)
 
 # ⚠️ 万一在「开着」的状态下被销毁（自检 / 切场景 ✓）→ 补发关闭 ✓ 否则属性面板与指令区会一直折叠着 ✗
 func _exit_tree() -> void:
