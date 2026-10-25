@@ -6277,6 +6277,9 @@ func run() -> Dictionary:
 	await get_tree().process_frame
 	# ================= Z73–Z78 伤害结算层（第十三章：条件修正器 ✓ 独立于属性层 ✓）=================
 	# 造两个测试单位：哑巴打手（英雄）与靶子（怪）✓ 白板可挂修正器 ✓
+	# 【Z73 隔离 · 2026-10-25】清格必须在 zd_atk 实例化**之前** ✗ —— 英雄在 add_child 的 _ready
+	#   里就把玩家天赋格算进属性 ✓ 之后再清它也不重算 ✗（首版清晚了 → 攻击手吃到随机卡 ✗ 断言漂移 ✗）
+	GameManager.talent_slot.cards.clear(); GameManager.talent_slot.removed_cards.clear()
 	var zd_mk := func(mk: Array) -> DamageModifier:
 		var m := DamageModifier.new()
 		m.kind = int(mk[0])
@@ -6291,7 +6294,6 @@ func run() -> Dictionary:
 	zd_atk.hero_data = zd_hd
 	z5_world.add_child(zd_atk)
 	var zd_ed := EnemyData.new()
-	GameManager.talent_slot.cards.clear(); GameManager.talent_slot.removed_cards.clear()   # 【Z73 隔离】清掉前面随机测试留在格里的卡 → 本段断言不依赖随机槽位 ✓
 	zd_ed.id = "zd_dummy"
 	zd_ed.unit_type = UnitData.UnitType.SOLDIER
 	zd_ed.faction = UnitData.Faction.ENEMY
