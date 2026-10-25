@@ -46,6 +46,7 @@ card_name = "泥鳅功"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 1
 effect_text = "打不过就跑，留得青山在，不怕没柴烧。"
+source_effects_text = "滑不溜秋：闪避率+15%，受到暴击时必定闪避一次（内置CD5s）；撑筋拔骨：基础全属性+（层数*100），修炼速度+1"
 effects = Array[ExtResource("5_seo08")]([SubResource("Resource_liwno"), SubResource("Resource_2num5"), SubResource("Resource_m4may")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_f6lce")

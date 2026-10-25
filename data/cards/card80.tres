@@ -40,6 +40,7 @@ card_name = "宗师境"
 tags = Array[String](["江湖系列"])
 rarity = 3
 effect_text = "一派宗师，开山立柜。"
+source_effects_text = "宗师：全属性+35%，技能伤害+20%；宗师气度：天赋上限+1"
 effects = Array[ExtResource("5_htd4b")]([SubResource("Resource_hk8b0"), SubResource("Resource_qg7ee"), SubResource("Resource_nefib")])
 unlock_series_count = 999
 icon = ExtResource("8_giq0h")

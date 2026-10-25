@@ -38,6 +38,7 @@ card_name = "朱雀焚天涅槃印（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "浴火重生，焚尽八荒。"
+source_effects_text = "焚天烈焰：每隔3秒，对周围敌人造成100%生命值的法术伤害；涅槃：受到致命伤害爆发火焰，灼烧周围敌人造成900%生命值的真实伤害并回复 100% 血量，CD90 秒；朱雀之血：生命值+100%，幸运+1"
 effects = Array[ExtResource("5_tmkpi")]([SubResource("Resource_8a3iw"), SubResource("Resource_hmukf")])
 unlock_condition = "江湖奇遇有概率获得"
 unlock_rule = SubResource("Resource_wss53")

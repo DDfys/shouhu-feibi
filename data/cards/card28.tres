@@ -22,6 +22,7 @@ id = "card28"
 card_name = "废弃破庙"
 tags = Array[String](["江湖系列"])
 effect_text = "武侠主角出生点。"
+source_effects_text = "进入：将身世后续天赋加入天赋池；必死之局：若本天赋加入天赋池后3回合未被获取，则从天赋池中删除本天赋，并删除初出茅庐和开局身世"
 unlock_condition = "获得灭门之祸，神秘孤儿，失忆青年其中之一后，加入天赋池"
 unlock_rule = SubResource("Resource_b6yxs")
 unlock_series_count = 999

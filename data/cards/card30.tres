@@ -30,6 +30,7 @@ card_name = "家族薪火"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 1
 effect_text = "大火焚尽宗祠屋宇，却烧不断宗族血脉。残存族人愿追随于你，守望相持，静待复兴之日。"
+source_effects_text = "薪火不绝：全属性+（旧部计数*60）"
 actions = Array[ExtResource("1_bq7hp")]([SubResource("Resource_ip7na")])
 unlock_condition = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
 unlock_rule = SubResource("Resource_lcd0j")

@@ -33,6 +33,7 @@ card_name = "祖祠重光"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 5
 effect_text = "这份荣光，我不会独享！"
+source_effects_text = "荣光：每回合荣光+1；永存：最终伤害+（荣光*1）%"
 actions = Array[ExtResource("1_meo7q")]([SubResource("Resource_x0uy8"), SubResource("Resource_2yjpm")])
 unlock_condition = "荣光计数大于等于5时加入天赋池"
 unlock_rule = SubResource("Resource_y2dde")

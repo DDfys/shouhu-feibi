@@ -33,6 +33,7 @@ card_name = "玄武镇岳崩天拳（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "镇岳，崩天。"
+source_effects_text = "玄武真诀：防御力+50%；镇岳之势：每次攻击附带自身防御力*500%的额外物理伤害；崩天一击：每隔7秒，下一次伤害提高300%。"
 effects = Array[ExtResource("5_y7h41")]([SubResource("Resource_ooiaq")])
 unlock_condition = "王八拳满层后每次攻击有4%概率将其替换（保留）为此天赋"
 unlock_rule = SubResource("Resource_ie5e0")

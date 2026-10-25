@@ -41,6 +41,7 @@ card_name = "通脉"
 tags = Array[String](["江湖系列"])
 rarity = 2
 effect_text = "百脉俱通，二流高手。"
+source_effects_text = "经脉畅通：全属性+20%，攻速+18%；气贯周身：技能伤害+10%"
 effects = Array[ExtResource("5_gkixr")]([SubResource("Resource_g2pcs"), SubResource("Resource_qq5ab"), SubResource("Resource_wgw6g")])
 unlock_series_count = 999
 icon = ExtResource("8_dh40i")

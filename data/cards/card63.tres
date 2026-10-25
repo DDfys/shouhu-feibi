@@ -23,6 +23,7 @@ script = ExtResource("9_ydvak")
 id = "card63"
 card_name = "神秘高人"
 effect_text = "必死之局？我看未必"
+source_effects_text = "神算：暴击率+10%；我来助你：英雄获得一次死亡后原地复活的机会"
 effects = Array[ExtResource("5_hcnvw")]([SubResource("Resource_ocjw7")])
 unlock_series_count = 999
 icon = ExtResource("8_jvylt")

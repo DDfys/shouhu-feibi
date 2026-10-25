@@ -40,6 +40,7 @@ card_name = "先天境"
 tags = Array[String](["江湖系列"])
 rarity = 2
 effect_text = "先天一返，百病不生。"
+source_effects_text = "后天返先天：全属性+25%，基础全属性成长+5，获得一次基础全属性成长补齐。；胎息：生命恢复+20%"
 effects = Array[ExtResource("5_tww6g")]([SubResource("Resource_tclsl"), SubResource("Resource_i502h"), SubResource("Resource_uat1u")])
 unlock_series_count = 999
 icon = ExtResource("9_sk8ul")

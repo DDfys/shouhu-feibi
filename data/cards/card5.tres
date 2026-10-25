@@ -14,6 +14,7 @@
 
 [sub_resource type="Resource" id="Resource_ycks1"]
 script = ExtResource("6_iay50")
+source_effects_text = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%；（此天赋不占格）"
 growth_stat_type = 12
 growth_value = 4.0
 description = "万里挑一的凡人：基础全属性成长+4，修炼速度+3，经验获取+50%"

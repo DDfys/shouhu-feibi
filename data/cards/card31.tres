@@ -36,6 +36,7 @@ card_name = "退休管家・陈伯"
 tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
 rarity = 1
 effect_text = "耄耋之年的老管家，正是当打之时"
+source_effects_text = "掌库筹粮：结算金币+400，天赋上限+1"
 conditional_effects = Array[ExtResource("3_e5qbq")]([SubResource("Resource_l45pr")])
 unlock_condition = "通过家族信物效果获得，家族旧部之一"
 unlock_rule = SubResource("Resource_ni14l")

@@ -23,6 +23,7 @@ card_name = "初出茅庐"
 tags = Array[String](["江湖系列"])
 rarity = 1
 effect_text = "江湖路远，第一步踏出，便是身不由己。"
+source_effects_text = "开局身世：将灭门之祸，神秘孤儿，失忆青年加入天赋池，获取其中之一后将其他身世从天赋池中删除"
 unlock_condition = "获得老乞丐的旧书摊后加入天赋池"
 unlock_rule = SubResource("Resource_ukn0t")
 unlock_series_count = 999

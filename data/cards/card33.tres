@@ -38,6 +38,7 @@ card_name = "驿使・晚棠"
 tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
 rarity = 1
 effect_text = "家族密驿女信使，自幼训练，熟悉各地隐秘驿道。灭门后游走江湖，秘密串联散落各地的流亡族人。"
+source_effects_text = "千里传书：每回合旧部计数+1；风紧扯呼：闪避+10%"
 effects = Array[ExtResource("6_083fr")]([SubResource("Resource_ae7dq")])
 actions = Array[ExtResource("1_7rj8u")]([SubResource("Resource_dsn8r")])
 unlock_condition = "通过家族信物效果获得，家族旧部之一"

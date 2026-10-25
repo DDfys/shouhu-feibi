@@ -15,6 +15,7 @@
 
 [sub_resource type="Resource" id="Resource_7dej7"]
 script = ExtResource("2_8n6a7")
+source_effects_text = "绝世：全属性+50%，基础全属性成长+5；天骄：修炼速度+4，经验获取+60%；「什么？你竟然真的是天才！」：额外获得一本武功，且必然是绝世武功。；（此天赋不占格）"
 tag_filter = "武功秘籍"
 name_filter = "绝世"
 description = "「什么？你竟然真的是天才！」：额外获得一本武功，且必然是绝世武功。"

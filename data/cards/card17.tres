@@ -38,6 +38,7 @@ card_name = "阴阳交泰天地轮回诀（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "阴生阳，阳化阴，生死轮回掌于心。"
+source_effects_text = "阴阳相济：全属性 +（层数 * 200），修炼速度 + 3；轮回转生：濒死时触发一次重生，恢复到 40% 最大生命值，CD60 秒；两仪逆转：受到伤害时有概率将 50% 伤害转化为自身气血恢复"
 effects = Array[ExtResource("5_imb2t")]([SubResource("Resource_27mfh"), SubResource("Resource_vqmo2")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_y1mdj")

@@ -70,6 +70,7 @@ tags = Array[String](["江湖系列"])
 rarity = 5
 is_occupying = true
 effect_text = "陆地仙神：全属性+99%，全属性+4998；破碎虚空：每回合结算时，有（武道造诣*2）%概率获得一张随机非入口的 SP 或 EX，获得时天赋上限+1；武道无涯：卡槽上限+5；获取后将问道长生加入卡池"
+source_effects_text = "陆地仙神：全属性+99%，全属性+4998；破碎虚空：每回合结算时，有（武道造诣*2）%概率获得一张随机非入口的sp或ex，获得时天赋上限+1；武道无涯：卡槽上限+5；获取后将问道长生加入卡池"
 effects = Array[ExtResource("8_fx")]([SubResource("Fx_shen"), SubResource("Fx_flat")])
 conditional_effects = Array[ExtResource("4_cond")]([SubResource("Cond_1")])
 actions = Array[ExtResource("7_act")]([SubResource("Act_pool")])

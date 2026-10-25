@@ -47,6 +47,7 @@ card_name = "四圣诛邪"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 4
 effect_text = "青龙白虎，朱雀玄武，四圣齐出，诸邪尽诛。"
+source_effects_text = "四象镇世间：全属性+60%，移除（保留效果和属性）四圣武学；四圣诛邪：最终伤害+10%；麒麟赐福：天赋上限+2；"
 effects = Array[ExtResource("5_und08")]([SubResource("Resource_o1bpl"), SubResource("Resource_f5q4i"), SubResource("Resource_ykh5a")])
 unlock_condition = "集齐青龙白虎朱雀玄武四门绝世武学后加入天赋池"
 unlock_rule = SubResource("Resource_dw7fc")

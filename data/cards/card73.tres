@@ -40,6 +40,7 @@ id = "card73"
 card_name = "练皮"
 tags = Array[String](["江湖系列"])
 effect_text = "初入武道。"
+source_effects_text = "皮膜境：全属性+7%，防御力+5%；铁皮：生命值+5%"
 effects = Array[ExtResource("5_k6g4g")]([SubResource("Resource_m2ogd"), SubResource("Resource_gm2la"), SubResource("Resource_dg8d2")])
 unlock_series_count = 999
 icon = ExtResource("8_do7s6")

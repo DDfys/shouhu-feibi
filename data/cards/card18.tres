@@ -38,6 +38,7 @@ card_name = "战神玄通（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "战无休，意不灭，万战称神！"
+source_effects_text = "愈战愈勇：每次攻击增加5%攻速和伤害，最高叠10层；百战之躯：每过一波+5%静态全属性；玄通战法：攻击力 +（层数*800），攻速 + 20%"
 effects = Array[ExtResource("5_56pab")]([SubResource("Resource_ihrmy"), SubResource("Resource_pgt4i")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_1suge")

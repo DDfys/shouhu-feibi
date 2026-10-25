@@ -39,6 +39,7 @@ card_name = "半步破碎"
 tags = Array[String](["江湖系列"])
 rarity = 4
 effect_text = "半步之遥，天堑之别。"
+source_effects_text = "九阶宗师半步大圆满：全属性+50%，攻击力+25%；窥道：天赋上限+2；"
 effects = Array[ExtResource("5_uup4v")]([SubResource("Resource_87evf"), SubResource("Resource_al103"), SubResource("Resource_eqat4")])
 unlock_series_count = 999
 icon = ExtResource("8_njs4d")

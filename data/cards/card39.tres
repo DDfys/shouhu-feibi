@@ -42,6 +42,7 @@ card_name = "拜祖大典"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 4
 effect_text = "祖祠重建，旧部齐聚，祭旗告先。"
+source_effects_text = "祭拜先祖：全队获得天赋上限+1；重振门楣：金币+5000，金币结算+500；再开新庭：进化所有旧部天赋，每进化一个，荣光+1"
 conditional_effects = Array[ExtResource("4_fayk1")]([SubResource("Resource_0wepl")])
 actions = Array[ExtResource("1_q4jvr")]([SubResource("Resource_tcfpy")])
 unlock_condition = "获得我已归来后战胜胜利10回合加入天赋池"

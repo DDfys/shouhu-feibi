@@ -41,6 +41,7 @@ card_name = "青龙破云腾龙掌（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "掌起破苍云，龙腾万里行。"
+source_effects_text = "青龙腾霄：移速 + 25%，全属性+40%；云龙九现：技能命中后，有20%概率立即刷新技能CD（内置CD 3s）。；苍龙贯体：暴击时，伤害额外提升 22%"
 effects = Array[ExtResource("5_spb18")]([SubResource("Resource_uteej"), SubResource("Resource_grt5w")])
 unlock_condition = "泥鳅功满层后每回合有12%概率将其替换（保留）为此天赋"
 unlock_rule = SubResource("Resource_mk1yf")

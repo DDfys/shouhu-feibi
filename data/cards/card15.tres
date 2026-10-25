@@ -46,6 +46,7 @@ card_name = "明王镇狱印（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "一印落，镇九幽！"
+source_effects_text = "不动金刚：防御力成长+5，受伤减免20%；镇狱封魔：命中敌人时，封印其回血效果 5 秒；明王法相：全属性 +（层数 * 250）"
 effects = Array[ExtResource("5_idkh0")]([SubResource("Resource_tpwbh"), SubResource("Resource_0ej44"), SubResource("Resource_nf28p")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_brdbv")

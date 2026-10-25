@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("8_fpygg")
+source_effects_text = "蒙面人：进攻怪+2，进攻怪强度+20%；大鱼吃小鱼：击杀金币+50"
 id = "card66"
 card_name = "蒙面劫匪"
 unlock_series_count = 999

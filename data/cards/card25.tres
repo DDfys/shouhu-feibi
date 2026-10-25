@@ -30,6 +30,7 @@ card_name = "灭门之祸"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "家族一夜被屠，你靠躲在水井里逃过一劫，身负血仇踏入江湖，某日，你为追寻线索来到一处废弃破庙……"
+source_effects_text = "大难不死:幸运+3；家族信物:每回合会有家族旧部（75%）或是刺客组织（25%）找上门；刻骨之恨：进入战斗状态时，每秒+1%攻击力，退出战斗后清空加成"
 actions = Array[ExtResource("1_yqn7w")]([SubResource("Resource_rqwuj")])
 unlock_condition = "获得初出茅庐后加入天赋池"
 unlock_rule = SubResource("Resource_htlmx")

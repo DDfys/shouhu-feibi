@@ -23,6 +23,7 @@ card_name = "我已归来"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 3
 effect_text = "刀已出鞘，债需血偿"
+source_effects_text = "重铸荣光：进攻怪+10，进攻怪强度+50%，若连续战斗胜利10回合，结束进攻，并将后续天赋加入天赋池；血债同偿：进入战斗状态后全属性+30%，持续至战斗结束"
 unlock_condition = "获得重建家族后，直接获得本天赋，替换灭门之祸"
 unlock_rule = SubResource("Resource_vgh6d")
 unlock_series_count = 999

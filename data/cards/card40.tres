@@ -35,6 +35,7 @@ card_name = "元老家宰・陈伯"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "耄耋之年，荣升家宰。如今宗族重建，他总管府邸、账册与族中钱粮，调度全族物资，维系宗族根基。"
+source_effects_text = "安享晚年：结算金币+700，天赋上限+2"
 conditional_effects = Array[ExtResource("3_luipq")]([SubResource("Resource_4w48k")])
 unlock_condition = "通过拜祖大典效果获得"
 unlock_rule = SubResource("Resource_didn2")

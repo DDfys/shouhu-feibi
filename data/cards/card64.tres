@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("8_oyx7b")
+source_effects_text = "随机事件：摔落崖底，英雄救美，路见不平，"
 id = "card64"
 card_name = "江湖奇遇"
 unlock_series_count = 999

@@ -55,6 +55,7 @@ card_name = "狱血魔神斩（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "以血养刃，斩尽此世一切阻碍！"
+source_effects_text = "浴血而战：生命值每降低 10%，攻击伤害 + 8%；血刃噬魂：命中敌人回复伤害 20% 的生命值；魔神降世：暴击率 +（层数 * 3）%，暴击伤害 + 55%"
 effects = Array[ExtResource("5_7dj44")]([SubResource("Resource_wiuet"), SubResource("Resource_4w10p"), SubResource("Resource_j0idq"), SubResource("Resource_gpr41")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_prlbu")

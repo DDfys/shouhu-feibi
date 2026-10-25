@@ -40,6 +40,7 @@ card_name = "淬脏"
 tags = Array[String](["江湖系列"])
 rarity = 2
 effect_text = "内脏如铁，一流高手。"
+source_effects_text = "五脏坚实：全属性成长+3，防御力+20%；内壮：生命值+12%"
 effects = Array[ExtResource("5_v3jm4")]([SubResource("Resource_ayo24"), SubResource("Resource_s88b6"), SubResource("Resource_5quy1")])
 unlock_series_count = 999
 icon = ExtResource("9_43lbv")

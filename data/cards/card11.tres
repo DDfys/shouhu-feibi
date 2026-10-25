@@ -39,6 +39,7 @@ card_name = "猫猫爪"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 1
 effect_text = "看似软萌的一爪，实则暗藏杀机呢喵~"
+source_effects_text = "猫猫踩踩：攻速+（层数*10）%；我小猫咪也绝非等闲之辈：物理，法术穿透+50"
 effects = Array[ExtResource("5_pjwfp")]([SubResource("Resource_2apjl"), SubResource("Resource_5cusq")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_3xc1n")

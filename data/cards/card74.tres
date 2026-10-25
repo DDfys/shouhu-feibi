@@ -39,6 +39,7 @@ id = "card74"
 card_name = "易筋"
 tags = Array[String](["江湖系列"])
 effect_text = "筋长一寸，力大一分。"
+source_effects_text = "易筋：基础全属性成长+1，攻速+5%；筋长一寸：经验获取+10%"
 effects = Array[ExtResource("5_c4v85")]([SubResource("Resource_88mf0"), SubResource("Resource_jdsg2"), SubResource("Resource_qwoc5")])
 unlock_series_count = 999
 icon = ExtResource("9_3wcmg")

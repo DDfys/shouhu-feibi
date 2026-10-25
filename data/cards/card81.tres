@@ -39,6 +39,7 @@ card_name = "大宗师境"
 tags = Array[String](["江湖系列"])
 rarity = 3
 effect_text = "大宗师者，拳意已成。"
+source_effects_text = "大宗师：全属性+50%，全属性成长+5；拳意：攻击+25%"
 effects = Array[ExtResource("5_h124f")]([SubResource("Resource_a6gmy"), SubResource("Resource_m71ek"), SubResource("Resource_ym7c2")])
 unlock_series_count = 999
 icon = ExtResource("9_f4ll6")

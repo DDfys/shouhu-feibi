@@ -37,6 +37,7 @@ card_name = "清风剑诀"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 2
 effect_text = "清风徐来，剑意如风。"
+source_effects_text = "清灵气：修炼速度+2；清风十二剑：攻击力+（层数*500）"
 effects = Array[ExtResource("5_v47q3")]([SubResource("Resource_6vsuf"), SubResource("Resource_atqhh")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_1qtpc")

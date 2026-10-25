@@ -63,6 +63,7 @@ card_name = "白虎裂空断魂爪（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "金锋锐利，杀伐果断。"
+source_effects_text = "白虎主杀：攻击力+50%，暴击伤害+100%；金罡破甲：固定穿透+50，物理穿透和法术穿透+10%；断魂追猎：对血量低于25% 的敌人，伤害提升 50%"
 effects = Array[ExtResource("5_n6iev")]([SubResource("Resource_1w3vs"), SubResource("Resource_dddr4"), SubResource("Resource_08rc3"), SubResource("Resource_dlpvp"), SubResource("Resource_qyfy4")])
 unlock_condition = "猫猫爪满层后每次击杀有7%概率将其替换（保留）为此天赋；"
 unlock_rule = SubResource("Resource_hbwsd")

@@ -31,6 +31,7 @@ card_name = "重建家族"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "焦土之上，家门复立。"
+source_effects_text = "光复血脉：当旧部计数大于等于5时，将本天赋加入天赋池；重建家族：灭门之祸替换为我已归来"
 actions = Array[ExtResource("1_la27g")]([SubResource("Resource_523ca")])
 unlock_condition = "当旧部计数大于等于5时，将本天赋加入天赋池"
 unlock_rule = SubResource("Resource_d3tpp")

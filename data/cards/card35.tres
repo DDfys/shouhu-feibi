@@ -46,6 +46,7 @@ card_name = "剑婢・青霜"
 tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
 rarity = 1
 effect_text = "家族训练的贴身护卫，自幼在祖地习武，专司近身护卫。"
+source_effects_text = "影剑伺敌：攻击力/生命值+40%，攻击伤害+20%"
 effects = Array[ExtResource("5_e8xma")]([SubResource("Resource_qc8d8"), SubResource("Resource_rkkpf"), SubResource("Resource_22mgm")])
 unlock_condition = "通过家族信物效果获得，家族旧部之一"
 unlock_rule = SubResource("Resource_jbn67")

@@ -45,6 +45,7 @@ card_name = "鸿羽驿首・晚棠"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "曾经孤身游走江湖的密驿信使，如今掌一族传檄之事。"
+source_effects_text = "鸿羽：攻速+25%，天赋上限+1；驿首：旧部*2"
 effects = Array[ExtResource("6_mrepm")]([SubResource("Resource_uru1c"), SubResource("Resource_0nwkx")])
 actions = Array[ExtResource("1_ekpbw")]([SubResource("Resource_14yvu")])
 unlock_condition = "通过拜祖大典效果获得"

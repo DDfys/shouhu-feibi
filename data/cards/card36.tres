@@ -37,6 +37,7 @@ card_name = "客卿・简先生"
 tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
 rarity = 1
 effect_text = "家族供养的客卿，不知为何没有逃离。"
+source_effects_text = "传道授业：获得一本未获得的随机武学；悉心指点：修炼速度+1"
 effects = Array[ExtResource("6_wkac2")]([SubResource("Resource_pleql")])
 actions = Array[ExtResource("1_vgdkr")]([SubResource("Resource_2pfv0")])
 unlock_condition = "通过家族信物效果获得，家族旧部之一"

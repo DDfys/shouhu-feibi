@@ -23,6 +23,7 @@ card_name = "失忆青年"
 tags = Array[String](["江湖系列", "失忆青年"])
 rarity = 3
 effect_text = "你在一片血泊中醒来，不记得自己的名字，不记得为何手握一柄断剑，你只记得自己要找一个人。某日路过城门，通缉榜上的画像正是你要找的人。你循着衙门追查的线索一路追去，暴雨将临，你找了一座破庙避避雨……"
+source_effects_text = "肌肉记忆：每次攻击都有20%概率对目标及周围单位造成300%攻击力的物理伤害；无名道基：每回合基础全属性成长+1；众矢之的：boss战后触发事件（未做）"
 unlock_condition = "获得初出茅庐后加入天赋池"
 unlock_rule = SubResource("Resource_ew4e7")
 unlock_series_count = 999

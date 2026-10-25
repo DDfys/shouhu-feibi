@@ -32,6 +32,7 @@ card_name = "影卫・苍雷"
 tags = Array[String](["江湖系列", "灭门之祸", "旧部"])
 rarity = 1
 effect_text = "宗族护卫的小队长，血战突围，断臂逃生"
+source_effects_text = "断刃死卫：结算攻击力+3%，暴击伤害+45%"
 effects = Array[ExtResource("5_tv264")]([SubResource("Resource_quv0m")])
 unlock_condition = "通过家族信物效果获得，家族旧部之一"
 unlock_rule = SubResource("Resource_oclmk")

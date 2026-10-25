@@ -47,6 +47,7 @@ card_name = "浩然正气歌（绝世）"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 3
 effect_text = "孟子曰：「吾善养吾浩然之气。」彼气有七，吾气有一，以一敌七，吾何患焉！；太史简，董狐笔。；张良椎，苏武节……；；"
+source_effects_text = "天地有正气：对怪物造成伤害+10%；百邪不侵：受到伤害时，临时增加25%全属性，持续9秒。；浩气常存：全属性+（层数*200）"
 effects = Array[ExtResource("4_rqm22")]([SubResource("Resource_2qq5g")])
 conditional_effects = Array[ExtResource("3_be7a4")]([SubResource("Resource_ostlk")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"

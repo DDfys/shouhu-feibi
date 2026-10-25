@@ -41,6 +41,7 @@ card_name = "锻骨"
 tags = Array[String](["江湖系列"])
 rarity = 1
 effect_text = "骨如精钢，方能负重。"
+source_effects_text = "锻骨：全属性+12%，生命值+7%；骨硬：防御力+7%"
 effects = Array[ExtResource("5_ljkgc")]([SubResource("Resource_cos0v"), SubResource("Resource_1xy30"), SubResource("Resource_ke8hu")])
 unlock_series_count = 999
 icon = ExtResource("8_s4s1y")

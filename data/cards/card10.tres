@@ -37,6 +37,7 @@ card_name = "王八拳"
 tags = Array[String](["江湖系列", "武功秘籍"])
 rarity = 1
 effect_text = "烂大街的拳法❌；最经典的拳法✅"
+source_effects_text = "江湖草莽：回合结算属性+（层数*2）%；左拳伤害高：攻击力+（层数*500）；右拳高伤害：攻击伤害+（层数*5）%"
 effects = Array[ExtResource("5_xclem")]([SubResource("Resource_tf1h1"), SubResource("Resource_y44oj")])
 unlock_condition = "通过各种获得武学秘籍的效果中随机加入"
 unlock_rule = SubResource("Resource_bcdjo")

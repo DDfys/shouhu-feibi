@@ -53,6 +53,7 @@ card_name = "黑锋统领・苍雷"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "昔日断臂突围的小队队长，现为影卫统领。"
+source_effects_text = "黑锋猎寇：结算攻击力+7%，暴击伤害+65%；影卫统领：生命/攻击+40%，天赋上限+1"
 effects = Array[ExtResource("5_xuswd")]([SubResource("Resource_578er"), SubResource("Resource_3h66e"), SubResource("Resource_cuv6j"), SubResource("Resource_1sukm")])
 unlock_condition = "通过拜祖大典效果获得"
 unlock_rule = SubResource("Resource_6pxn3")

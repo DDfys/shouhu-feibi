@@ -22,6 +22,7 @@ id = "card29"
 card_name = "残简密信"
 tags = Array[String](["江湖系列", "灭门之祸"])
 effect_text = "依照线索来到破庙，等候你的，可能是忠心残存的旧部，也可能是追杀你许久的刺客。"
+source_effects_text = "家族印记：立刻触发一次家族信物效果；打开机关：金币+3000"
 unlock_condition = "获得废弃破庙时，检测是否拥有灭门之祸，是则加入天赋池"
 unlock_rule = SubResource("Resource_kx4vq")
 unlock_series_count = 999

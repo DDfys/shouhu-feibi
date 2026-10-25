@@ -13,6 +13,7 @@
 
 [sub_resource type="Resource" id="Resource_f6r41"]
 script = ExtResource("6_a6cdb")
+source_effects_text = "凡人：基础全属性成长+1；（此天赋不占格）"
 growth_stat_type = 12
 growth_value = 1.0
 description = "凡人：基础全属性成长+1"

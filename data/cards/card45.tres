@@ -45,6 +45,7 @@ card_name = "宗正・简先生"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "家族客卿升任宗正，执掌族谱族规。主持宗族祭祀，教化族中子弟。"
+source_effects_text = "启悟修心：修炼速度+3，经验获取+50%；祭祀天地：天赋上限+1"
 effects = Array[ExtResource("5_ypfuj")]([SubResource("Resource_vpp8l"), SubResource("Resource_blior"), SubResource("Resource_ht46h")])
 unlock_condition = "通过拜祖大典效果获得"
 unlock_rule = SubResource("Resource_2q5dc")

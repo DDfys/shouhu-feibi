@@ -14,6 +14,7 @@
 
 [sub_resource type="Resource" id="Resource_1ngik"]
 script = ExtResource("6_xii0j")
+source_effects_text = "千里挑一的凡人：基础全属性成长+3，修炼速度+2，经验获取+40%；（此天赋不占格）"
 growth_stat_type = 12
 growth_value = 3.0
 description = "千里挑一的凡人：基础全属性成长+3，修炼速度+2，经验获取+40%"

@@ -11,6 +11,7 @@
 
 [resource]
 script = ExtResource("8_kryc1")
+source_effects_text = "兄弟情谊：全属性+（获取天赋时玩家在线人数*100）"
 id = "card67"
 card_name = "义结金兰"
 unlock_series_count = 999

@@ -40,6 +40,7 @@ card_name = "换血"
 tags = Array[String](["江湖系列"])
 rarity = 1
 effect_text = "脱胎换骨，三流高手。"
+source_effects_text = "伐毛洗髓：全属性+15%，基础全属性成长+2；血纯：经验获取+15%"
 effects = Array[ExtResource("5_648o7")]([SubResource("Resource_upxsl"), SubResource("Resource_a80hr"), SubResource("Resource_hpccm")])
 unlock_series_count = 999
 icon = ExtResource("9_vgxdc")

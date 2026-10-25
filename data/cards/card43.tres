@@ -37,6 +37,7 @@ card_name = "田稷掌事・田翁"
 tags = Array[String](["江湖系列", "灭门之祸"])
 rarity = 2
 effect_text = "开垦荒田，收拢流民，广袤田地重新归于本家，是宗族最稳固的粮草根基。"
+source_effects_text = "稷土归宗：结算全属性+5%，每回合+1刷新次数；掌事：天赋上限+1"
 effects = Array[ExtResource("6_qwvio")]([SubResource("Resource_jmqub")])
 actions = Array[ExtResource("1_w512k")]([SubResource("Resource_sj3s6")])
 unlock_condition = "通过拜祖大典效果获得"

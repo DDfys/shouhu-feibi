@@ -32,6 +32,7 @@ card_name = "武痴"
 tags = Array[String](["江湖系列"])
 rarity = 2
 effect_text = "只要练不死，就往死里练。心中无女人，拔剑自然神。"
+source_effects_text = "痴迷武学：修炼速度+2"
 effects = Array[ExtResource("5_3hwj6")]([SubResource("Resource_mo2wh")])
 unlock_condition = "获得任意一本武学秘籍后20%加入卡池（仅第一次获得后判定）"
 unlock_rule = SubResource("Resource_2pwol")

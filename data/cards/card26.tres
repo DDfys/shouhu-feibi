@@ -48,6 +48,7 @@ card_name = "神秘孤儿"
 tags = Array[String](["江湖系列", "神秘孤儿"])
 rarity = 2
 effect_text = "你是商队老瘸子捡来的弃婴，跟着商队走南闯北，今日突临暴雨，护镖的镖头说这附近有座大庙……"
+source_effects_text = "世间百态：每回合触发事件，获得随机奖励（金币50%/经验40%/武学6%/奇遇4%）；半块玉佩：每波金币结算+500，每次遇到特定NPC有概率触发“身世之谜”专属奇遇（未做）；"
 conditional_effects = Array[ExtResource("3_8u5y1")]([SubResource("Resource_nsif5"), SubResource("Resource_ph13k")])
 unlock_condition = "获得初出茅庐后加入天赋池"
 unlock_rule = SubResource("Resource_1grlo")
