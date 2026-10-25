@@ -5,7 +5,8 @@
 #   ⚠️ 用**场景模式**跑 ✓（--script 模式没有 autoload ✗ GrantCardEffect 等引用 GameManager 会挂 ✗）
 extends Node
 
-const Core = preload("res://addons/unit_editor/unit_editor_core.gd")
+const Core = preload("res://addons/unit_editor/unit_editor_core.gd")   # save_unit / CARDS_DIR 用 ✓
+const TI = preload("res://tools/talent_importer.gd")                   # 【解耦 · 2026-10-25】解析器已拆出 ✓
 const CSV_PATH := "res://tools/talent_export.csv"
 
 func _ready() -> void:
@@ -14,7 +15,7 @@ func _ready() -> void:
 		print("[导入] 读不到 ", CSV_PATH)
 		get_tree().quit()
 		return
-	var r: Dictionary = Core.parse_talent_table(txt)
+	var r: Dictionary = TI.parse_talent_table(txt)
 	var saved := 0
 	var skipped := 0
 	var failed := 0

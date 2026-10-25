@@ -27,7 +27,7 @@ const NAMES := {
 	"重建家族": "chongjian", "我已归来": "woyiguilai",
 }
 func _initialize() -> void:
-	var Core = load("res://addons/unit_editor/unit_editor_core.gd")
+	var Core = load("res://tools/talent_importer.gd")
 	var ok_n := 0
 	for t in TEXTS:
 		var r: Dictionary = Core.parse_unlock_condition(t, NAMES)

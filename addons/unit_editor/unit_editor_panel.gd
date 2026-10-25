@@ -739,7 +739,7 @@ func _do_import_table(path: String) -> void:
 	if txt == "":
 		_status.text = "读不到文件（或不是 UTF-8）：" + path
 		return
-	var r: Dictionary = Core.parse_talent_table(txt)
+	var r: Dictionary = TalentImporter.parse_talent_table(txt)
 	var saved := 0
 	var skipped := 0
 	for c in r["cards"]:

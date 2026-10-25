@@ -7779,7 +7779,7 @@ func run() -> Dictionary:
 		+ "ceshi1,测试卡一,R,描述一,,攻击力+2000；每击杀1只，金币+10\n" \
 		+ "ceshi2,测试卡二,SR,描述二,,基础全属性+50%；静态攻击力+100\n" \
 		+ "ceshi3,测试卡三,EX,描述三,0,波次结算后，全属性+10%\n"
-	var z149_r: Dictionary = zu_core.parse_talent_table(z149_csv)
+	var z149_r: Dictionary = TalentImporter.parse_talent_table(z149_csv)
 	var z149_cards: Array = z149_r["cards"]
 	var z149_ok: bool = z149_cards.size() == 3 and z149_r["errors"].is_empty() and z149_r["unparsed"].is_empty()
 	if z149_ok:
@@ -7950,7 +7950,7 @@ func run() -> Dictionary:
 		"z157a,测试入口,R,随机获得一本武功秘籍；额外获得两本武功，且必然是绝世武功,开局解锁",
 		"z157b,测试复制,R,从队友已拥有的天赋里复制一张,,",
 	]
-	var z157_r: Dictionary = zu_core.parse_talent_table("\n".join(z157_lines))
+	var z157_r: Dictionary = TalentImporter.parse_talent_table("\n".join(z157_lines))
 	var z157_ok := false
 	if z157_r["cards"].size() == 2:
 		var z157_c1: CardData = z157_r["cards"][0]

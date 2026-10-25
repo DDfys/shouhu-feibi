@@ -1,6 +1,6 @@
 extends SceneTree
 func _initialize() -> void:
-	var Core = load("res://addons/unit_editor/unit_editor_core.gd")
+	var Core = load("res://tools/talent_importer.gd")
 	var txt := FileAccess.get_file_as_string("res://tools/talent_export.csv")
 	var r: Dictionary = Core.parse_talent_table(txt)
 	var n_effects := 0

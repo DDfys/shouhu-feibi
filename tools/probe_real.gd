@@ -2,7 +2,7 @@ extends Node
 
 # 【批 34-H】真实表终验（场景模式 ✓ 有 autoload ✓ 才能编译 GrantCardEffect / AddToPoolEffect ✓）
 func _ready() -> void:
-	var Core = load("res://addons/unit_editor/unit_editor_core.gd")
+	var Core = load("res://tools/talent_importer.gd")
 	var path := "res://tools/talent_export.csv"
 	if not FileAccess.file_exists(path):
 		print("[probe] 找不到表：", path)
