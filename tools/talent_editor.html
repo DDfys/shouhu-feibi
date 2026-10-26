@@ -88,6 +88,7 @@
 </div>
 
 <aside id="preview"></aside>
+<datalist id="cardIdsDrop"></datalist>
 
 <dialog id="termDlg">
   <h2>术语速查（与解析器完全一致）</h2>
@@ -157,12 +158,12 @@ const RARITIES = [["R","R"],["SR","SR"],["SSR","SSR"],["UR","UR"],["SP","SP"],["
 
 // 【v3】解锁条件（对齐 unlock_rule.gd 的 Kind ✓ + 1 个待游戏支持的）
 const UNLOCK_KINDS = [
-  { v:"START",             cn:"开局解锁（入口卡）",                 need:null },
-  { v:"AFTER_CARD",        cn:"获得指定卡后，加入天赋池",            need:"卡id" },
-  { v:"OWNED_IF_ACQUIRE",  cn:"获得指定卡后，直接获得本卡",          need:"卡id" },
-  { v:"COLLECT_SET",       cn:"集齐指定系列 N 张后解锁",             need:"系列名|N" },
-  { v:"ONE_OF",            cn:"获得以下任一卡后加入池（多卡id）",     need:"卡id,卡id" },
-  { v:"CHANCE_ON_OWN",     cn:"【待游戏支持】拥有指定卡时 N% 概率解锁", need:"卡id|N" }
+  { v:"START",            cn:"开局解锁（入口卡）",                fields:[] },
+  { v:"AFTER_CARD",       cn:"获得指定卡后，加入天赋池",           fields:["card"] },
+  { v:"OWNED_IF_ACQUIRE", cn:"获得指定卡后，直接获得本卡",         fields:["card"] },
+  { v:"COLLECT_SET",      cn:"集齐指定系列 N 张后解锁",            fields:["series","count"] },
+  { v:"ONE_OF",           cn:"获得以下任一卡后加入池（多卡 id）",   fields:["cards"] },
+  { v:"CHANCE_ON_OWN",    cn:"【待游戏支持】拥有指定卡时 N% 概率解锁", fields:["card","chance"] }
 ];
 
 // CSV 列（与 tools/talent_importer.gd 的 IMPORT_COLUMNS 对齐）
@@ -178,7 +179,7 @@ function uid() { return "card" + Math.random().toString(36).slice(2, 8); }
 function blankRow() {
   return {
     id: uid(), name:"", rarity:"R", tags:"", desc:"",
-    unlock:"开局解锁", unlockKind:"START", unlockCard:"", unlockN:0,
+    unlock:"开局解锁", unlockKind:"START", unlockCard:"", unlockCards:"", unlockSeries:"", unlockCount:1, unlockChance:100,
     occupy:true, icon:"", effects:[]
   };
 }
@@ -214,6 +215,7 @@ function render() {
   tb.innerHTML = "";
   rows.forEach((r, i) => tb.appendChild(renderRow(r, i)));
   if (selRow >= rows.length) selRow = Math.max(0, rows.length - 1);
+  refreshCardDatalist();
   renderPreview();
   save();
 }
@@ -251,13 +253,7 @@ function renderRow(r, i) {
   UNLOCK_KINDS.forEach(k => { const o = document.createElement("option"); o.value = k.v; o.textContent = k.cn; if (k.v === r.unlockKind) o.selected = true; ukSel.appendChild(o); });
   ukSel.onchange = () => setField(i, "unlockKind", ukSel.value);
   tdUnlock.appendChild(ukSel);
-  const ukDef = UNLOCK_KINDS.find(k => k.v === r.unlockKind);
-  if (ukDef && ukDef.need) {
-    const uin = document.createElement("input"); uin.type = "text"; uin.style.width = "100%";
-    uin.placeholder = ukDef.need; uin.value = r.unlockCard || "";
-    uin.onchange = () => setField(i, "unlockCard", uin.value);
-    tdUnlock.appendChild(uin);
-  }
+  renderUnlockParams(r, i, tdUnlock);
   const pv = document.createElement("button"); pv.className = "small"; pv.textContent = "预览"; pv.style.marginTop = "3px";
   pv.onclick = () => { selRow = i; renderPreview(); };
   tdUnlock.appendChild(pv);
@@ -382,7 +378,13 @@ function renderEffect(r, i, e, j) {
 }
 
 // ==================== 编辑 ====================
-function setField(i, k, v) { rows[i][k] = v; save(); }
+function setField(i, k, v) {
+  rows[i][k] = v;
+  // 【v4 修】**切换解锁类型必须重渲染** ✗ 否则参数控件（卡/系列/张数/概率）不出现 ✗
+  //   ⚠️ 上一版误加到了 setEffect 里 ✗（那是效果参数的函数 ✓ 不是行字段的 ✓）
+  if (k === 'unlockKind') { render(); return; }
+  save();
+}
 function setEffect(i, j, k, v) {
   const e = rows[i].effects[j];
   e[k] = v;
@@ -684,7 +686,15 @@ function exportJson() {
       id: r.id, name: r.name, rarity: String(r.rarity).toUpperCase(),
       tags: String(r.tags || "").split(/[,，、]/).map(s => s.trim()).filter(Boolean),
       desc: r.desc, occupy: !!r.occupy, icon: r.icon,
-      unlockText: r.unlock,
+      unlockText: unlockText(r),
+      unlock: {
+        kind: r.unlockKind || "START",
+        card: r.unlockCard || "",
+        cards: String(r.unlockCards || "").split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        series: r.unlockSeries || "",
+        count: (r.unlockCount === undefined ? 1 : r.unlockCount),
+        chance: (r.unlockChance === undefined ? 100 : r.unlockChance) / 100.0
+      },
       effects: (r.effects || []).map(e => {
         const o = { kind: e.kind };
         if (e.cond) {
@@ -714,19 +724,76 @@ function exportJson() {
 function unlockText(r) {
   const k = UNLOCK_KINDS.find(x => x.v === r.unlockKind);
   if (!k) return r.unlock || "";
-  if (!k.need) return k.cn;
-  const p = String(r.unlockCard || "");
-  if (r.unlockKind === "COLLECT_SET") {
-    const a = p.split("|");
-    return "集齐「" + (a[0] || "?") + "」系列 " + (a[1] || "?") + " 张后解锁";
-  }
-  if (r.unlockKind === "CHANCE_ON_OWN") {
-    const a = p.split("|");
-    return "拥有「" + (a[0] || "?") + "」时 " + (a[1] || "?") + "% 概率解锁";
-  }
-  if (r.unlockKind === "ONE_OF") return "获得「" + p + "」任一后加入天赋池";
+  const card = String(r.unlockCard || "").trim();
+  const cards = String(r.unlockCards || "").trim();
+  const series = String(r.unlockSeries || "").trim();
+  const n = (r.unlockCount === undefined || r.unlockCount === null) ? 1 : r.unlockCount;
+  const pc = (r.unlockChance === undefined || r.unlockChance === null) ? 100 : r.unlockChance;
   if (r.unlockKind === "START") return "开局解锁";
-  return "获得「" + p + "」后加入天赋池";
+  if (r.unlockKind === "AFTER_CARD") return card ? ("获得「" + card + "」后，加入天赋池") : "获得指定卡后，加入天赋池";
+  if (r.unlockKind === "OWNED_IF_ACQUIRE") return card ? ("获得「" + card + "」后，直接获得本卡") : "获得指定卡后，直接获得本卡";
+  if (r.unlockKind === "COLLECT_SET") { const s = series || "?"; const disp = s.endsWith("系列") ? s : (s + "系列"); return "集齐「" + disp + "」" + n + " 张后解锁"; }
+  if (r.unlockKind === "ONE_OF") return cards ? ("获得「" + cards + "」任一后加入天赋池") : "获得以下任一卡后加入天赋池";
+  if (r.unlockKind === "CHANCE_ON_OWN") return "拥有「" + (card || "?") + "」时 " + pc + "% 概率解锁";
+  return k.cn;
+}
+
+// 【v4】按 fields 生成参数控件：卡=可搜索下拉（datalist）/ 系列=文本 / 数量=数字 / 概率=数字
+function renderUnlockParams(r, i, td) {
+  const k = UNLOCK_KINDS.find(x => x.v === r.unlockKind);
+  if (!k || !k.fields || k.fields.length === 0) return;
+  k.fields.forEach(function (f) {
+    const row = document.createElement("div");
+    row.style.display = "flex"; row.style.gap = "4px"; row.style.alignItems = "center"; row.style.marginTop = "3px";
+    const lab = document.createElement("span"); lab.className = "hint"; lab.style.minWidth = "28px";
+    if (f === "card") {
+      lab.textContent = "卡";
+      const inp = document.createElement("input"); inp.type = "text"; inp.setAttribute("list", "cardIdsDrop");
+      inp.placeholder = "选或输入卡 id"; inp.style.flex = "1"; inp.value = r.unlockCard || "";
+      inp.onchange = () => setField(i, "unlockCard", inp.value);
+      row.appendChild(lab); row.appendChild(inp);
+    } else if (f === "cards") {
+      lab.textContent = "卡";
+      const inp = document.createElement("input"); inp.type = "text"; inp.setAttribute("list", "cardIdsDrop");
+      inp.placeholder = "多个用逗号分隔"; inp.style.flex = "1"; inp.value = r.unlockCards || "";
+      inp.onchange = () => setField(i, "unlockCards", inp.value);
+      row.appendChild(lab); row.appendChild(inp);
+    } else if (f === "series") {
+      lab.textContent = "系列";
+      const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "如 江湖系列";
+      inp.style.flex = "1"; inp.value = r.unlockSeries || "";
+      inp.onchange = () => setField(i, "unlockSeries", inp.value);
+      row.appendChild(lab); row.appendChild(inp);
+    } else if (f === "count") {
+      lab.textContent = "张数";
+      const inp = document.createElement("input"); inp.type = "number"; inp.min = 1; inp.step = 1;
+      inp.style.width = "70px"; inp.value = (r.unlockCount === undefined ? 1 : r.unlockCount);
+      inp.onchange = () => setField(i, "unlockCount", parseInt(inp.value) || 1);
+      row.appendChild(lab); row.appendChild(inp);
+    } else if (f === "chance") {
+      lab.textContent = "概率";
+      const inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.max = 100; inp.step = 1;
+      inp.style.width = "70px"; inp.value = (r.unlockChance === undefined ? 100 : r.unlockChance);
+      inp.onchange = () => setField(i, "unlockChance", parseFloat(inp.value) || 0);
+      const u = document.createElement("span"); u.className = "hint"; u.textContent = "%";
+      row.appendChild(lab); row.appendChild(inp); row.appendChild(u);
+    }
+    td.appendChild(row);
+  });
+}
+
+// 【v4】卡 id 候选（从当前表格里的卡生成，供 datalist 用）
+function refreshCardDatalist() {
+  const dl = document.getElementById("cardIdsDrop");
+  if (!dl) return;
+  dl.innerHTML = "";
+  rows.forEach(function (r) {
+    if (!r.id) return;
+    const o = document.createElement("option");
+    o.value = r.id;
+    o.textContent = r.name ? (r.id + " — " + r.name) : r.id;
+    dl.appendChild(o);
+  });
 }
 
 function renderPreview() {
