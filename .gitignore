@@ -5,3 +5,10 @@
 # 手工备份 zip 与临时目录不进版本库（git 已承担回滚职责）
 _backup/
 _t/
+
+# AI 助手工作笔记不进版本库
+.workbuddy/
+.workbuddy-ai/
+
+# 误生成在项目里的 Windows 缓存目录不进版本库
+%SystemDrive%/
